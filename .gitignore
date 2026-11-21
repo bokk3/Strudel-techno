@@ -1,0 +1,14 @@
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+
+# Audio renders / recordings (big files)
+*.wav
+*.mp3
+*.flac
+*.aiff
+renders/
