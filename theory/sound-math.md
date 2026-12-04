@@ -236,6 +236,28 @@ A screech is roughness on purpose, so the rules above get flipped:
   thin them in the build, then bring everything back on bar 1 of a
   32-bar section, marked by a crash.
 
+## 13. Dynamics and bass design (tracks 13–16)
+
+- **An energy curve beats on/off switching.** Give every section a start
+  and end energy and let it drive the details: hat density (offbeats →
+  8ths → 16ths), filter openings, shaker level. The track then rises and
+  falls inside sections too, not only at their edges.
+- **Develop one motif instead of adding new ones.** State it, invert it
+  (turn every interval upside down), fragment it, answer it, double it.
+  The ear recognizes the shape each time, so changes feel earned.
+- **Surprise needs expectation first.** A fake-out drop only works after
+  a normal build has promised a drop. Half-time keeps the tempo but
+  halves the pulse, so it feels heavier without slowing down.
+- **Silence is the loudest moment.** Half a bar of nothing before a drop
+  resets the ear. A key lift (+1 or +2 semitones) in the last drop raises
+  every frequency by 6–12 %, which reads as "even more".
+- **Move inside the note.** Wobble (low-pass LFO), talk (band-pass LFO)
+  and gating (tremolo) all change a held note over time. Chopping a note
+  into 16th steps with `segment` lets per-event values like FM amount,
+  vowel and `coarse` change on every step: the neuro growl.
+- **Keep the sub separate.** Every bass lab has a clean sine sub on the
+  root, so the chaos in the mids never costs the low end.
+
 ## Myths
 
 - *"Golden-ratio tuning sounds best."* There's no psychoacoustic evidence

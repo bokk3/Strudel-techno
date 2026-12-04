@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 Wobble Lab | Strudel Techno</title>
+<meta name="description" content="Sixteen tracks written as code in Strudel: classic techno, hard bounce, UK garage, full song journeys and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><a class="home" href="../index.html">Strudel Techno</a><nav aria-label="Main"><a href="../index.html">Tracks</a><a href="../theory.html">Sound notes</a><a href="https://github.com/bokk3/Strudel-techno">GitHub</a></nav></header>
+<main>
+<div class="track-head">
+<p class="overprint bignum"><span class="ink">16</span><span class="pink" aria-hidden="true">16</span></p>
+<div><h1>Wobble Lab</h1><p class="style">Bass instrument: wobble, talk and growl</p></div>
+</div>
+<dl class="specs">
+<div><dt>Tempo</dt><dd>140 BPM</dd></div>
+<div><dt>Key</dt><dd>F minor</dd></div>
+<div><dt>Sound sources</dt><dd>909 samples and synths</dd></div>
+<div><dt>Sliders</dt><dd>54, of which 4 switches</dd></div>
+</dl>
+<div class="actions">
+<a class="btn" href="https://strudel.cc/#Ly8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KLy8gICMxNiDigJQgIldPQkJMRSBMQUIiICAgwrcgIGEgYmFzcyBpbnN0cnVtZW50LCAxNDAgQlBNLCBGIG1pbm9yCi8vICBzdHJ1ZGVsLmNjICAgQ3RybCtFbnRlciA9IHBsYXkvdXBkYXRlICAgQ3RybCsuID0gc3RvcAovLwovLyAgV2hlcmUgQUNJRCBMQUIgKCMxNSkgbWFuZ2xlcyB0aGUgbm90ZXMsIHRoaXMgb25lIGlzIGFib3V0IHdoYXQgbW92ZXMKLy8gIElOU0lERSBhIGhlbGQgbm90ZS4gRHJ1bXMgc3dpdGNoIGJldHdlZW4gZHVic3RlcCBoYWxmLXRpbWUsIFVLIDItc3RlcAovLyAgYW5kIGJhc3NsaW5lIDR4NCBzbyB0aGUgc2FtZSBiYXNzIGNhbiBsaXZlIGluIHRocmVlIGdlbnJlcy4KLy8KLy8gICAgMSBOT1RFUyAgICAgIGxpbmUsIHJvb3QgbW92ZW1lbnQsIG9jdGF2ZSwgY2hvcmQgKGZpZnRoIC8gb2N0YXZlIHN0YWNrcykKLy8gICAgMiBTVEVQUyAgICAgIGNob3AgaGVsZCBub3RlcyBpbnRvIDh0aHMvMTZ0aHMvdHJpcGxldHMvMzJuZHMsIHNvIGV2ZXJ5IHN0ZXAKLy8gICAgICAgICAgICAgICAgIGNhbiBjYXJyeSBpdHMgb3duIEZNLCB2b3dlbCBhbmQgY3J1c2g6IHRoZSAibmV1cm8iIGdyb3dsIHRyaWNrCi8vICAgIDMgU09VUkNFICAgICBzYXcgLyBzcXVhcmUgLyBwdWxzZSAvIHN1cGVyc2F3LCByZWVzZSB0d2luLCBzdWIKLy8gICAgNCBXT0JCTEUgICAgIGxvdy1wYXNzIExGTzogMTIgcmF0ZXMgaW5jbC4gcmF0ZSBzZXF1ZW5jZXMsIHNoYXBlLCBza2V3LCBkZXB0aAovLyAgICA1IFRBTEsgICAgICAgYSBiYW5kLXBhc3MgTEZPIGxheWVyIHRoYXQgbWFrZXMgdm93ZWxzIG1vdmUgdGhyb3VnaCB0aGUgYmFzcwovLyAgICA2IEdBVEUgICAgICAgdGVtcG8tc3luY2VkIHZvbHVtZSBjaG9wcGluZyB3aXRoIDUgc2hhcGVzCi8vICAgIDcgR1JPV0wgICAgICBGTSB3aG9zZSBhbW91bnQgc3dlZXBzIHBlciBzdGVwLCB2b3dlbCBzZXF1ZW5jZXMsIGdsaXRjaCBjcnVzaAovLyAgICA4IERJUlQgICAgICAgZGlzdG9ydGlvbiAoOSB0eXBlcyksIHNoYXBlciwgYml0Y3J1c2gKLy8gICAgOSBFTlZFTE9QRSAgIHN3ZWxsLWluLCBsZW5ndGgsIHJlbGVhc2UgwrcgU1BBQ0U6IGRlbGF5LCByZXZlcmIsIHBoYXNlcgovLwovLyAgU3RhcnQgcG9pbnRzOiBXT0IgOSArIFNIQVBFIDEgPSBjbGFzc2ljIGJhc3NsaW5lIHdvYmJsZS4KLy8gIFNFRyAyICsgR1JPV0wgNiArIFZTVEVQIDEgPSBuZXVybyBncm93bC4gRFJVTVMgMCArIExJTkUgMCArIFdPQiAzID0gZHVic3RlcC4KLy8gIEdBVEUgMyArIEdTSEFQRSAwID0gdHJhbmNlLWdhdGVkIHJlZXNlIChzZXQgUkVFU0UgdG8gMjApLgovLyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKY29uc3QgQlBNID0gMTQwCnNldGNwbShCUE0gLyA0KQpjb25zdCBCRUFUID0gNjAgLyBCUE0KY29uc3QgRFQgPSAzICogQkVBVCAvIDQKCi8vID09PT09PT09PT09PT09PT09IEdMT0JBTCA9PT09PT09PT09PT09PT09PQpjb25zdCBLRVkgICA9IHNsaWRlcig1LCAwLCAxMSwgMSkgICAgICAgLy8gcm9vdCAoNSA9IEYpCmNvbnN0IERVQ0sgID0gc2xpZGVyKDAuNSwgMCwgMSkKY29uc3QgU1dJTkcgPSBzbGlkZXIoMC4xLCAwLCAwLjMzKSAgICAgIC8vIHNodWZmbGUgKGdhcmFnZSBsaWtlcyAwLjEy4oCTMC4xOCkKYWxsKHggPT4geC5zd2luZ0J5KFNXSU5HLCA4KSkKCi8vID09PT09PT09PT09PT09PT09IERSVU1TICgwIG9mZiDCtyAxIG9uKSA9PT09PT09PT09PT09PT09PQpjb25zdCBEUlVNUyA9IHNsaWRlcigxLCAwLCAyLCAxKSAgICAgICAgLy8gMCBkdWJzdGVwIGhhbGYtdGltZSDCtyAxIFVLIDItc3RlcCDCtyAyIGJhc3NsaW5lIDR4NApjb25zdCBLSUNLICA9IHNsaWRlcigxLCAwLCAxLCAxKQpjb25zdCBTTkFSRSA9IHNsaWRlcigxLCAwLCAxLCAxKQpjb25zdCBIQVRTICA9IHNsaWRlcigxLCAwLCAxLCAxKQoKJDogcyhEUlVNUy5waWNrKFsiYmQgfiB%2BIH4gfiB%2BIH4gfiB%2BIH4gYmQgfiB%2BIH4gfiB%2BIiwgImJkIH4gfiB%2BIH4gfiB%2BIH4gfiB%2BIGJkIH4gfiB%2BIH4gfiIsICJiZCo0Il0pKQogIC5iYW5rKCJSb2xhbmRUUjkwOSIpLmRpc3RvcnQoc2xpZGVyKDEuNSwgMCwgNikpLmxwZig2MDAwKQogIC5nYWluKEtJQ0subXVsKHNsaWRlcigxLCAwLCAxLjQpKSkKICAuZHVja29yYml0KCIyOjMiKS5kdWNrZGVwdGgoRFVDSy5tdWwoS0lDSykpLmR1Y2thdHRhY2soMC4xMykKICAub3JiaXQoMSkKCiQ6IHMoRFJVTVMucGljayhbIn4gfiBbc2QsY3BdIH4iLCAifiBbc2QsY3BdIH4gW3NkLGNwXSIsICJ%2BIFtzZCxjcF0gfiBbc2QsY3BdIl0pKQogIC5iYW5rKCJSb2xhbmRUUjkwOSIpLnJvb20oMC4zKS5yb29tc2l6ZSg0KQogIC5nYWluKFNOQVJFLm11bChzbGlkZXIoMC42NSwgMCwgMS4yKSkpCiAgLm9yYml0KDYpCgokOiBzKERSVU1TLnBpY2soWyJoaCo4IiwgImhoKjE2IiwgIlt%2BIG9oLCBoaCo0XSo0Il0pKS5iYW5rKCJSb2xhbmRUUjkwOSIpCiAgLnZlbG9jaXR5KCJbLjUgMSAuNiAuOV0qNCIpLmhwZig3NTAwKQogIC5nYWluKEhBVFMubXVsKHNsaWRlcigwLjM1LCAwLCAxKSkpCgovLyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQovLyAgICAgICAgICAgICAgICAgICAgVEhFIFdPQkJMRSBMQUIKLy8gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCi8vIC0tLS0tLS0tLS0gMSBOT1RFUyAtLS0tLS0tLS0tCmNvbnN0IEJfT04gID0gc2xpZGVyKDEsIDAsIDEsIDEpCmNvbnN0IExJTkUgID0gc2xpZGVyKDIsIDAsIDYsIDEpICAgIC8vIDAgZHViIGhhbGYtdGltZSDCtyAxIFVLRyBza2lwIMK3IDIgYmFzc2xpbmUgaG91c2UgwrcgMyBsb25nIG5vdGVzIMK3IDQgbmV1cm8gMTZ0aHMgwrcgNSB0cmlwbGV0IGJvdW5jZSDCtyA2IGNhbGwgJiBhbnN3ZXIKY29uc3QgUFJPRyAgPSBzbGlkZXIoMSwgMCwgMywgMSkgICAgLy8gcm9vdCBtb3ZlbWVudCBwZXIgYmFyOiAwIG5vbmUgwrcgMSA8MCAwIDMg4oiSMj4gwrcgMiA8MCA1IDMgND4gwrcgMyA8MCDiiJIxIOKIkjIg4oiSMT4KY29uc3QgT0NUICAgPSBzbGlkZXIoMCwgMCwgMiwgMSkgICAgLy8gb2N0YXZlOiAwID0gRjIgKHRoZSBzdWIgcGxheXMgRjEpCmNvbnN0IENIT1JEID0gc2xpZGVyKDAsIDAsIDMsIDEpICAgIC8vIHN0YWNrOiAwIHNpbmdsZSDCtyAxICsgZmlmdGggwrcgMiArIG9jdGF2ZSDCtyAzICsgZmlmdGggKyBvY3RhdmUKCmNvbnN0IGxpbmUgPSBMSU5FLnBpY2soWwogICI8WzBANiB%2BIH4gMCB%2BIDBANCB%2BIDNdIFswQDYgfiB%2BIC0yQDQgMUA0XT4iLAogICIwIH4gfiAwIH4gfiA3IH4gfiAwIH4gfiA2IH4gNCB%2BIiwKICAiMCB%2BIDAgNyB%2BIDAgfiA2IDAgfiAwIDcgfiA0IH4gMyIsCiAgIjwwIFszIC0yXT4iLAogICIwIDAgMCAxIDAgMCA2IDAgMCAwIDAgMSAwIDQgMCA2IiwKICAiWzBAMiAwXSo0IiwKICAiPFswQDQgfiB%2BIDdAMiB%2BIDYgfiA0QDQgfl0gWzBAOCAzQDQgLTFANF0%2BIiwKXSkuYWRkKFBST0cucGljayhbIjAiLCAiPDAgMCAzIC0yPiIsICI8MCA1IDMgND4iLCAiPDAgLTEgLTIgLTE%2BIl0pKQoKY29uc3Qgcm9vdHMgPSBuKGxpbmUpLnNjYWxlKCJDOm1pbm9yIikuYWRkKG5vdGUoS0VZLmFkZChPQ1QubXVsKDEyKSkuc3ViKDEyKSkpCmNvbnN0IG5vdGVzID0gcm9vdHMuYWRkKG5vdGUoQ0hPUkQucGljayhbIjAiLCAiWzAsN10iLCAiWzAsMTJdIiwgIlswLDcsMTJdIl0pKSkKCi8vIC0tLS0tLS0tLS0gMiBTVEVQUyAtLS0tLS0tLS0tCmNvbnN0IFNFRyA9IHNsaWRlcigwLCAwLCA0LCAxKSAgICAgIC8vIGNob3Agbm90ZXMgaW50byBzdGVwczogMCBvZmYgwrcgMSA4dGhzIMK3IDIgMTZ0aHMgwrcgMyB0cmlwbGV0cyDCtyA0IDMybmRzCmNvbnN0IHN0ZXBwZWQgPSBTRUcucGljayhbbm90ZXMsIG5vdGVzLnNlZ21lbnQoOCksIG5vdGVzLnNlZ21lbnQoMTYpLCBub3Rlcy5zZWdtZW50KDEyKSwgbm90ZXMuc2VnbWVudCgzMildKQoKLy8gLS0tLS0tLS0tLSAzIFNPVVJDRSAtLS0tLS0tLS0tCmNvbnN0IE9TQyAgID0gc2xpZGVyKDAsIDAsIDMsIDEpICAgIC8vIDAgc2F3IMK3IDEgc3F1YXJlIMK3IDIgcHVsc2UgwrcgMyBzdXBlcnNhdwpjb25zdCBQVyAgICA9IHNsaWRlcigwLjMsIDAuMDUsIDAuOTUpCmNvbnN0IFJFRVNFID0gc2xpZGVyKDAsIDAsIDUwKSAgICAgIC8vIHJlZXNlIHR3aW4sIGRldHVuZWQgYnkgTiBjZW50cyAoMCA9IG9mZikKY29uc3QgU1VCICAgPSBzbGlkZXIoMC42LCAwLCAxLjIpICAgLy8gY2xlYW4gc2luZSBzdWIsIG9uZSBvY3RhdmUgZG93biAobmV2ZXIgd29iYmxlcykKCi8vIC0tLS0tLS0tLS0gNCBXT0JCTEUgLS0tLS0tLS0tLQpjb25zdCBXT0IgICA9IHNsaWRlcig5LCAwLCAxMSwgMSkgICAvLyBwZXIgYmFyOiAwIG9mZiDCtyAxIDEgwrcgMiAyIMK3IDMgNCDCtyA0IDggwrcgNSAxNiDCtyA2IDMgwrcgNyA2IMK3IDggMTIgwrcgOSBzZXEgPDQgNCA4IFsxNiA4XT4gwrcgMTAgc2VxIDwyIDQgWzggMTZdIDY%2BIMK3IDExIHNlcSA8MSAyIDQgOD4KY29uc3QgV0NVVCAgPSBzbGlkZXIoMTgwLCA0MCwgMTUwMCkgLy8gYm90dG9tIG9mIHRoZSB3b2JibGUgKEh6KQpjb25zdCBXREVQICA9IHNsaWRlcigyMjAwLCAwLCA2MDAwKSAvLyBob3cgZmFyIGl0IG9wZW5zIChIeikKY29uc3QgV1JFUyAgPSBzbGlkZXIoMTAsIDAsIDMwKSAgICAgLy8gcmVzb25hbmNlOiBtb3JlID0gInlvaSAvIHdvdyIKY29uc3QgV1NIUCAgPSBzbGlkZXIoMSwgMCwgNCwgMSkgICAgLy8gc2hhcGU6IDAgdHJpIMK3IDEgc2luZSDCtyAyIHJhbXAgdXAgwrcgMyBzYXcgZG93biDCtyA0IHNxdWFyZQpjb25zdCBXU0tFVyA9IHNsaWRlcigwLjUsIDAsIDEpICAgICAvLyBza2V3OiBiZW5kcyB0aGUgTEZPIGN1cnZlICgwLjUgPSBzeW1tZXRyaWMpCmNvbnN0IEZUWVBFID0gc2xpZGVyKDAsIDAsIDIsIDEpICAgIC8vIDAgMTJkYiDCtyAxIDI0ZGIgwrcgMiBsYWRkZXIKCi8vIC0tLS0tLS0tLS0gNSBUQUxLIC0tLS0tLS0tLS0KY29uc3QgVEFMSyAgPSBzbGlkZXIoMCwgMCwgMC44KSAgICAgLy8gdGFsayBsYXllciBsZXZlbCAoMCA9IG9mZikKY29uc3QgVFJBVEUgPSBzbGlkZXIoMywgMCwgNiwgMSkgICAgLy8gdGFsayBzcGVlZCBwZXIgYmFyOiAwIDEgwrcgMSAyIMK3IDIgMyDCtyAzIDQgwrcgNCA2IMK3IDUgOCDCtyA2IHNlcSA8MiA0IDYgOD4KY29uc3QgVENFTlQgPSBzbGlkZXIoNzAwLCAyMDAsIDIwMDApLy8gdm93ZWwgY2VudHJlIChIeikKY29uc3QgVERFUCAgPSBzbGlkZXIoMTQwMCwgMCwgMzAwMCkgLy8gaG93IGZhciB0aGUgdm93ZWwgbW92ZXMgKEh6KQpjb25zdCBUUSAgICA9IHNsaWRlcig0LCAwLjUsIDEyKSAgICAvLyB2b3dlbCBzaGFycG5lc3MKCi8vIC0tLS0tLS0tLS0gNiBHQVRFIC0tLS0tLS0tLS0KY29uc3QgR0FURSAgID0gc2xpZGVyKDAsIDAsIDUsIDEpICAgLy8gdm9sdW1lIGNob3AgcGVyIGJhcjogMCBvZmYgwrcgMSA0IMK3IDIgOCDCtyAzIDE2IMK3IDQgNiDCtyA1IDEyCmNvbnN0IEdERVBUSCA9IHNsaWRlcigwLjksIDAsIDEpCmNvbnN0IEdTSEFQRSA9IHNsaWRlcigwLCAwLCA0LCAxKSAgIC8vIDAgc3F1YXJlIChoYXJkIGdhdGUpIMK3IDEgdHJpIMK3IDIgc2luZSDCtyAzIHNhdyDCtyA0IHJhbXAKCi8vIC0tLS0tLS0tLS0gNyBHUk9XTCAocGVyIHN0ZXA6IHVzZSB3aXRoIFNURVBTKSAtLS0tLS0tLS0tCmNvbnN0IEdST1dMID0gc2xpZGVyKDAsIDAsIDEyKSAgICAgIC8vIEZNIGFtb3VudCBhdCB0aGUgcGVhayBvZiBpdHMgc3dlZXAKY29uc3QgR1JBVEUgPSBzbGlkZXIoMiwgMCwgNCwgMSkgICAgLy8gRk0gc3dlZXAgcGVyIGJhcjogMCAxIMK3IDEgMiDCtyAyIDQgwrcgMyA4IMK3IDQgcmFuZG9tIHBlciBzdGVwCmNvbnN0IEdGTUggID0gc2xpZGVyKDEuNSwgMC4yNSwgNikgIC8vIEZNIHJhdGlvICgxLjUgPSBncml0dHksIDEgPSByb3VuZCwgMy41ID0gbWV0YWxsaWMpCmNvbnN0IFZTVEVQID0gc2xpZGVyKDAsIDAsIDIsIDEpICAgIC8vIHZvd2VsIHBlciBzdGVwOiAwIG9mZiDCtyAxIDxhIG8gZSBpPiDCtyAyIHJhbmRvbSB2b3dlbHMKY29uc3QgR0xJVENIPSBzbGlkZXIoMSwgMSwgMTYsIDEpICAgLy8gcmFuZG9tIGRvd25zYW1wbGluZyBwZXIgc3RlcCAoMSA9IG9mZikKCi8vIC0tLS0tLS0tLS0gOCBESVJUIC0tLS0tLS0tLS0KY29uc3QgRElTVCAgPSBzbGlkZXIoMywgMCwgMTApCmNvbnN0IERUWVBFID0gc2xpZGVyKDAsIDAsIDgsIDEpICAgIC8vIDAgc2N1cnZlIMK3IDEgc29mdCDCtyAyIGhhcmQgwrcgMyBjdWJpYyDCtyA0IGRpb2RlIMK3IDUgYXN5bSDCtyA2IGZvbGQgwrcgNyBzaW5lZm9sZCDCtyA4IGNoZWJ5c2hldgpjb25zdCBTSEFQRSA9IHNsaWRlcigwLCAwLCAwLjkpCmNvbnN0IENSVVNIID0gc2xpZGVyKDE2LCAxLCAxNikgICAgIC8vIGJpdCBkZXB0aCAoMTYgPSBjbGVhbikKCi8vIC0tLS0tLS0tLS0gOSBFTlZFTE9QRSArIFNQQUNFIC0tLS0tLS0tLS0KY29uc3QgU1dFTEwgPSBzbGlkZXIoMC4wMiwgMC4wMDIsIDAuNikgIC8vIGF0dGFjazogc2xvdyA9IHRoZSBub3RlIHN3ZWxscyBpbgpjb25zdCBERUMgICA9IHNsaWRlcigwLjMsIDAuMDUsIDEuNSkKY29uc3QgU1VTICAgPSBzbGlkZXIoMC44LCAwLCAxKQpjb25zdCBSRUwgICA9IHNsaWRlcigwLjA4LCAwLjAxLCAxKQpjb25zdCBMRUcgICA9IHNsaWRlcigxLCAwLjIsIDIpICAgICAgICAgLy8gbm90ZSBsZW5ndGgKY29uc3QgUEhSICAgPSBzbGlkZXIoMCwgMCwgNikgICAgICAgICAgIC8vIHBoYXNlciBzcGVlZCAoMCA9IG9mZikKY29uc3QgRExZICAgPSBzbGlkZXIoMCwgMCwgMC44KQpjb25zdCBST09NICA9IHNsaWRlcigwLjEsIDAsIDEpCmNvbnN0IExWTCAgID0gc2xpZGVyKDAuNDIsIDAsIDEpCgovLyAtLS0tLS0tLS0tIHRoZSBzaWduYWwgY2hhaW4gLS0tLS0tLS0tLQpjb25zdCB3b2JSYXRlID0gV09CLnBpY2soWzAsIDEsIDIsIDQsIDgsIDE2LCAzLCA2LCAxMiwgIjw0IDQgOCBbMTYgOF0%2BIiwgIjwyIDQgWzggMTZdIDY%2BIiwgIjwxIDIgNCA4PiJdKQpjb25zdCBmbVN3ZWVwID0gR1JBVEUucGljayhbc2luZS5zbG93KDEpLCBzaW5lLnNsb3coMC41KSwgc2luZS5mYXN0KDQpLCBzaW5lLmZhc3QoOCksIHJhbmRdKQoKY29uc3Qgc3ludGggPSBwYXQgPT4gcGF0CiAgLnMoT1NDLnBpY2soWyJzYXd0b290aCIsICJzcXVhcmUiLCAicHVsc2UiLCAic3VwZXJzYXciXSkpLnB3KFBXKS5kZXR1bmUoMC4zNSkKICAuYXR0YWNrKFNXRUxMKS5kZWNheShERUMpLnN1c3RhaW4oU1VTKS5yZWxlYXNlKFJFTCkuY2xpcChMRUcpCiAgLmZ0eXBlKEZUWVBFLnBpY2soWyIxMmRiIiwgIjI0ZGIiLCAibGFkZGVyIl0pKQogIC5scGYoV0NVVCkubHBxKFdSRVMpCiAgLmxwc3luYyh3b2JSYXRlKS5scGRlcHRoZnJlcXVlbmN5KFdPQi5mbWFwKHcgPT4gdyA%2FIDEgOiAwKS5tdWwoV0RFUCkpLmxwZGMoMCkubHBzaGFwZShXU0hQKS5scHNrZXcoV1NLRVcpCiAgLmxwZW52KFNXRUxMLmZtYXAoYSA9PiBhID4gMC4wNSA%2FIDEuNSA6IDApKS5scGF0dGFjayhTV0VMTCkubHBzdXN0YWluKDAuNykgICAvLyBzbG93IGF0dGFjayBhbHNvIG9wZW5zIHRoZSBmaWx0ZXIKICAuZm0oZm1Td2VlcC5tdWwoR1JPV0wpKS5mbWgoR0ZNSCkKICAuY29hcnNlKEdMSVRDSC5mbWFwKGcgPT4gZyA%2BIDEgPyAxIDogMCkucGljayhbMSwgaXJhbmQoR0xJVENIKS5hZGQoMSldKSkKICAuZGlzdG9ydChESVNUKS5kaXN0b3J0dHlwZShEVFlQRS5waWNrKFsic2N1cnZlIiwgInNvZnQiLCAiaGFyZCIsICJjdWJpYyIsICJkaW9kZSIsICJhc3ltIiwgImZvbGQiLCAic2luZWZvbGQiLCAiY2hlYnlzaGV2Il0pKQogIC5zaGFwZShTSEFQRSkuY3J1c2goQ1JVU0gpCiAgLnRyZW1vbG9zeW5jKEdBVEUucGljayhbMCwgNCwgOCwgMTYsIDYsIDEyXSkpLnRyZW1vbG9kZXB0aChHQVRFLmZtYXAoZyA9PiBnID8gMSA6IDApLm11bChHREVQVEgpKQogIC50cmVtb2xvc2hhcGUoR1NIQVBFLnBpY2soWyJzcXVhcmUiLCAidHJpIiwgInNpbmUiLCAic2F3IiwgInJhbXAiXSkpCiAgLnBoYXNlcnJhdGUoUEhSKS5waGFzZXJkZXB0aChQSFIuZm1hcChyID0%2BIHIgPiAwID8gMC43IDogMCkpCiAgLmRlbGF5KERMWSkuZGVsYXl0aW1lKERUKS5kZWxheWZlZWRiYWNrKDAuNDUpCiAgLnJvb20oUk9PTSkucm9vbXNpemUoNSkKCmNvbnN0IHZvaWNlZCA9IHBhdCA9PiBWU1RFUC5waWNrKFtwYXQsIHBhdC52b3dlbCgiPGEgbyBlIGk%2BKjgiKSwgcGF0LnZvd2VsKGNob29zZSgnYScsICdlJywgJ2knLCAnbycsICd1Jykuc2VnbWVudCgxNikpXSkKCiQ6IHZvaWNlZChzeW50aChzdGVwcGVkKSkKICAuZ2FpbihCX09OLm11bChMVkwpKQogIC5vcmJpdCgyKQoKJDogdm9pY2VkKHN5bnRoKHN0ZXBwZWQuYWRkKG5vdGUoUkVFU0UuZGl2KDEwMCkpKSkpICAgICAgICAgICAgICAgICAgLy8gcmVlc2UgdHdpbgogIC5nYWluKEJfT04ubXVsKFJFRVNFLmZtYXAociA9PiByID4gMCA%2FIDEgOiAwKSkubXVsKExWTCkpCiAgLm9yYml0KDIpCgokOiBzeW50aChzdGVwcGVkKS5zKCJzYXd0b290aCIpICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8gdGFsazogbW92aW5nIGJhbmQtcGFzcyBvbiB0aGUgc2FtZSBub3RlcwogIC5icGYoVENFTlQpLmJwcShUUSkKICAuYnBzeW5jKFRSQVRFLnBpY2soWzEsIDIsIDMsIDQsIDYsIDgsICI8MiA0IDYgOD4iXSkpLmJwZGVwdGhmcmVxdWVuY3koVERFUCkuYnBkYygwKQogIC5nYWluKEJfT04ubXVsKFRBTEspKQogIC5vcmJpdCgzKQoKJDogcm9vdHMuYWRkKG5vdGUoLTEyKSkgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8vIGNsZWFuIHN1Yjogcm9vdHMgb25seSwgbm8gd29iYmxlLCBubyBzdGVwcwogIC5zKCJzaW5lIikuYXR0YWNrKFNXRUxMKS5kZWNheShERUMpLnN1c3RhaW4oU1VTKS5yZWxlYXNlKFJFTCkuY2xpcChMRUcpCiAgLmdhaW4oQl9PTi5tdWwoU1VCKSkKICAub3JiaXQoMikK" target="_blank" rel="noopener">Open in Strudel</a>
+<button class="btn quiet" type="button" data-copy="code-16-wobble-lab">Copy code</button>
+<a class="btn quiet" href="https://raw.githubusercontent.com/bokk3/Strudel-techno/main/tracks/16_wobble_lab.js" download>Download 16_wobble_lab.js</a>
+<a class="btn quiet" href="https://github.com/bokk3/Strudel-techno/blob/main/tracks/16_wobble_lab.js">View on GitHub</a>
+</div>
+<section class="about" aria-labelledby="about">
+<h2 id="about">About this track</h2>
+<p class="summary">A bass instrument about what moves inside a held note: wobble, talk, gate and stepped neuro growl, over dubstep, 2-step or 4x4 drums.</p>
+<p>Twelve wobble rates including per-bar sequences, a band-pass talk layer, five gate shapes and a step chopper. With the notes chopped into 16ths, every step gets its own FM amount, vowel and downsampling, which is where the neuro growl comes from.</p>
+</section>
+<section class="controls" aria-labelledby="controls">
+<h2 id="controls">Controls</h2>
+<p class="blurb">Every slider in the code, in the order it appears. Names in capitals are the switches and selectors defined at the top of each section; the rest are the knobs inside the sound chains.</p>
+<h3>Global</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>KEY</code></td><td>root (5 = F)</td><td class="def">5</td><td class="range">pick 0–11</td></tr><tr><td class="name"><code>DUCK</code></td><td>Sidechain: how hard the kick pumps the bass and synths</td><td class="def">0.5</td><td class="range">0 – 1</td></tr><tr><td class="name"><code>SWING</code></td><td>shuffle (garage likes 0.12–0.18)</td><td class="def">0.1</td><td class="range">0 – 0.33</td></tr></tbody></table></div><h3>Drums</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>DRUMS</code></td><td>0 dubstep half-time · 1 UK 2-step · 2 bassline 4x4</td><td class="def">1</td><td class="range">pick 0–2</td></tr><tr><td class="name"><code>KICK</code></td><td>Turns the kick on or off</td><td class="def">1</td><td class="range">off / on</td></tr><tr><td class="name"><code>SNARE</code></td><td>Turns the snare on or off</td><td class="def">1</td><td class="range">off / on</td></tr><tr><td class="name"><code>HATS</code></td><td>Turns the closed hats on or off</td><td class="def">1</td><td class="range">off / on</td></tr><tr><td class="name">Drive</td><td>Distortion of the kick</td><td class="def">1.5</td><td class="range">0 – 6</td></tr><tr><td class="name">Level</td><td>Volume of the kick</td><td class="def">1</td><td class="range">0 – 1.4</td></tr><tr><td class="name">Level</td><td>Volume of the snare</td><td class="def">0.65</td><td class="range">0 – 1.2</td></tr><tr><td class="name">Level</td><td>Volume of the closed hats</td><td class="def">0.35</td><td class="range">0 – 1</td></tr></tbody></table></div><h3>1 Notes</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>B_ON</code></td><td>Turns the bass on or off</td><td class="def">1</td><td class="range">off / on</td></tr><tr><td class="name"><code>LINE</code></td><td>0 dub half-time · 1 UKG skip · 2 bassline house · 3 long notes · 4 neuro 16ths · 5 triplet bounce · 6 call &amp; answer</td><td class="def">2</td><td class="range">pick 0–6</td></tr><tr><td class="name"><code>PROG</code></td><td>root movement per bar: 0 none · 1 &lt;0 0 3 −2&gt; · 2 &lt;0 5 3 4&gt; · 3 &lt;0 −1 −2 −1&gt;</td><td class="def">1</td><td class="range">pick 0–3</td></tr><tr><td class="name"><code>OCT</code></td><td>octave: 0 = F2 (the sub plays F1)</td><td class="def">0</td><td class="range">pick 0–2</td></tr><tr><td class="name"><code>CHORD</code></td><td>stack: 0 single · 1 + fifth · 2 + octave · 3 + fifth + octave</td><td class="def">0</td><td class="range">pick 0–3</td></tr></tbody></table></div><h3>2 Steps</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>SEG</code></td><td>chop notes into steps: 0 off · 1 8ths · 2 16ths · 3 triplets · 4 32nds</td><td class="def">0</td><td class="range">pick 0–4</td></tr></tbody></table></div><h3>3 Source</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>OSC</code></td><td>0 saw · 1 square · 2 pulse · 3 supersaw</td><td class="def">0</td><td class="range">pick 0–3</td></tr><tr><td class="name"><code>PW</code></td><td><span class="kind">knob</span></td><td class="def">0.3</td><td class="range">0.05 – 0.95</td></tr><tr><td class="name"><code>REESE</code></td><td>reese twin, detuned by N cents (0 = off)</td><td class="def">0</td><td class="range">0 – 50</td></tr><tr><td class="name"><code>SUB</code></td><td>clean sine sub, one octave down (never wobbles)</td><td class="def">0.6</td><td class="range">0 – 1.2</td></tr></tbody></table></div><h3>4 Wobble</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>WOB</code></td><td>per bar: 0 off · 1 1 · 2 2 · 3 4 · 4 8 · 5 16 · 6 3 · 7 6 · 8 12 · 9 seq &lt;4 4 8 [16 8]&gt; · 10 seq &lt;2 4 [8 16] 6&gt; · 11 seq &lt;1 2 4 8&gt;</td><td class="def">9</td><td class="range">pick 0–11</td></tr><tr><td class="name"><code>WCUT</code></td><td>bottom of the wobble (Hz)</td><td class="def">180</td><td class="range">40 – 1500</td></tr><tr><td class="name"><code>WDEP</code></td><td>how far it opens (Hz)</td><td class="def">2200</td><td class="range">0 – 6000</td></tr><tr><td class="name"><code>WRES</code></td><td>resonance: more = &quot;yoi / wow&quot;</td><td class="def">10</td><td class="range">0 – 30</td></tr><tr><td class="name"><code>WSHP</code></td><td>shape: 0 tri · 1 sine · 2 ramp up · 3 saw down · 4 square</td><td class="def">1</td><td class="range">pick 0–4</td></tr><tr><td class="name"><code>WSKEW</code></td><td>skew: bends the LFO curve (0.5 = symmetric)</td><td class="def">0.5</td><td class="range">0 – 1</td></tr><tr><td class="name"><code>FTYPE</code></td><td>0 12db · 1 24db · 2 ladder</td><td class="def">0</td><td class="range">pick 0–2</td></tr></tbody></table></div><h3>5 Talk</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>TALK</code></td><td>talk layer level (0 = off)</td><td class="def">0</td><td class="range">0 – 0.8</td></tr><tr><td class="name"><code>TRATE</code></td><td>talk speed per bar: 0 1 · 1 2 · 2 3 · 3 4 · 4 6 · 5 8 · 6 seq &lt;2 4 6 8&gt;</td><td class="def">3</td><td class="range">pick 0–6</td></tr><tr><td class="name"><code>TCENT</code></td><td>vowel centre (Hz)</td><td class="def">700</td><td class="range">200 – 2000</td></tr><tr><td class="name"><code>TDEP</code></td><td>how far the vowel moves (Hz)</td><td class="def">1400</td><td class="range">0 – 3000</td></tr><tr><td class="name"><code>TQ</code></td><td>vowel sharpness</td><td class="def">4</td><td class="range">0.5 – 12</td></tr></tbody></table></div><h3>6 Gate</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>GATE</code></td><td>volume chop per bar: 0 off · 1 4 · 2 8 · 3 16 · 4 6 · 5 12</td><td class="def">0</td><td class="range">pick 0–5</td></tr><tr><td class="name"><code>GDEPTH</code></td><td><span class="kind">knob</span></td><td class="def">0.9</td><td class="range">0 – 1</td></tr><tr><td class="name"><code>GSHAPE</code></td><td>0 square (hard gate) · 1 tri · 2 sine · 3 saw · 4 ramp</td><td class="def">0</td><td class="range">pick 0–4</td></tr></tbody></table></div><h3>7 Growl</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>GROWL</code></td><td>FM amount at the peak of its sweep</td><td class="def">0</td><td class="range">0 – 12</td></tr><tr><td class="name"><code>GRATE</code></td><td>FM sweep per bar: 0 1 · 1 2 · 2 4 · 3 8 · 4 random per step</td><td class="def">2</td><td class="range">pick 0–4</td></tr><tr><td class="name"><code>GFMH</code></td><td>FM ratio (1.5 = gritty, 1 = round, 3.5 = metallic)</td><td class="def">1.5</td><td class="range">0.25 – 6</td></tr><tr><td class="name"><code>VSTEP</code></td><td>vowel per step: 0 off · 1 &lt;a o e i&gt; · 2 random vowels</td><td class="def">0</td><td class="range">pick 0–2</td></tr><tr><td class="name"><code>GLITCH</code></td><td>random downsampling per step (1 = off)</td><td class="def">1</td><td class="range">pick 1–16</td></tr></tbody></table></div><h3>8 Dirt</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>DIST</code></td><td><span class="kind">knob</span></td><td class="def">3</td><td class="range">0 – 10</td></tr><tr><td class="name"><code>DTYPE</code></td><td>0 scurve · 1 soft · 2 hard · 3 cubic · 4 diode · 5 asym · 6 fold · 7 sinefold · 8 chebyshev</td><td class="def">0</td><td class="range">pick 0–8</td></tr><tr><td class="name"><code>SHAPE</code></td><td><span class="kind">knob</span></td><td class="def">0</td><td class="range">0 – 0.9</td></tr><tr><td class="name"><code>CRUSH</code></td><td>bit depth (16 = clean)</td><td class="def">16</td><td class="range">1 – 16</td></tr></tbody></table></div><h3>9 Envelope + space</h3><div class="table-scroll"><table><colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead><tbody><tr><td class="name"><code>SWELL</code></td><td>attack: slow = the note swells in</td><td class="def">0.02</td><td class="range">0.002 – 0.6</td></tr><tr><td class="name"><code>DEC</code></td><td><span class="kind">knob</span></td><td class="def">0.3</td><td class="range">0.05 – 1.5</td></tr><tr><td class="name"><code>SUS</code></td><td><span class="kind">knob</span></td><td class="def">0.8</td><td class="range">0 – 1</td></tr><tr><td class="name"><code>REL</code></td><td><span class="kind">knob</span></td><td class="def">0.08</td><td class="range">0.01 – 1</td></tr><tr><td class="name"><code>LEG</code></td><td>note length</td><td class="def">1</td><td class="range">0.2 – 2</td></tr><tr><td class="name"><code>PHR</code></td><td>phaser speed (0 = off)</td><td class="def">0</td><td class="range">0 – 6</td></tr><tr><td class="name"><code>DLY</code></td><td><span class="kind">knob</span></td><td class="def">0</td><td class="range">0 – 0.8</td></tr><tr><td class="name"><code>ROOM</code></td><td><span class="kind">knob</span></td><td class="def">0.1</td><td class="range">0 – 1</td></tr><tr><td class="name"><code>LVL</code></td><td><span class="kind">knob</span></td><td class="def">0.42</td><td class="range">0 – 1</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="code">
+<div class="code-head"><h2 id="code">Code</h2>
+<button class="btn quiet" type="button" data-copy="code-16-wobble-lab">Copy code</button></div>
+<pre class="code"><code id="code-16-wobble-lab"><span class="c-cm">// =====================================================</span>
+<span class="c-cm">//  #16 — &quot;WOBBLE LAB&quot;   ·  a bass instrument, 140 BPM, F minor</span>
+<span class="c-cm">//  strudel.cc   Ctrl+Enter = play/update   Ctrl+. = stop</span>
+<span class="c-cm">//</span>
+<span class="c-cm">//  Where ACID LAB (#15) mangles the notes, this one is about what moves</span>
+<span class="c-cm">//  INSIDE a held note. Drums switch between dubstep half-time, UK 2-step</span>
+<span class="c-cm">//  and bassline 4x4 so the same bass can live in three genres.</span>
+<span class="c-cm">//</span>
+<span class="c-cm">//    1 NOTES      line, root movement, octave, chord (fifth / octave stacks)</span>
+<span class="c-cm">//    2 STEPS      chop held notes into 8ths/16ths/triplets/32nds, so every step</span>
+<span class="c-cm">//                 can carry its own FM, vowel and crush: the &quot;neuro&quot; growl trick</span>
+<span class="c-cm">//    3 SOURCE     saw / square / pulse / supersaw, reese twin, sub</span>
+<span class="c-cm">//    4 WOBBLE     low-pass LFO: 12 rates incl. rate sequences, shape, skew, depth</span>
+<span class="c-cm">//    5 TALK       a band-pass LFO layer that makes vowels move through the bass</span>
+<span class="c-cm">//    6 GATE       tempo-synced volume chopping with 5 shapes</span>
+<span class="c-cm">//    7 GROWL      FM whose amount sweeps per step, vowel sequences, glitch crush</span>
+<span class="c-cm">//    8 DIRT       distortion (9 types), shaper, bitcrush</span>
+<span class="c-cm">//    9 ENVELOPE   swell-in, length, release · SPACE: delay, reverb, phaser</span>
+<span class="c-cm">//</span>
+<span class="c-cm">//  Start points: WOB 9 + SHAPE 1 = classic bassline wobble.</span>
+<span class="c-cm">//  SEG 2 + GROWL 6 + VSTEP 1 = neuro growl. DRUMS 0 + LINE 0 + WOB 3 = dubstep.</span>
+<span class="c-cm">//  GATE 3 + GSHAPE 0 = trance-gated reese (set REESE to 20).</span>
+<span class="c-cm">// =====================================================</span>
+
+const BPM = 140
+setcpm(BPM / 4)
+const BEAT = 60 / BPM
+const DT = 3 * BEAT / 4
+
+<span class="c-cm">// ================= GLOBAL =================</span>
+const KEY   = <span class="c-sl">slider</span>(5, 0, 11, 1)       <span class="c-cm">// root (5 = F)</span>
+const DUCK  = <span class="c-sl">slider</span>(0.5, 0, 1)
+const SWING = <span class="c-sl">slider</span>(0.1, 0, 0.33)      <span class="c-cm">// shuffle (garage likes 0.12–0.18)</span>
+all(x =&gt; x.swingBy(SWING, 8))
+
+<span class="c-cm">// ================= DRUMS (0 off · 1 on) =================</span>
+const DRUMS = <span class="c-sl">slider</span>(1, 0, 2, 1)        <span class="c-cm">// 0 dubstep half-time · 1 UK 2-step · 2 bassline 4x4</span>
+const KICK  = <span class="c-sl">slider</span>(1, 0, 1, 1)
+const SNARE = <span class="c-sl">slider</span>(1, 0, 1, 1)
+const HATS  = <span class="c-sl">slider</span>(1, 0, 1, 1)
+
+$: s(DRUMS.pick([<span class="c-str">&quot;bd ~ ~ ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~&quot;</span>, <span class="c-str">&quot;bd ~ ~ ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~&quot;</span>, <span class="c-str">&quot;bd*4&quot;</span>]))
+  .bank(<span class="c-str">&quot;RolandTR909&quot;</span>).distort(<span class="c-sl">slider</span>(1.5, 0, 6)).lpf(6000)
+  .gain(KICK.mul(<span class="c-sl">slider</span>(1, 0, 1.4)))
+  .duckorbit(<span class="c-str">&quot;2:3&quot;</span>).duckdepth(DUCK.mul(KICK)).duckattack(0.13)
+  .orbit(1)
+
+$: s(DRUMS.pick([<span class="c-str">&quot;~ ~ [sd,cp] ~&quot;</span>, <span class="c-str">&quot;~ [sd,cp] ~ [sd,cp]&quot;</span>, <span class="c-str">&quot;~ [sd,cp] ~ [sd,cp]&quot;</span>]))
+  .bank(<span class="c-str">&quot;RolandTR909&quot;</span>).room(0.3).roomsize(4)
+  .gain(SNARE.mul(<span class="c-sl">slider</span>(0.65, 0, 1.2)))
+  .orbit(6)
+
+$: s(DRUMS.pick([<span class="c-str">&quot;hh*8&quot;</span>, <span class="c-str">&quot;hh*16&quot;</span>, <span class="c-str">&quot;[~ oh, hh*4]*4&quot;</span>])).bank(<span class="c-str">&quot;RolandTR909&quot;</span>)
+  .velocity(<span class="c-str">&quot;[.5 1 .6 .9]*4&quot;</span>).hpf(7500)
+  .gain(HATS.mul(<span class="c-sl">slider</span>(0.35, 0, 1)))
+
+<span class="c-cm">// =====================================================</span>
+<span class="c-cm">//                    THE WOBBLE LAB</span>
+<span class="c-cm">// =====================================================</span>
+
+<span class="c-cm">// ---------- 1 NOTES ----------</span>
+const B_ON  = <span class="c-sl">slider</span>(1, 0, 1, 1)
+const LINE  = <span class="c-sl">slider</span>(2, 0, 6, 1)    <span class="c-cm">// 0 dub half-time · 1 UKG skip · 2 bassline house · 3 long notes · 4 neuro 16ths · 5 triplet bounce · 6 call &amp; answer</span>
+const PROG  = <span class="c-sl">slider</span>(1, 0, 3, 1)    <span class="c-cm">// root movement per bar: 0 none · 1 &lt;0 0 3 −2&gt; · 2 &lt;0 5 3 4&gt; · 3 &lt;0 −1 −2 −1&gt;</span>
+const OCT   = <span class="c-sl">slider</span>(0, 0, 2, 1)    <span class="c-cm">// octave: 0 = F2 (the sub plays F1)</span>
+const CHORD = <span class="c-sl">slider</span>(0, 0, 3, 1)    <span class="c-cm">// stack: 0 single · 1 + fifth · 2 + octave · 3 + fifth + octave</span>
+
+const line = LINE.pick([
+  <span class="c-str">&quot;&lt;[0@6 ~ ~ 0 ~ 0@4 ~ 3] [0@6 ~ ~ -2@4 1@4]&gt;&quot;</span>,
+  <span class="c-str">&quot;0 ~ ~ 0 ~ ~ 7 ~ ~ 0 ~ ~ 6 ~ 4 ~&quot;</span>,
+  <span class="c-str">&quot;0 ~ 0 7 ~ 0 ~ 6 0 ~ 0 7 ~ 4 ~ 3&quot;</span>,
+  <span class="c-str">&quot;&lt;0 [3 -2]&gt;&quot;</span>,
+  <span class="c-str">&quot;0 0 0 1 0 0 6 0 0 0 0 1 0 4 0 6&quot;</span>,
+  <span class="c-str">&quot;[0@2 0]*4&quot;</span>,
+  <span class="c-str">&quot;&lt;[0@4 ~ ~ 7@2 ~ 6 ~ 4@4 ~] [0@8 3@4 -1@4]&gt;&quot;</span>,
+]).add(PROG.pick([<span class="c-str">&quot;0&quot;</span>, <span class="c-str">&quot;&lt;0 0 3 -2&gt;&quot;</span>, <span class="c-str">&quot;&lt;0 5 3 4&gt;&quot;</span>, <span class="c-str">&quot;&lt;0 -1 -2 -1&gt;&quot;</span>]))
+
+const roots = n(line).scale(<span class="c-str">&quot;C:minor&quot;</span>).add(note(KEY.add(OCT.mul(12)).sub(12)))
+const notes = roots.add(note(CHORD.pick([<span class="c-str">&quot;0&quot;</span>, <span class="c-str">&quot;[0,7]&quot;</span>, <span class="c-str">&quot;[0,12]&quot;</span>, <span class="c-str">&quot;[0,7,12]&quot;</span>])))
+
+<span class="c-cm">// ---------- 2 STEPS ----------</span>
+const SEG = <span class="c-sl">slider</span>(0, 0, 4, 1)      <span class="c-cm">// chop notes into steps: 0 off · 1 8ths · 2 16ths · 3 triplets · 4 32nds</span>
+const stepped = SEG.pick([notes, notes.segment(8), notes.segment(16), notes.segment(12), notes.segment(32)])
+
+<span class="c-cm">// ---------- 3 SOURCE ----------</span>
+const OSC   = <span class="c-sl">slider</span>(0, 0, 3, 1)    <span class="c-cm">// 0 saw · 1 square · 2 pulse · 3 supersaw</span>
+const PW    = <span class="c-sl">slider</span>(0.3, 0.05, 0.95)
+const REESE = <span class="c-sl">slider</span>(0, 0, 50)      <span class="c-cm">// reese twin, detuned by N cents (0 = off)</span>
+const SUB   = <span class="c-sl">slider</span>(0.6, 0, 1.2)   <span class="c-cm">// clean sine sub, one octave down (never wobbles)</span>
+
+<span class="c-cm">// ---------- 4 WOBBLE ----------</span>
+const WOB   = <span class="c-sl">slider</span>(9, 0, 11, 1)   <span class="c-cm">// per bar: 0 off · 1 1 · 2 2 · 3 4 · 4 8 · 5 16 · 6 3 · 7 6 · 8 12 · 9 seq &lt;4 4 8 [16 8]&gt; · 10 seq &lt;2 4 [8 16] 6&gt; · 11 seq &lt;1 2 4 8&gt;</span>
+const WCUT  = <span class="c-sl">slider</span>(180, 40, 1500) <span class="c-cm">// bottom of the wobble (Hz)</span>
+const WDEP  = <span class="c-sl">slider</span>(2200, 0, 6000) <span class="c-cm">// how far it opens (Hz)</span>
+const WRES  = <span class="c-sl">slider</span>(10, 0, 30)     <span class="c-cm">// resonance: more = &quot;yoi / wow&quot;</span>
+const WSHP  = <span class="c-sl">slider</span>(1, 0, 4, 1)    <span class="c-cm">// shape: 0 tri · 1 sine · 2 ramp up · 3 saw down · 4 square</span>
+const WSKEW = <span class="c-sl">slider</span>(0.5, 0, 1)     <span class="c-cm">// skew: bends the LFO curve (0.5 = symmetric)</span>
+const FTYPE = <span class="c-sl">slider</span>(0, 0, 2, 1)    <span class="c-cm">// 0 12db · 1 24db · 2 ladder</span>
+
+<span class="c-cm">// ---------- 5 TALK ----------</span>
+const TALK  = <span class="c-sl">slider</span>(0, 0, 0.8)     <span class="c-cm">// talk layer level (0 = off)</span>
+const TRATE = <span class="c-sl">slider</span>(3, 0, 6, 1)    <span class="c-cm">// talk speed per bar: 0 1 · 1 2 · 2 3 · 3 4 · 4 6 · 5 8 · 6 seq &lt;2 4 6 8&gt;</span>
+const TCENT = <span class="c-sl">slider</span>(700, 200, 2000)<span class="c-cm">// vowel centre (Hz)</span>
+const TDEP  = <span class="c-sl">slider</span>(1400, 0, 3000) <span class="c-cm">// how far the vowel moves (Hz)</span>
+const TQ    = <span class="c-sl">slider</span>(4, 0.5, 12)    <span class="c-cm">// vowel sharpness</span>
+
+<span class="c-cm">// ---------- 6 GATE ----------</span>
+const GATE   = <span class="c-sl">slider</span>(0, 0, 5, 1)   <span class="c-cm">// volume chop per bar: 0 off · 1 4 · 2 8 · 3 16 · 4 6 · 5 12</span>
+const GDEPTH = <span class="c-sl">slider</span>(0.9, 0, 1)
+const GSHAPE = <span class="c-sl">slider</span>(0, 0, 4, 1)   <span class="c-cm">// 0 square (hard gate) · 1 tri · 2 sine · 3 saw · 4 ramp</span>
+
+<span class="c-cm">// ---------- 7 GROWL (per step: use with STEPS) ----------</span>
+const GROWL = <span class="c-sl">slider</span>(0, 0, 12)      <span class="c-cm">// FM amount at the peak of its sweep</span>
+const GRATE = <span class="c-sl">slider</span>(2, 0, 4, 1)    <span class="c-cm">// FM sweep per bar: 0 1 · 1 2 · 2 4 · 3 8 · 4 random per step</span>
+const GFMH  = <span class="c-sl">slider</span>(1.5, 0.25, 6)  <span class="c-cm">// FM ratio (1.5 = gritty, 1 = round, 3.5 = metallic)</span>
+const VSTEP = <span class="c-sl">slider</span>(0, 0, 2, 1)    <span class="c-cm">// vowel per step: 0 off · 1 &lt;a o e i&gt; · 2 random vowels</span>
+const GLITCH= <span class="c-sl">slider</span>(1, 1, 16, 1)   <span class="c-cm">// random downsampling per step (1 = off)</span>
+
+<span class="c-cm">// ---------- 8 DIRT ----------</span>
+const DIST  = <span class="c-sl">slider</span>(3, 0, 10)
+const DTYPE = <span class="c-sl">slider</span>(0, 0, 8, 1)    <span class="c-cm">// 0 scurve · 1 soft · 2 hard · 3 cubic · 4 diode · 5 asym · 6 fold · 7 sinefold · 8 chebyshev</span>
+const SHAPE = <span class="c-sl">slider</span>(0, 0, 0.9)
+const CRUSH = <span class="c-sl">slider</span>(16, 1, 16)     <span class="c-cm">// bit depth (16 = clean)</span>
+
+<span class="c-cm">// ---------- 9 ENVELOPE + SPACE ----------</span>
+const SWELL = <span class="c-sl">slider</span>(0.02, 0.002, 0.6)  <span class="c-cm">// attack: slow = the note swells in</span>
+const DEC   = <span class="c-sl">slider</span>(0.3, 0.05, 1.5)
+const SUS   = <span class="c-sl">slider</span>(0.8, 0, 1)
+const REL   = <span class="c-sl">slider</span>(0.08, 0.01, 1)
+const LEG   = <span class="c-sl">slider</span>(1, 0.2, 2)         <span class="c-cm">// note length</span>
+const PHR   = <span class="c-sl">slider</span>(0, 0, 6)           <span class="c-cm">// phaser speed (0 = off)</span>
+const DLY   = <span class="c-sl">slider</span>(0, 0, 0.8)
+const ROOM  = <span class="c-sl">slider</span>(0.1, 0, 1)
+const LVL   = <span class="c-sl">slider</span>(0.42, 0, 1)
+
+<span class="c-cm">// ---------- the signal chain ----------</span>
+const wobRate = WOB.pick([0, 1, 2, 4, 8, 16, 3, 6, 12, <span class="c-str">&quot;&lt;4 4 8 [16 8]&gt;&quot;</span>, <span class="c-str">&quot;&lt;2 4 [8 16] 6&gt;&quot;</span>, <span class="c-str">&quot;&lt;1 2 4 8&gt;&quot;</span>])
+const fmSweep = GRATE.pick([sine.slow(1), sine.slow(0.5), sine.fast(4), sine.fast(8), rand])
+
+const synth = pat =&gt; pat
+  .s(OSC.pick([<span class="c-str">&quot;sawtooth&quot;</span>, <span class="c-str">&quot;square&quot;</span>, <span class="c-str">&quot;pulse&quot;</span>, <span class="c-str">&quot;supersaw&quot;</span>])).pw(PW).detune(0.35)
+  .attack(SWELL).decay(DEC).sustain(SUS).release(REL).clip(LEG)
+  .ftype(FTYPE.pick([<span class="c-str">&quot;12db&quot;</span>, <span class="c-str">&quot;24db&quot;</span>, <span class="c-str">&quot;ladder&quot;</span>]))
+  .lpf(WCUT).lpq(WRES)
+  .lpsync(wobRate).lpdepthfrequency(WOB.fmap(w =&gt; w ? 1 : 0).mul(WDEP)).lpdc(0).lpshape(WSHP).lpskew(WSKEW)
+  .lpenv(SWELL.fmap(a =&gt; a &gt; 0.05 ? 1.5 : 0)).lpattack(SWELL).lpsustain(0.7)   <span class="c-cm">// slow attack also opens the filter</span>
+  .fm(fmSweep.mul(GROWL)).fmh(GFMH)
+  .coarse(GLITCH.fmap(g =&gt; g &gt; 1 ? 1 : 0).pick([1, irand(GLITCH).add(1)]))
+  .distort(DIST).distorttype(DTYPE.pick([<span class="c-str">&quot;scurve&quot;</span>, <span class="c-str">&quot;soft&quot;</span>, <span class="c-str">&quot;hard&quot;</span>, <span class="c-str">&quot;cubic&quot;</span>, <span class="c-str">&quot;diode&quot;</span>, <span class="c-str">&quot;asym&quot;</span>, <span class="c-str">&quot;fold&quot;</span>, <span class="c-str">&quot;sinefold&quot;</span>, <span class="c-str">&quot;chebyshev&quot;</span>]))
+  .shape(SHAPE).crush(CRUSH)
+  .tremolosync(GATE.pick([0, 4, 8, 16, 6, 12])).tremolodepth(GATE.fmap(g =&gt; g ? 1 : 0).mul(GDEPTH))
+  .tremoloshape(GSHAPE.pick([<span class="c-str">&quot;square&quot;</span>, <span class="c-str">&quot;tri&quot;</span>, <span class="c-str">&quot;sine&quot;</span>, <span class="c-str">&quot;saw&quot;</span>, <span class="c-str">&quot;ramp&quot;</span>]))
+  .phaserrate(PHR).phaserdepth(PHR.fmap(r =&gt; r &gt; 0 ? 0.7 : 0))
+  .delay(DLY).delaytime(DT).delayfeedback(0.45)
+  .room(ROOM).roomsize(5)
+
+const voiced = pat =&gt; VSTEP.pick([pat, pat.vowel(<span class="c-str">&quot;&lt;a o e i&gt;*8&quot;</span>), pat.vowel(choose(<span class="c-str">&#x27;a&#x27;</span>, <span class="c-str">&#x27;e&#x27;</span>, <span class="c-str">&#x27;i&#x27;</span>, <span class="c-str">&#x27;o&#x27;</span>, <span class="c-str">&#x27;u&#x27;</span>).segment(16))])
+
+$: voiced(synth(stepped))
+  .gain(B_ON.mul(LVL))
+  .orbit(2)
+
+$: voiced(synth(stepped.add(note(REESE.div(100)))))                  <span class="c-cm">// reese twin</span>
+  .gain(B_ON.mul(REESE.fmap(r =&gt; r &gt; 0 ? 1 : 0)).mul(LVL))
+  .orbit(2)
+
+$: synth(stepped).s(<span class="c-str">&quot;sawtooth&quot;</span>)                                       <span class="c-cm">// talk: moving band-pass on the same notes</span>
+  .bpf(TCENT).bpq(TQ)
+  .bpsync(TRATE.pick([1, 2, 3, 4, 6, 8, <span class="c-str">&quot;&lt;2 4 6 8&gt;&quot;</span>])).bpdepthfrequency(TDEP).bpdc(0)
+  .gain(B_ON.mul(TALK))
+  .orbit(3)
+
+$: roots.add(note(-12))                                               <span class="c-cm">// clean sub: roots only, no wobble, no steps</span>
+  .s(<span class="c-str">&quot;sine&quot;</span>).attack(SWELL).decay(DEC).sustain(SUS).release(REL).clip(LEG)
+  .gain(B_ON.mul(SUB))
+  .orbit(2)
+</code></pre>
+</section>
+<nav class="pager" aria-label="More tracks"><a href="15-acid-lab.html"><span>Previous</span>15 Acid Lab</a></nav>
+</main>
+<footer>
+<p>Made by <a href="https://github.com/bokk3">bokk3</a> with <a href="https://strudel.cc">Strudel</a>. Code is MIT licensed: remix it, credit it.</p>
+<p>Source, issues and raw files on <a href="https://github.com/bokk3/Strudel-techno">GitHub</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

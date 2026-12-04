@@ -3,7 +3,7 @@
     "title": "Strudel Techno",
     "repo": "bokk3/Strudel-techno",
     "url": "https://bokk3.github.io/Strudel-techno/",
-    "intro": "Twelve tracks written as code in Strudel, from classic techno and hard bounce to deep UK garage. Each one opens in your browser, and every knob is a slider you can drag while it plays."
+    "intro": "Sixteen tracks written as code in Strudel: classic techno, hard bounce, UK garage, full song journeys and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays."
   },
   "groups": [
     {
@@ -25,6 +25,16 @@
       "id": "club",
       "title": "Club tracks",
       "blurb": "Full arrangements that play from first bar to last: a drums-only intro and outro for mixing, builds and drops on 8-bar boundaries, and a MODE slider to hold any section live."
+    },
+    {
+      "id": "songs",
+      "title": "Song design",
+      "blurb": "Arrangements that keep moving: an energy curve inside every section, a motif that develops, fills, pre-drop silences, a fake-out drop, a half-time section and a key lift for the final drop."
+    },
+    {
+      "id": "labs",
+      "title": "Bass labs",
+      "blurb": "Two bass instruments with simple drums underneath. Nearly every synthesis and pattern feature Strudel has is on a slider: scales, ratchets, Euclidean masks, FM, wavefolders, wobble, talk, gates and per-step growl."
     }
   ],
   "tracks": [
@@ -171,6 +181,54 @@
       "sources": "909 samples and synths",
       "summary": "Hard bounce in 168 bars: a punchy tuned kick, an offbeat bounce bass, a hoover lead and two drops.",
       "idea": "The bass plays only the offbeats and scoops up into every note, so it bounces against the kick. In each build the bass and lead climb a full octave over eight bars, and drop 2 lifts the lead an octave and adds the ride."
+    },
+    {
+      "file": "13_journey.js",
+      "slug": "13-journey",
+      "title": "Journey",
+      "group": "songs",
+      "bpm": 124,
+      "key": "D minor, lifts to E",
+      "style": "Melodic techno",
+      "sources": "909 samples and synths",
+      "summary": "A 232-bar melodic techno journey where one motif develops from first statement to a doubled final drop a whole tone higher.",
+      "idea": "Each section has an energy curve that picks the hat pattern and opens the arp filter bar by bar. The motif is stated, inverted on FM keys in the break, hammered in the builds and answered in the drop. Builds end in a half bar of silence and an inhale; a DJ filter opens the bridge and closes the outro."
+    },
+    {
+      "file": "14_rave.js",
+      "slug": "14-rave",
+      "title": "Rave",
+      "group": "songs",
+      "bpm": 150,
+      "key": "E minor, lifts to F",
+      "style": "Hard rave techno",
+      "sources": "909 samples and synths",
+      "summary": "A hard rave track built on surprises: a fake-out drop, a half-time section, a double-time build and a one-semitone gear change.",
+      "idea": "The first build lands on a single huge hit followed by near-silence and a half-time beat with no bass. The real drop comes two sections later, with the hoover calling for two bars and the stabs answering for two. The final drop ratchets the bass on every eighth bar."
+    },
+    {
+      "file": "15_acid_lab.js",
+      "slug": "15-acid-lab",
+      "title": "Acid Lab",
+      "group": "labs",
+      "bpm": 145,
+      "key": "A minor",
+      "style": "Bass instrument: acid and reese",
+      "sources": "909 samples and synths",
+      "summary": "A modular bass synth on 70 sliders: note mangling, six oscillators, two-operator FM, a screaming ladder filter, nine distortions and more.",
+      "idea": "The signal order is notes, rhythm mangler, oscillator, FM, filter, pitch, dirt, movement, envelope and space. The mangler alone has speed, random ratchets, octave jumps, drop-outs, reverse, rotation, fragment looping, a Euclidean mask and swing."
+    },
+    {
+      "file": "16_wobble_lab.js",
+      "slug": "16-wobble-lab",
+      "title": "Wobble Lab",
+      "group": "labs",
+      "bpm": 140,
+      "key": "F minor",
+      "style": "Bass instrument: wobble, talk and growl",
+      "sources": "909 samples and synths",
+      "summary": "A bass instrument about what moves inside a held note: wobble, talk, gate and stepped neuro growl, over dubstep, 2-step or 4x4 drums.",
+      "idea": "Twelve wobble rates including per-bar sequences, a band-pass talk layer, five gate shapes and a step chopper. With the notes chopped into 16ths, every step gets its own FM amount, vowel and downsampling, which is where the neuro growl comes from."
     }
   ]
 }

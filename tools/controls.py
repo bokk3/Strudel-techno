@@ -38,7 +38,8 @@ KNOWN = {
 }
 PART = {"KICK": "kick", "CLAP": "clap", "HATS": "closed hats", "OPEN": "open hat", "RIDE": "ride",
         "PERC": "percussion", "SNARE": "snare", "RIM": "rimshot", "SHAKE": "shaker", "CRASH": "crash",
-        "FILL": "drum fill", "TOM": "tuned tom", "METAL": "metal ticks", "T_ON": "kick tail"}
+        "FILL": "drum fill", "TOM": "tuned tom", "METAL": "metal ticks", "T_ON": "kick tail",
+        "B_ON": "bass"}
 METHOD_DESC = {
     "gain": "Volume{of}", "postgain": "Volume{of}", "velocity": "Volume{of}",
     "lpf": "Low-pass cutoff{of}, in Hz", "hpf": "High-pass cutoff{of}, in Hz", "bpf": "Band-pass centre{of}, in Hz",
@@ -63,6 +64,8 @@ FIRST_WORD = re.compile(r"[\"'`][^a-z\"'`]*([a-z]+)")
 def _part_of(section):
     left, _, right = section.partition(":")
     words = [w if len(w) == 1 or any(c.isdigit() for c in w) else w.lower() for w in left.split()]
+    while words and words[0].isdigit():               # "1 Notes" -> "notes"
+        words = words[1:]
     part = " ".join(words)
     if part.startswith("synth") and right.strip():
         part += f" ({right.strip().lower()})"
@@ -134,9 +137,19 @@ def _section_title(raw):
     # "DRUM PANEL (0 off · 1 on) — sines + noise" -> "Drum panel: sines + noise"
     title = re.sub(r"\s*\([^)]*\)", "", raw).strip()
     title = re.sub(r"\s+[—–]\s+", ": ", title)
-    words = [w if any(c.isdigit() for c in w) or len(w.strip(":,")) == 1 else w.lower() for w in title.split()]
-    low = " ".join(words)
-    return low[:1].upper() + low[1:]
+    def fix(w):
+        core = w.strip(":,+")
+        if any(c.isdigit() for c in w) or len(core) == 1:
+            return w
+        if core in ("FM", "LFO", "UK", "DJ", "MC"):
+            return w                                  # acronyms such as FM, LFO
+        return w.lower()
+    words = [fix(w) for w in title.split()]
+    for i, w in enumerate(words):                     # capitalise the first word that starts with a letter
+        if w[:1].isalpha():
+            words[i] = w[:1].upper() + w[1:]
+            break
+    return " ".join(words)
 
 
 def extract(code):
@@ -148,7 +161,7 @@ def extract(code):
                 w = FIRST_WORD.search(line)
                 part = SOUND_PART.get(w.group(1)) if w else None
         m = SECTION.match(line)
-        if m:
+        if m and any(ch.isalpha() for ch in m.group(1)):
             section = _section_title(m.group(1))
             part = None
             continue
