@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound notes | Strudel Techno</title>
-<meta name="description" content="Ten tracks written as code in Strudel, from 158 BPM warehouse techno to deep UK garage. Each one opens in your browser, and every knob is a slider you can drag while it plays.">
+<meta name="description" content="Twelve tracks written as code in Strudel, from classic techno and hard bounce to deep UK garage. Each one opens in your browser, and every knob is a slider you can drag while it plays.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,6 +339,26 @@ percussion.</p>
   single chord with delay feedback around 0.6–0.8, high-passed so the
   echoes don't muddy the bass.</li>
 </ul>
+<h2 id="12-club-arrangement-phrases-builds-and-drops-tracks-1112">12. Club arrangement: phrases, builds and drops (tracks 11–12)</h2>
+<ul>
+<li><strong>Think in phrases of 8, 16 and 32 bars.</strong> DJs mix and dancers expect
+  changes on those boundaries. Every section length in tracks 11 and 12 is
+  a multiple of 8, so every change lands where people feel it coming.</li>
+<li><strong>Drums-only intro and outro.</strong> 16–32 bars of kick, hats and percussion
+  at each end gives a DJ room to beatmatch and blend without two basslines
+  or melodies clashing.</li>
+<li><strong>The song is one pattern.</strong> A timeline like <code>"&lt;0!32 1!16 2!32 ...&gt;"</code>
+  steps once per bar, and each layer asks <code>on(…)</code> whether it should play
+  in the current section. Holding MODE on a section is the live override.</li>
+<li><strong>Builds double.</strong> Rolls go 4 → 8 → 16 → 32 hits per bar, every two
+  bars. Each step doubles the rate, the rhythmic version of going up an
+  octave. A riser's high-pass sweeps upward at the same time.</li>
+<li><strong>Climb an octave.</strong> Multiplying a frequency by 2^x while x ramps 0 → 1
+  raises it exactly one octave, evenly in pitch (track 12's builds).</li>
+<li><strong>Contrast makes the drop.</strong> Take the kick and bass away in the break,
+  thin them in the build, then bring everything back on bar 1 of a
+  32-bar section, marked by a crash.</li>
+</ul>
 <h2 id="myths">Myths</h2>
 <ul>
 <li><em>"Golden-ratio tuning sounds best."</em> There's no psychoacoustic evidence
@@ -346,7 +366,7 @@ percussion.</p>
 <li><em>"432 Hz sounds better."</em> This is a global transposition. Every ratio
   stays the same, so consonance is identical.</li>
 </ul></article>
-<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#1-pitch-is-ratios-not-notes">Pitch is ratios, not notes</a></li><li><a href="#2-roughness-where-ugly-comes-from">Roughness: where &quot;ugly&quot; comes from</a></li><li><a href="#3-piano-tuning-beats-12-tet-vs-pure">Piano tuning beats (12-TET vs pure)</a></li><li><a href="#4-major-and-minor-are-mirror-images">Major and minor are mirror images</a></li><li><a href="#5-the-comma-why-pure-tuning-cant-loop">The comma: why pure tuning can&#x27;t loop</a></li><li><a href="#6-melody-rules-that-come-from-how-we-listen">Melody rules that come from how we listen</a></li><li><a href="#7-rhythm-is-slow-pitch">Rhythm is slow pitch</a></li><li><a href="#8-fm-harmonicity">FM harmonicity</a></li><li><a href="#9-using-it-in-reverse-screech-design-track-06">Using it in reverse: screech design (track 06)</a></li><li><a href="#10-kick-reverse-bass-track-07">Kick + reverse bass (track 07)</a></li><li><a href="#11-uk-garage-swing-space-swell-and-wobble-tracks-0810">UK garage: swing, space, swell and wobble (tracks 08–10)</a></li><li><a href="#myths">Myths</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#1-pitch-is-ratios-not-notes">Pitch is ratios, not notes</a></li><li><a href="#2-roughness-where-ugly-comes-from">Roughness: where &quot;ugly&quot; comes from</a></li><li><a href="#3-piano-tuning-beats-12-tet-vs-pure">Piano tuning beats (12-TET vs pure)</a></li><li><a href="#4-major-and-minor-are-mirror-images">Major and minor are mirror images</a></li><li><a href="#5-the-comma-why-pure-tuning-cant-loop">The comma: why pure tuning can&#x27;t loop</a></li><li><a href="#6-melody-rules-that-come-from-how-we-listen">Melody rules that come from how we listen</a></li><li><a href="#7-rhythm-is-slow-pitch">Rhythm is slow pitch</a></li><li><a href="#8-fm-harmonicity">FM harmonicity</a></li><li><a href="#9-using-it-in-reverse-screech-design-track-06">Using it in reverse: screech design (track 06)</a></li><li><a href="#10-kick-reverse-bass-track-07">Kick + reverse bass (track 07)</a></li><li><a href="#11-uk-garage-swing-space-swell-and-wobble-tracks-0810">UK garage: swing, space, swell and wobble (tracks 08–10)</a></li><li><a href="#12-club-arrangement-phrases-builds-and-drops-tracks-1112">Club arrangement: phrases, builds and drops (tracks 11–12)</a></li><li><a href="#myths">Myths</a></li></ol></nav>
 </div>
 </main>
 <footer>

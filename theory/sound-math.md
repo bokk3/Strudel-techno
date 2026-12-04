@@ -216,6 +216,26 @@ A screech is roughness on purpose, so the rules above get flipped:
   single chord with delay feedback around 0.6–0.8, high-passed so the
   echoes don't muddy the bass.
 
+## 12. Club arrangement: phrases, builds and drops (tracks 11–12)
+
+- **Think in phrases of 8, 16 and 32 bars.** DJs mix and dancers expect
+  changes on those boundaries. Every section length in tracks 11 and 12 is
+  a multiple of 8, so every change lands where people feel it coming.
+- **Drums-only intro and outro.** 16–32 bars of kick, hats and percussion
+  at each end gives a DJ room to beatmatch and blend without two basslines
+  or melodies clashing.
+- **The song is one pattern.** A timeline like `"<0!32 1!16 2!32 ...>"`
+  steps once per bar, and each layer asks `on(…)` whether it should play
+  in the current section. Holding MODE on a section is the live override.
+- **Builds double.** Rolls go 4 → 8 → 16 → 32 hits per bar, every two
+  bars. Each step doubles the rate, the rhythmic version of going up an
+  octave. A riser's high-pass sweeps upward at the same time.
+- **Climb an octave.** Multiplying a frequency by 2^x while x ramps 0 → 1
+  raises it exactly one octave, evenly in pitch (track 12's builds).
+- **Contrast makes the drop.** Take the kick and bass away in the break,
+  thin them in the build, then bring everything back on bar 1 of a
+  32-bar section, marked by a crash.
+
 ## Myths
 
 - *"Golden-ratio tuning sounds best."* There's no psychoacoustic evidence
