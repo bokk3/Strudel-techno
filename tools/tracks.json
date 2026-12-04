@@ -1,0 +1,75 @@
+{
+  "site": {
+    "title": "Strudel Techno",
+    "repo": "bokk3/Strudel-techno",
+    "url": "https://bokk3.github.io/Strudel-techno/",
+    "intro": "Ten tracks written as code in Strudel, from 158 BPM warehouse techno to deep UK garage. Each one opens in your browser, and every knob is a slider you can drag while it plays."
+  },
+  "groups": [
+    { "id": "techno", "title": "Hard techno", "blurb": "Where it started: distorted 909 kicks, rumble basslines, acid and stabs, with a drum on/off panel and a live arrangement switch." },
+    { "id": "studies", "title": "Sound design studies", "blurb": "Oscillators only, no samples. Each track tests one idea from the theory notes: tuning, polymeter, deliberate roughness, and the kick plus reverse bass." },
+    { "id": "garage", "title": "UK garage", "blurb": "Swing, 2-step kicks, ninth chords, and basslines that swell and wobble on a filter LFO locked to the bar." }
+  ],
+  "tracks": [
+    {
+      "file": "01_hard_techno.js", "slug": "01-hard-techno", "title": "Hard Techno", "group": "techno",
+      "bpm": 155, "key": "C minor", "style": "Hard techno", "sources": "909 samples and synths",
+      "summary": "The first one: a distorted 909 kick, a rolling rumble bass, an acid line and supersaw stabs.",
+      "idea": "A compact starting point. The rumble bass plays the three 16ths after each kick, so kick and bass take turns instead of fighting. Every layer has its own level and tone sliders."
+    },
+    {
+      "file": "02_roller.js", "slug": "02-roller", "title": "Roller", "group": "techno",
+      "bpm": 152, "key": "C minor", "style": "Hard techno", "sources": "909 samples and synths",
+      "summary": "A drum on/off panel, six switchable basslines, and three synths you can re-pattern live.",
+      "idea": "Switch sliders (0 or 1) turn parts on and off; selector sliders (0 to N) pick a pattern or a waveform from a list. The kick ducks the bass and synths through Strudel's built-in sidechain."
+    },
+    {
+      "file": "03_warehouse.js", "slug": "03-warehouse", "title": "Warehouse", "group": "techno",
+      "bpm": 158, "key": "F minor", "style": "Hard techno", "sources": "909 samples and synths",
+      "summary": "Everything from Roller, plus a MODE slider for the drop, the breakdown and a four-bar pre-drop build.",
+      "idea": "MODE 1 drops the kick and bass and brings in a pad. MODE 2 rolls the kick and snare from quarters to 32nds over a noise riser while everything is high-passed. Flip back to 0 when the roll hits 32nds."
+    },
+    {
+      "file": "04_overtone.js", "slug": "04-overtone", "title": "Overtone", "group": "studies",
+      "bpm": 140, "key": "A, just intonation", "style": "Trance techno", "sources": "Oscillators only",
+      "summary": "Arpeggios built from whole-number multiples of one frequency: the harmonic series, tuned pure.",
+      "idea": "TEMPER slides every note from pure ratios to piano tuning so you can hear thirds start to shimmer. POLAR mirrors the series upside down, which turns major into minor. PROG 3 plays the comma pump, a loop that drifts 21.5 cents flat each time round."
+    },
+    {
+      "file": "05_polymeter.js", "slug": "05-polymeter", "title": "Polymeter", "group": "studies",
+      "bpm": 148, "key": "A minor pentatonic", "style": "Hard techno", "sources": "Oscillators only",
+      "summary": "Three arp loops of 3, 4 and 5 steps that only line up again every 60 steps.",
+      "idea": "In minor pentatonic there are no semitones and no tritone, so any collision between the lanes stays consonant. Switch SCALE to add semitones and tension. A Euclidean pluck spreads K hits over 16 steps as evenly as possible."
+    },
+    {
+      "file": "06_screech.js", "slug": "06-screech", "title": "Screech", "group": "studies",
+      "bpm": 150, "key": "F phrygian", "style": "Dark hard techno", "sources": "Oscillators only",
+      "summary": "A dark screech lead built by using the consonance math in reverse.",
+      "idea": "A twin oscillator beats against the main one at around 28 Hz, the zone where sound turns from wobble into scream. A third voice sits a flat second above, the roughest interval there is. A ladder filter near self-oscillation, inharmonic FM and vowel formants do the rest."
+    },
+    {
+      "file": "07_reverse.js", "slug": "07-reverse", "title": "Reverse", "group": "studies",
+      "bpm": 150, "key": "G", "style": "Hard techno", "sources": "Oscillators only",
+      "summary": "Nothing but a four-layer tuned kick and a reverse bass that swells into every beat.",
+      "idea": "The kick is a noise click, a sine punch, a distorted tail and a sub, all tuned to the key. The reverse bass swells through each gap and cuts off just before the next kick, with pitch, filter and volume rising together. It sits exactly an octave above the kick."
+    },
+    {
+      "file": "08_2step.js", "slug": "08-2step", "title": "2-Step", "group": "garage",
+      "bpm": 132, "key": "F minor", "style": "UK garage", "sources": "909 samples and oscillators",
+      "summary": "Classic 2-step: swing, skippy kicks, minor-ninth stabs and a bass that swells and wobbles.",
+      "idea": "SWING pushes every second 16th late; 0.16 lands it at 58 percent. The bass has a clean sine sub and a mid layer that carries the wobble, so the low end stays solid. Synth vocal chops come from a saw through vowel formants."
+    },
+    {
+      "file": "09_wobble.js", "slug": "09-wobble", "title": "Wobble", "group": "garage",
+      "bpm": 136, "key": "G minor", "style": "Speed garage", "sources": "909 samples and oscillators",
+      "summary": "Speed garage built around the wobble bass: seven rates, five LFO shapes, a reese and a talk layer.",
+      "idea": "The wobble is a filter LFO locked to the bar, so it keeps moving through held notes. Two rate sequences change speed every bar, bassline-house style. In MODE 2 the wobble doubles in speed over a four-bar build."
+    },
+    {
+      "file": "10_deep.js", "slug": "10-deep", "title": "Deep", "group": "garage",
+      "bpm": 130, "key": "A minor", "style": "Deep and dub garage", "sources": "909 samples and oscillators",
+      "summary": "Everything breathes slowly: a scooping sub, a swirling reese, minor-eleventh pads and a dub echo stab.",
+      "idea": "The reese is two saws less than a hertz apart, slow enough that the beating reads as motion rather than roughness. A filter LFO opens it like a tide over one to four bars. The dub stab is one chord every two bars, drowned in delay."
+    }
+  ]
+}

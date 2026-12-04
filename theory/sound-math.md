@@ -1,7 +1,7 @@
 # Sound math: why some arps sound good
 
-Working notes behind tracks 04 and 05. The numbers come from `roughness.py`:
-the Plomp–Levelt (1965) roughness curve, using Sethares' (1993) formula,
+Working notes behind the tracks, from 04 (tuning) to 10 (deep garage). The roughness numbers come from
+`tools/roughness.py`: the Plomp–Levelt (1965) roughness curve, using Sethares' (1993) formula,
 summed over every pair of partials.
 
 ## 1. Pitch is ratios, not notes
@@ -179,6 +179,42 @@ A screech is roughness on purpose, so the rules above get flipped:
 - **Make it sound backwards.** Pitch (scoop up a few semitones), filter
   (opening) and volume all rise *together* during the swell, which is
   what a reversed decaying sound does.
+
+## 11. UK garage: swing, space, swell and wobble (tracks 08–10)
+
+- **Swing is a timing ratio.** Every second 16th is delayed. Strudel's
+  `swingBy(s, 8)` puts the off-16th at (1+s)/2 of the 8th: s = 0.12 gives
+  56 %, 0.16 gives 58 %, and 0.33 gives about 66 % (triplet shuffle). UKG
+  lives around 55–62 %. The ear hears it as "groove" because it sits
+  between the straight (1:1) and triplet (2:1) ratios.
+- **2-step = taking kicks away.** A kick on 1 and on the "and" of 3, with
+  snares on 2 and 4. The empty beats give the bassline room to speak.
+- **Extended chords without mud.** In a minor 9th (1 ♭3 5 ♭7 9), the 9th
+  sits a perfect fifth (3:2) above the 5th and the ♭7 a minor third above
+  the 5th. Voice every third above about C3 and spread the notes, and the
+  chord is rich but smooth (§2: thirds get rough in low registers).
+  Minor 11th voicing: root, 5, ♭7, ♭3 up an octave, 11.
+- **Wobble = an LFO on the filter cutoff.** In Strudel `lpsync(n)` gives
+  n sweeps per bar (n/4 per beat), and the phase follows the clock, so it
+  stays locked to the grid across notes. 4 = quarters, 8 = 8ths, 6 and 12
+  = triplets. `lpdepthfrequency` is how many Hz it opens. With `lpdc(0)`
+  it sweeps upward from the cutoff only. Higher `lpq` puts a resonant
+  peak on the sweep, which sounds like a vowel ("wow / yoi").
+- **Swell = attack time plus a filter envelope opening together.** The
+  same principle as the reverse bass (§10), stretched across whole notes.
+- **Reese = deliberate slow beating.** Two saws Δ Hz apart: at 0.3–3 Hz
+  it's a phase swirl, around 5–8 Hz a growl, and past about 15 Hz it turns
+  rough (§2). A third oscillator drifting at a different rate keeps the
+  swirl from repeating exactly.
+- **Keep the sub clean.** Wobble and detune the mid layer, never the
+  sine sub. Modulating the lowest octave causes level and phase swings
+  that make the low end feel weak on big systems. Keep the bass
+  fundamentals at about 41–82 Hz (E1–E2).
+- **Garage and dub tricks.** Use FM at whole-number ratios for organ and
+  e-piano tones (§8). A saw through `vowel()` gives synth "vocal chops".
+  `tremolosync` puts a tempo-synced volume pulse on pads. Dub stabs are a
+  single chord with delay feedback around 0.6–0.8, high-passed so the
+  echoes don't muddy the bass.
 
 ## Myths
 
