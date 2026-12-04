@@ -258,6 +258,28 @@ A screech is roughness on purpose, so the rules above get flipped:
 - **Keep the sub separate.** Every bass lab has a clean sine sub on the
   root, so the chaos in the mids never costs the low end.
 
+## 14. Clean low-mids and low-pass control (tracks 17–18)
+
+- **Give every layer its own band.** The kick body owns roughly
+  60–200 Hz, and the rumble sits under it, low-passed below about
+  250 Hz. Synths are high-passed above the 200–800 Hz zone, and claps
+  above about 450 Hz. Mud comes from several layers piling energy into
+  the same low-mid band, not from any one layer being loud.
+- **Low-pass sweeps sound even when they're exponential.** The ear
+  hears frequency in ratios (§1), so `from · (to / from)^p` moves at a
+  steady musical rate, where a linear sweep rushes through the lows and
+  crawls at the top.
+- **The master filter is a DJ filter.** Strudel's `djf` works on each
+  output bus. A cutoff in Hz maps to it as `djf = Hz^¼ / 22` (0.5 =
+  open). Driven from the song timeline, it closes breaks, opens builds
+  and fades the outro, and a knob caps it for live use.
+- **The reverb rumble.** Copy the kick, delay it a 16th, low-pass it and
+  send it into a long reverb: the hard-techno rumble that follows the
+  kick exactly, with none of its mids.
+- **A low-pass drop is contrast too.** Pushing the whole mix down to
+  about 500 Hz after a drop makes the kick feel physical and the
+  reopening feel like a second drop.
+
 ## Myths
 
 - *"Golden-ratio tuning sounds best."* There's no psychoacoustic evidence

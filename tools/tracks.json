@@ -3,7 +3,7 @@
     "title": "Strudel Techno",
     "repo": "bokk3/Strudel-techno",
     "url": "https://bokk3.github.io/Strudel-techno/",
-    "intro": "Sixteen tracks written as code in Strudel: classic techno, hard bounce, UK garage, full song journeys and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays."
+    "intro": "Eighteen tracks written as code in Strudel: very hard techno, classic techno, hard bounce, UK garage, full song journeys and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays."
   },
   "groups": [
     {
@@ -35,6 +35,11 @@
       "id": "labs",
       "title": "Bass labs",
       "blurb": "Two bass instruments with simple drums underneath. Nearly every synthesis and pattern feature Strudel has is on a slider: scales, ratchets, Euclidean masks, FM, wavefolders, wobble, talk, gates and per-step growl."
+    },
+    {
+      "id": "hard",
+      "title": "Very hard techno",
+      "blurb": "Full peak-time arrangements with a low-pass section: one master filter the song sweeps by itself, plus a low-pass per layer. Built to stay clean in the low-mids, so the kick and rumble hit hard instead of turning to mud."
     }
   ],
   "tracks": [
@@ -229,6 +234,30 @@
       "sources": "909 samples and synths",
       "summary": "A bass instrument about what moves inside a held note: wobble, talk, gate and stepped neuro growl, over dubstep, 2-step or 4x4 drums.",
       "idea": "Twelve wobble rates including per-bar sequences, a band-pass talk layer, five gate shapes and a step chopper. With the notes chopped into 16ths, every step gets its own FM amount, vowel and downsampling, which is where the neuro growl comes from."
+    },
+    {
+      "file": "17_industrial.js",
+      "slug": "17-industrial",
+      "title": "Industrial",
+      "group": "hard",
+      "bpm": 155,
+      "key": "F minor",
+      "style": "Industrial hard techno",
+      "sources": "909 samples and synths",
+      "summary": "232 bars of industrial hard techno: a reverb rumble under a distorted kick, metal percussion, screech stabs and a stripped tool section.",
+      "idea": "The rumble is the kick itself, delayed a 16th, low-passed under 200 Hz and sent into a long reverb. The master low-pass opens the intro from 300 Hz, closes the break to 1.2 kHz, reopens in the build and shuts the outro. Every synth is high-passed at MID_CUT so the low-mids stay clear."
+    },
+    {
+      "file": "18_peak.js",
+      "slug": "18-peak",
+      "title": "Peak",
+      "group": "hard",
+      "bpm": 160,
+      "key": "A minor",
+      "style": "Peak-time hard techno",
+      "sources": "909 samples and synths",
+      "summary": "Peak-time hard techno with an acid line that opens over 32 bars, a hoover lead and a low-pass drop that pushes the whole mix behind a wall.",
+      "idea": "After the first drop the master low-pass slams down to 500 Hz (the LOWDROP knob) for 16 bars while the kick thuds through, then a double-time build opens it back up into drop 2 with the acid at full resonance and the hoover an octave higher."
     }
   ]
 }
