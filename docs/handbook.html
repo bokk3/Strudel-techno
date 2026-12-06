@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handbook | Strudel Techno</title>
+<meta name="description" content="Eighteen practice tracks written as code in Strudel on the way to the set: hard techno, tuning studies, UK garage, song-design experiments and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><a class="home" href="index.html">Strudel Techno</a><nav aria-label="Main"><a href="index.html">The set</a><a href="practice.html">Practice</a><a href="theory.html">Sound notes</a><a href="handbook.html" aria-current="page">Handbook</a><a href="https://github.com/bokk3/Strudel-techno">GitHub</a></nav></header>
+<main>
+<div class="theory-layout"><article class="prose"><h1 id="sound-design-music-theory-handbook-for-agents">Sound Design &amp; Music Theory Handbook for Agents</h1>
+<p><em>A tool-agnostic field guide for AI agents (and humans) who make music in any production environment: a DAW (Ableton Live, FL Studio, Bitwig, Logic, Reaper), a soft synth (Vital, Serum), a code environment (Strudel, SuperCollider, Pure Data, Sonic Pi), or hardware.</em></p>
+<p>Written for the BOKK3 / Strudel-techno project, December 2026. Companion files: <a href="theory.html">sound-math.md</a> (the worked tuning math behind the tracks) and <a href="reference.html">strudel-reference.md</a> (all 481 documented Strudel functions).</p>
+<hr />
+<h2 id="0-how-to-use-this-document">0. How to use this document</h2>
+<p>Agents usually fail at music for one of three reasons: they reach for vague adjectives instead of numbers, they cannot hear the result, and they write everything at once. This handbook is built around a loop that avoids all three:</p>
+<ol>
+<li><strong>Intent.</strong> Write the target in physical terms first: tempo, key, register (in Hz), loudness role, stereo width, how it moves over time. "A dark bass" is not a spec; "sub at 41–55 Hz mono, saw layer 110–900 Hz low-passed at 600 Hz with an 8th-note envelope" is.</li>
+<li><strong>Principle.</strong> Pick the rule from this document that predicts the outcome (roughness, masking, phrase length, and so on).</li>
+<li><strong>Parameter.</strong> Translate it into the controls of <em>your</em> tool with the mapping table in section 13.</li>
+<li><strong>Verify.</strong> Measure what you cannot hear: render, then check spectrum, loudness, peak, mono compatibility and the arrangement map (section 15). If you have no renderer, simulate: evaluate the pattern, list the events per section, and check the numbers.</li>
+<li><strong>Iterate small.</strong> Change one thing per pass. Keep what you measured.</li>
+</ol>
+<p>Every section ends with a <strong>Do / Avoid</strong> box. The numbers are starting points that working producers converge on, not laws; when a reference track disagrees with the handbook, the reference wins.</p>
+<hr />
+<h2 id="1-the-physics-you-need">1. The physics you need</h2>
+<h3 id="11-frequency-pitch-cents">1.1 Frequency, pitch, cents</h3>
+<ul>
+<li>Pitch is perceived on a log scale. An octave is a frequency ratio of 2:1, and one equal-tempered semitone is 2^(1/12) ≈ 1.0595.</li>
+<li><strong>Cents</strong>: <code>cents = 1200 · log2(f2 / f1)</code>. 100 cents = 1 semitone. Trained listeners notice about 5–10 cents in the midrange; detuning by a few cents is heard as movement (chorus), not as wrong notes.</li>
+<li>MIDI to Hz: <code>f = 440 · 2^((midi − 69) / 12)</code>. Hz to MIDI: <code>69 + 12 · log2(f / 440)</code>.</li>
+</ul>
+<p>Bass-register reference (A4 = 440 Hz), the zone where most club mistakes happen:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Hz</th>
+<th>Note</th>
+<th>Hz</th>
+<th>Note</th>
+<th>Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>32.7</td>
+<td>C2</td>
+<td>65.4</td>
+<td>C3</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>36.7</td>
+<td>D2</td>
+<td>73.4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E1</td>
+<td>41.2</td>
+<td>E2</td>
+<td>82.4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F1</td>
+<td>43.7</td>
+<td>F2</td>
+<td>87.3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>G1</td>
+<td>49.0</td>
+<td>G2</td>
+<td>98.0</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A1</td>
+<td>55.0</td>
+<td>A2</td>
+<td>110.0</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B1</td>
+<td>61.7</td>
+<td>B2</td>
+<td>123.5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule of thumb: a sub fundamental below ~35 Hz (lower than C#1) is felt more than heard and eats amplifier power; most club subs live between E1 and B1 (41–62 Hz).</p>
+<h3 id="12-the-harmonic-series-and-why-waveforms-sound-different">1.2 The harmonic series and why waveforms sound different</h3>
+<p>A periodic sound at f contains energy only at integer multiples: f, 2f, 3f, ... The <em>recipe</em> of those harmonics is the timbre.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Harmonics present</th>
+<th>Amplitude of nth harmonic</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sine</td>
+<td>1 only</td>
+<td>—</td>
+<td>pure, sub, "felt"</td>
+</tr>
+<tr>
+<td>Triangle</td>
+<td>odd only</td>
+<td>1/n²</td>
+<td>soft, flute-like, a sine with a little edge</td>
+</tr>
+<tr>
+<td>Square (50 %)</td>
+<td>odd only</td>
+<td>1/n</td>
+<td>hollow, clarinet-like, woody</td>
+</tr>
+<tr>
+<td>Pulse (narrow)</td>
+<td>all except multiples of 1/width</td>
+<td>varies</td>
+<td>nasal, thin, reedy</td>
+</tr>
+<tr>
+<td>Sawtooth</td>
+<td>all</td>
+<td>1/n</td>
+<td>bright, buzzy, the "string/brass" raw material</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>continuous spectrum</td>
+<td>—</td>
+<td>air, hats, risers, breath</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consequence: the same note on a saw reaches far higher in the spectrum than on a triangle, so it collides with more instruments (section 7) and passes through more of a filter's range.</p>
+<h3 id="13-consonance-is-mostly-physics-partly-culture">1.3 Consonance is mostly physics, partly culture</h3>
+<p>Two tones sound smooth when their harmonics either coincide or sit far apart. Harmonics that land <em>close but not on top of each other</em> inside one auditory filter produce fast beating, heard as <strong>roughness</strong> (Plomp–Levelt; Sethares extended it to any timbre). Roughness peaks when two partials are about a quarter of a critical band apart and vanishes beyond about one critical band.</p>
+<p>The auditory filter width (equivalent rectangular bandwidth, Glasberg &amp; Moore 1990) is <code>ERB(f) = 24.7 · (4.37 · f / 1000 + 1)</code> Hz:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Centre</th>
+<th>ERB</th>
+<th>Centre</th>
+<th>ERB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 Hz</td>
+<td>30 Hz</td>
+<td>1 kHz</td>
+<td>133 Hz</td>
+</tr>
+<tr>
+<td>100 Hz</td>
+<td>36 Hz</td>
+<td>2 kHz</td>
+<td>241 Hz</td>
+</tr>
+<tr>
+<td>250 Hz</td>
+<td>52 Hz</td>
+<td>4 kHz</td>
+<td>457 Hz</td>
+</tr>
+<tr>
+<td>500 Hz</td>
+<td>79 Hz</td>
+<td>8 kHz</td>
+<td>888 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why low chords turn to mud:</strong> at 100 Hz one critical band is 36 Hz wide, wider than a major third (100 → 126 Hz is 26 Hz). So a third that is sweet at C4 is rough at C2. This is the physical root of the old rule "keep wide intervals in the bass, close ones on top" and of the mixing rule "one bass note at a time."</p>
+<p>Simple-ratio intervals and their size in cents (just) vs 12-TET:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Ratio</th>
+<th>Just cents</th>
+<th>12-TET</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Octave</td>
+<td>2:1</td>
+<td>1200.0</td>
+<td>1200</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fifth</td>
+<td>3:2</td>
+<td>702.0</td>
+<td>700</td>
+<td>−2.0</td>
+</tr>
+<tr>
+<td>Fourth</td>
+<td>4:3</td>
+<td>498.0</td>
+<td>500</td>
+<td>+2.0</td>
+</tr>
+<tr>
+<td>Major third</td>
+<td>5:4</td>
+<td>386.3</td>
+<td>400</td>
+<td>+13.7</td>
+</tr>
+<tr>
+<td>Minor third</td>
+<td>6:5</td>
+<td>315.6</td>
+<td>300</td>
+<td>−15.6</td>
+</tr>
+<tr>
+<td>Major sixth</td>
+<td>5:3</td>
+<td>884.4</td>
+<td>900</td>
+<td>+15.6</td>
+</tr>
+<tr>
+<td>Minor sixth</td>
+<td>8:5</td>
+<td>813.7</td>
+<td>800</td>
+<td>−13.7</td>
+</tr>
+<tr>
+<td>Harmonic 7th</td>
+<td>7:4</td>
+<td>968.8</td>
+<td>1000</td>
+<td>+31.2</td>
+</tr>
+<tr>
+<td>Major 2nd</td>
+<td>9:8</td>
+<td>203.9</td>
+<td>200</td>
+<td>−3.9</td>
+</tr>
+<tr>
+<td>Minor 2nd</td>
+<td>16:15</td>
+<td>111.7</td>
+<td>100</td>
+<td>−11.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fifths and fourths of equal temperament are almost pure; the thirds and sixths are 14–16 cents off and beat. That is why long, sustained, bright major chords on saws "shimmer" (and why a fifth-only power chord sounds solid under distortion: distortion multiplies the beating of impure intervals).</p>
+<h3 id="14-loudness-is-not-level">1.4 Loudness is not level</h3>
+<ul>
+<li>Loudness grows roughly as a doubling per +10 dB, not per +6 dB.</li>
+<li>Hearing is least sensitive in the bass and most sensitive around 2–5 kHz (ear-canal resonance). The equal-loudness contours (current standard: <strong>ISO 226:2023</strong>) bend hardest at low playback levels. Practical result: a mix balanced loud sounds bass-light when quiet, and vice versa. Check at two levels.</li>
+<li><strong>Masking</strong>: a loud sound hides quieter sounds near it in frequency, much more strongly <em>upward</em> (a loud low sound masks higher ones more than the reverse) and also in time (a few ms before, up to ~100 ms after a loud hit).</li>
+<li><strong>Missing fundamental</strong>: the brain infers a fundamental from its harmonics. A 50 Hz bass with strong 100/150/200 Hz harmonics is still heard as 50 Hz on a phone speaker. This is why bass gets a saturated upper layer.</li>
+<li><strong>Temporal modulation</strong>: amplitude fluctuations around 4 Hz feel like "pulsing" (fluctuation strength peaks there); around 30–150 Hz they turn into roughness. Tremolo and wobble rates should be chosen with this in mind: tempo-synced 1/4 to 1/16 is "groove", ≥ 30 Hz becomes "texture/grit."</li>
+</ul>
+<h3 id="15-time-phase-and-space">1.5 Time, phase and space</h3>
+<ul>
+<li><strong>Precedence (Haas) effect</strong>: a second copy of a sound arriving within ~1–5 ms (clicks) or up to ~40 ms (complex sounds) fuses with the first and is localized at the first arrival. Beyond that it becomes an echo. Use: short L/R delays widen without being heard as echo. Danger: those widened parts can partly cancel when summed to mono.</li>
+<li><strong>Phase cancellation</strong>: two copies of a low sound, offset by half a period, cancel. At 50 Hz half a period is 10 ms. Layered kicks and basses must be aligned and phase-checked; stereo effects on sub frequencies cancel on mono club systems.</li>
+<li><strong>Comb filtering</strong>: a sound mixed with a copy delayed by d ms gets notches every 1000/d Hz. Delays between ~1 and 20 ms are "flanger/chorus" territory, not "echo".</li>
+</ul>
+<p><strong>Do:</strong> reason in Hz and ERB; keep the low end simple; test at two volumes. <strong>Avoid:</strong> close intervals below ~150 Hz, stereo effects below ~120 Hz, judging bass on small speakers only.</p>
+<hr />
+<h2 id="2-pitch-systems">2. Pitch systems</h2>
+<ul>
+<li><strong>12-TET</strong> is the default of every DAW. Everything in sections 3–4 assumes it.</li>
+<li><strong>Just intonation</strong> (simple ratios) sounds pure for drones and sustained chords but cannot modulate freely (the syntonic comma 81:80 ≈ 21.5 cents makes stacked pure intervals drift; see sound-math.md §5). Use it in code environments for static drones, pads and arpeggios over one root.</li>
+<li><strong>Other equal divisions</strong>: 24-TET (quarter tones, 50 cents) approximates many Arabic maqam intervals; 19, 22, 31 and 53 divisions approximate just thirds better than 12. Javanese gamelan uses <em>sléndro</em> (five roughly equal steps) and <em>pélog</em> (seven unequal steps from which five-note modes are taken), and no two gamelan are tuned identically. Indian raga and Arabic/Turkish maqam treat intonation as part of the mode itself (the exact height of a note can differ ascending vs descending).</li>
+<li>In practice: 12-TET + pitch bends/glides gets you most of the "world" flavour in electronic music; true microtonality needs a tuning file (Scala .scl / MTS-ESP) or a code tool (Strudel <code>xen("31edo")</code>, SuperCollider <code>Tuning</code>).</li>
+</ul>
+<hr />
+<h2 id="3-harmony">3. Harmony</h2>
+<h3 id="31-scales-and-modes-by-colour">3.1 Scales and modes, by colour</h3>
+<p>Order the seven diatonic modes from brightest to darkest (each step lowers one note):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Formula vs major</th>
+<th>Colour note</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lydian</td>
+<td>#4</td>
+<td>#4</td>
+<td>floating, cinematic, trance breakdowns</td>
+</tr>
+<tr>
+<td>Ionian (major)</td>
+<td>—</td>
+<td>—</td>
+<td>pop, happy hardcore, anthems</td>
+</tr>
+<tr>
+<td>Mixolydian</td>
+<td>b7</td>
+<td>b7</td>
+<td>rock, funk, festival "big room"</td>
+</tr>
+<tr>
+<td>Dorian</td>
+<td>b3 b7</td>
+<td>natural 6</td>
+<td>house, deep house, jazzy techno</td>
+</tr>
+<tr>
+<td>Aeolian (natural minor)</td>
+<td>b3 b6 b7</td>
+<td>b6</td>
+<td>trance, hard techno, most dance music</td>
+</tr>
+<tr>
+<td>Phrygian</td>
+<td>b2 b3 b6 b7</td>
+<td>b2</td>
+<td>dark techno, EBM, gabber, Spanish/Middle-Eastern feel</td>
+</tr>
+<tr>
+<td>Locrian</td>
+<td>b2 b3 b5 b6 b7</td>
+<td>b5</td>
+<td>unstable, horror, rarely as a home key</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plus: <strong>harmonic minor</strong> (minor with natural 7: dramatic, the raised 7th "leads" to the root; Phrygian dominant = its 5th mode, the classic "Arabic" techno lead), <strong>minor pentatonic</strong> (5 notes, no semitones, nothing clashes: safest choice for riffs over droning bass), <strong>blues</strong> (minor pentatonic + b5).</p>
+<p>Agent rule: in dance music, choose a <strong>mode per track</strong> and stay in it; colour comes from the bass pedal and from which chord tone sits on top, not from key changes. Key <em>lifts</em> (up 1–2 semitones for the last drop) are a separate, deliberate move.</p>
+<h3 id="32-chords-and-function-acoustic-and-pop-traditions">3.2 Chords and function (acoustic and pop traditions)</h3>
+<ul>
+<li><strong>Triads</strong> stack thirds: major (4+3 semitones), minor (3+4), diminished (3+3), augmented (4+4). Sevenths add another third.</li>
+<li><strong>Function</strong> (common-practice and pop): tonic (I, vi, iii) = home; subdominant (IV, ii) = away; dominant (V, vii°) = tension that wants to resolve to I. Strongest root motion: down a fifth (V→I, ii→V). Common loops: I–V–vi–IV (pop), vi–IV–I–V (same loop from minor), i–VI–III–VII (Aeolian anthem), i–VII–VI–VII (rave/trance), ii–V–I (jazz), I–IV–V (blues/rock; 12-bar blues = I I I I / IV IV I I / V IV I I).</li>
+<li><strong>Modal harmony</strong> (much of techno, house, ambient, also folk and raga-based music): no V→I pull; a drone or pedal root, and chords chosen for colour. Moving between i and a chord a whole step down (i–bVII) is the backbone of countless rave tracks.</li>
+<li><strong>Extended chords</strong> (7, 9, 11, 13) are the sound of deep house, jazz and garage: m7, m9, maj7, 7sus4. Voice them so the top three notes carry the colour and the bass plays only the root.</li>
+<li><strong>Stabs</strong>: a whole chord on one short hit (house organ stab, rave stab, "chord memory"). One transposed chord shape moving in parallel is a genre signature of Detroit techno and UK garage. It breaks the classical "no parallel fifths" rule on purpose: parallel motion fuses voices into one timbre, which is exactly what a stab wants.</li>
+</ul>
+<h3 id="33-voice-leading-from-perception-huron">3.3 Voice leading from perception (Huron)</h3>
+<p>David Huron derived most classical voice-leading rules from six perceptual principles: <strong>toneness</strong> (clearer pitch in the middle register), <strong>temporal continuity</strong>, <strong>minimum masking</strong> (critical bands), <strong>tonal fusion</strong> (unisons, octaves and fifths fuse into one sound), <strong>pitch proximity</strong> (small steps keep a line coherent), and <strong>pitch co-modulation</strong> (voices moving together fuse). Use them in reverse:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate lines (counter-melody, call and response)</td>
+<td>different registers, contrary motion, offset rhythms, avoid parallel octaves/fifths</td>
+</tr>
+<tr>
+<td>One fat composite sound (stab, supersaw, layered lead)</td>
+<td>parallel motion, unison/octave/fifth stacking, identical rhythm</td>
+</tr>
+<tr>
+<td>Smooth chord changes</td>
+<td>keep common tones, move other voices by step, wide spacing low, close spacing high</td>
+</tr>
+<tr>
+<td>A melody that "leads"</td>
+<td>approach the target by step from above or below; end phrases on chord tones</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Do:</strong> choose a mode first, voice wide in the bass and close on top, let one chord tone change at a time. <strong>Avoid:</strong> thirds below ~C3, full triads in the sub, chords that change on every beat in club music.</p>
+<hr />
+<h2 id="4-melody">4. Melody</h2>
+<p>Statistical regularities found across musical cultures (Huron, <em>Sweet Anticipation</em>; Narmour):</p>
+<ul>
+<li><strong>Proximity</strong>: most melodic steps are 1–2 semitones; leaps are rarer.</li>
+<li><strong>Gap fill / regression to the mean</strong>: after a large leap, the line usually turns back by step.</li>
+<li><strong>Arch shape</strong>: phrases tend to rise then fall; phrase endings descend.</li>
+<li><strong>Repetition with variation</strong>: AABA, call-response (question rises / answer falls), sequence (repeat a motif transposed).</li>
+<li><strong>Pedal</strong>: one repeated note under or over a moving line (the trance/techno arp trick).</li>
+</ul>
+<p>For club music specifically:</p>
+<ul>
+<li>A hook is <strong>2–4 bars, 3–7 distinct pitches</strong>, repeating; memorability comes from rhythm more than pitch. Sing it: if it can't be sung or whistled, simplify.</li>
+<li>Put the hook in <strong>C4–C6</strong> (≈ 260–1050 Hz fundamental), where hearing is sensitive and the kick/bass don't mask it.</li>
+<li>Use <strong>chord tones on strong beats</strong>, passing tones on weak ones.</li>
+<li>Rhythmic displacement (the same 3-note cell placed against a 4/4 grid, e.g. dotted-8th patterns) generates more hypnotic motion than new notes do.</li>
+<li>Octave-doubling a hook and adding one fifth above makes it bigger without making it busier.</li>
+</ul>
+<hr />
+<h2 id="5-rhythm-meter-and-groove">5. Rhythm, meter and groove</h2>
+<h3 id="51-grid-and-meter">5.1 Grid and meter</h3>
+<ul>
+<li>4/4 at the bar level; 16 steps per bar is the step-sequencer default. Ternary feels (12/8, triplets) are the swing world.</li>
+<li><strong>Downbeat</strong> (1) carries the most weight, then 3, then 2/4, then off-beats. In four-on-the-floor music the kick owns every beat, so syncopation moves to the bass, hats and stabs.</li>
+<li><strong>Off-beat 8ths</strong> (the "and") are the most important secondary position: open hat, off-beat bass (trance, hard techno, "rolling" bass), stabs.</li>
+</ul>
+<h3 id="52-euclidean-and-world-timelines">5.2 Euclidean and world timelines</h3>
+<p>Spreading k hits as evenly as possible over n steps (Toussaint 2005) regenerates many traditional timelines:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>E(k,n)</th>
+<th>Pattern (x = hit)</th>
+<th>Known as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E(3,8)</td>
+<td>x..x..x.</td>
+<td>tresillo / habanera, reggaeton and dembow basis</td>
+</tr>
+<tr>
+<td>E(5,8)</td>
+<td>x.xx.xx.</td>
+<td>cinquillo (Cuba)</td>
+</tr>
+<tr>
+<td>E(2,5)</td>
+<td>x.x..</td>
+<td>Persian, 5/8</td>
+</tr>
+<tr>
+<td>E(3,4)</td>
+<td>x.xx</td>
+<td>cumbia, calypso feel</td>
+</tr>
+<tr>
+<td>E(5,12)</td>
+<td>x..x.x..x.x.</td>
+<td>West African bell family</td>
+</tr>
+<tr>
+<td>E(7,16)</td>
+<td>x..x.x.x..x.x.x.</td>
+<td>samba / baião flavour</td>
+</tr>
+<tr>
+<td>E(5,16)</td>
+<td>x..x..x..x..x...</td>
+<td>bossa feel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Son clave = tresillo bar + a two-hit answering bar ("3-2" or "2-3" depending on which bar starts). Rotating a Euclidean pattern changes its accent while keeping its evenness.</p>
+<h3 id="53-polymeter-and-polyrhythm">5.3 Polymeter and polyrhythm</h3>
+<ul>
+<li><strong>Polyrhythm</strong>: different subdivisions in the same span (3 against 4, 3 against 2). Felt as tension against the beat.</li>
+<li><strong>Polymeter</strong>: loops of different lengths (a 3-step or 5-step riff over 16 steps) that drift and realign every LCM steps. The single most effective way to make a static techno loop evolve without writing new material (3 over 16 realigns every 48 steps = 3 bars).</li>
+</ul>
+<h3 id="54-swing-and-microtiming">5.4 Swing and microtiming</h3>
+<ul>
+<li>Swing delays every second subdivision. Expressed as a ratio, 50 % = straight, ~54–58 % = house/garage "shuffle", 66.7 % = full triplet swing. In ms at tempo: one 16th at 130 BPM is 115 ms, so 58 % swing moves the off-16th ≈ 18 ms late.</li>
+<li>UK garage and 2-step use heavy 16th swing on hats and percussion while the kick and snare stay straight.</li>
+<li>Humanize: ±5–15 ms timing and ±5–15 % velocity on hats and percussion; never on the kick in club music.</li>
+<li>Pushing hats slightly early increases urgency; pushing snares/claps slightly late makes a "lazy" groove.</li>
+</ul>
+<h3 id="55-delay-times">5.5 Delay times</h3>
+<p><code>ms per beat = 60000 / BPM</code>. Dotted = ×1.5, triplet = ×2/3.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>BPM</th>
+<th>1/4</th>
+<th>1/8</th>
+<th>dotted 1/8</th>
+<th>1/16</th>
+<th>1 bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>120</td>
+<td>500</td>
+<td>250</td>
+<td>375</td>
+<td>125</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>128</td>
+<td>469</td>
+<td>234</td>
+<td>352</td>
+<td>117</td>
+<td>1875</td>
+</tr>
+<tr>
+<td>130</td>
+<td>462</td>
+<td>231</td>
+<td>346</td>
+<td>115</td>
+<td>1846</td>
+</tr>
+<tr>
+<td>135</td>
+<td>444</td>
+<td>222</td>
+<td>333</td>
+<td>111</td>
+<td>1778</td>
+</tr>
+<tr>
+<td>140</td>
+<td>429</td>
+<td>214</td>
+<td>321</td>
+<td>107</td>
+<td>1714</td>
+</tr>
+<tr>
+<td>150</td>
+<td>400</td>
+<td>200</td>
+<td>300</td>
+<td>100</td>
+<td>1600</td>
+</tr>
+<tr>
+<td>160</td>
+<td>375</td>
+<td>188</td>
+<td>281</td>
+<td>94</td>
+<td>1500</td>
+</tr>
+<tr>
+<td>174</td>
+<td>345</td>
+<td>172</td>
+<td>259</td>
+<td>86</td>
+<td>1379</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the same numbers for compressor and sidechain release, reverb pre-delay (1/32 or 1/64) and LFO periods.</p>
+<hr />
+<h2 id="6-form-and-arrangement">6. Form and arrangement</h2>
+<h3 id="61-acoustic-and-song-forms">6.1 Acoustic and song forms</h3>
+<ul>
+<li><strong>Strophic</strong> (AAA: folk, hymns), <strong>AABA</strong> (32-bar standard), <strong>verse-chorus</strong> (pop), <strong>12-bar blues</strong>, <strong>binary/ternary</strong> (AB, ABA: Baroque dances, minuet-trio), <strong>rondo</strong> (ABACA), <strong>sonata</strong> (exposition–development–recapitulation), <strong>theme and variations</strong>.</li>
+<li>Raga performance: slow unmetered exploration (alap) before the rhythm cycle (tala) enters, then increasing density and speed. This is structurally the same as a long techno intro into a peak.</li>
+<li>Common to all: <strong>contrast</strong> (new material, register, density) and <strong>return</strong> (the familiar thing again, now heard as an arrival).</li>
+</ul>
+<h3 id="62-club-arrangement">6.2 Club arrangement</h3>
+<p>Dance music is built for DJs: phrases of <strong>8, 16 and 32 bars</strong>; something changes at every 8-bar boundary, something big at every 16 or 32.</p>
+<p>Typical club structure (bars, at 125–140 BPM ≈ 6–7 minutes):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Bars</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intro</td>
+<td>16–32</td>
+<td>kick + percussion, DJ-friendly, little harmony</td>
+</tr>
+<tr>
+<td>Groove / build-in</td>
+<td>16–32</td>
+<td>bass enters, hats open up</td>
+</tr>
+<tr>
+<td>Main 1</td>
+<td>32</td>
+<td>hook appears, full drums</td>
+</tr>
+<tr>
+<td>Breakdown</td>
+<td>16–32</td>
+<td>kick out, harmony and melody exposed, space</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>8–16</td>
+<td>risers, snare/clap rolls, filter opening, density rising</td>
+</tr>
+<tr>
+<td>Drop / Main 2</td>
+<td>32</td>
+<td>the payoff: everything at once, often a variation</td>
+</tr>
+<tr>
+<td>Outro</td>
+<td>16–32</td>
+<td>strip back to drums for the next mix</td>
+</tr>
+</tbody>
+</table></div>
+<p>Energy tools, from small to large:</p>
+<ol>
+<li><strong>Addition/subtraction</strong>: one element in or out per 8 bars. Removing an element is as strong as adding one; a section without hats or without the clap focuses the ear on kick + bass + synths.</li>
+<li><strong>Fills</strong> in the last bar of each 8 (drum fill, reverse cymbal, short drop-out).</li>
+<li><strong>The gap</strong>: half a bar or one beat of silence before the drop. The most powerful 0-cost trick in dance music.</li>
+<li><strong>Filter sweeps</strong>: open a low-pass over 8–16 bars; sweep <em>exponentially</em> in Hz (linearly in octaves), otherwise most of the sweep happens at the end.</li>
+<li><strong>Risers</strong>: noise with a rising high-pass/band-pass, pitch risers (+12 to +24 semitones over 8 bars), snare rolls with doubling density (1/4 → 1/8 → 1/16 → 1/32).</li>
+<li><strong>Key lift</strong> for the final drop (+1 or +2 semitones).</li>
+<li><strong>Sidechain depth</strong> increasing toward the drop (the "breathing" gets stronger).</li>
+</ol>
+<p><strong>Do:</strong> plan the bar map before writing sounds; change something every 8 bars; plan at least one section without hats and one without clap. <strong>Avoid:</strong> everything playing from bar 1, breakdowns that keep the full bass, builds longer than 16 bars without a new event.</p>
+<hr />
+<h2 id="7-frequency-map-and-the-mix">7. Frequency map and the mix</h2>
+<h3 id="71-where-things-live">7.1 Where things live</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Range</th>
+<th>Contains</th>
+<th>Typical problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sub</td>
+<td>20–60 Hz</td>
+<td>kick fundamental, sub bass</td>
+<td>rumble, inaudible on small speakers, eats headroom</td>
+</tr>
+<tr>
+<td>Bass</td>
+<td>60–120 Hz</td>
+<td>kick body, bass fundamental and 2nd harmonic</td>
+<td>kick/bass collision</td>
+</tr>
+<tr>
+<td>Low-mid</td>
+<td>120–400 Hz</td>
+<td>bass harmonics, warmth of pads, snare body</td>
+<td><strong>mud</strong> (250–400 Hz), boominess</td>
+</tr>
+<tr>
+<td>Mid</td>
+<td>400 Hz–2 kHz</td>
+<td>the "note" of most instruments, vocals, stabs</td>
+<td>boxiness (500–800 Hz), honk (1 kHz)</td>
+</tr>
+<tr>
+<td>Upper mid</td>
+<td>2–5 kHz</td>
+<td>presence, attack, clap/snare crack, leads</td>
+<td>harshness, ear fatigue (most sensitive region)</td>
+</tr>
+<tr>
+<td>High</td>
+<td>5–10 kHz</td>
+<td>hats, sibilance, brightness</td>
+<td>sizzle, sibilance</td>
+</tr>
+<tr>
+<td>Air</td>
+<td>10–20 kHz</td>
+<td>shimmer, cymbal air</td>
+<td>brittle, nobody over 40 hears it well</td>
+</tr>
+</tbody>
+</table></div>
+<p>Practical moves:</p>
+<ul>
+<li><strong>High-pass everything that isn't kick or bass</strong> at 100–200 Hz (pads, leads, hats much higher, 300–600 Hz or more).</li>
+<li><strong>Low-pass</strong> basses and noisy layers above their useful range; techno bass layers rarely need content above 3–5 kHz.</li>
+<li><strong>Cut mud</strong>: 2–4 dB around 250–400 Hz on pads and bass layers is the most common single fix.</li>
+<li><strong>Kick vs bass</strong>: choose who owns the sub. Either the kick owns 40–60 Hz and the bass is side-chained/ducked under it, or the bass owns the sub and the kick is a short click+body (tuned, ~100 Hz punch) sitting <em>between</em> bass notes (off-beat bass).</li>
+<li><strong>Tune the kick</strong> to the key: the kick's fundamental (often 45–65 Hz) should be the root or the fifth of the track's key, or at least not a semitone off.</li>
+<li><strong>Mono below ~120 Hz</strong>; width above. Check by summing to mono: if the bass or kick gets quieter, something is out of phase.</li>
+</ul>
+<h3 id="72-gain-staging-and-dynamics">7.2 Gain staging and dynamics</h3>
+<ul>
+<li>Leave 6 dB of headroom on the mix bus before mastering (peaks around −6 dBFS).</li>
+<li><strong>Compressor basics</strong>: threshold (where it starts), ratio (how hard: 2:1 glue, 4:1 control, 8:1+ limiting), attack (fast &lt; 5 ms kills transients; 10–30 ms lets the punch through), release (time it to the groove: one 16th to one 1/4 at tempo), knee, make-up gain.</li>
+<li><strong>Sidechain/ducking</strong>: bass, pads and reverb return ducked by the kick; attack 0–5 ms, release 1/8 to 1/4 note. Depth 3–6 dB = glue, 10+ dB = audible pumping (a stylistic choice).</li>
+<li><strong>Parallel compression</strong>: blend a heavily squashed copy with the dry signal for density without killing transients (drum bus).</li>
+<li><strong>Saturation before limiting</strong>: soft clipping drums by 1–3 dB gives loudness that sounds better than limiter gain reduction.</li>
+</ul>
+<h3 id="73-loudness-targets">7.3 Loudness targets</h3>
+<p>Measure loudness in <strong>LUFS</strong> (ITU-R BS.1770 / EBU R128 K-weighted) and peaks as <strong>true peak</strong> (dBTP, oversampled):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Integrated loudness</th>
+<th>True peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streaming (Spotify, YouTube, Tidal)</td>
+<td>normalized to about −14 LUFS; louder masters are turned down</td>
+<td>≤ −1 dBTP</td>
+</tr>
+<tr>
+<td>Apple Music</td>
+<td>about −16 LUFS normalization</td>
+<td>≤ −1 dBTP</td>
+</tr>
+<tr>
+<td>Club master (techno, hard dance)</td>
+<td>loudest sections commonly around −6 to −9 LUFS short-term</td>
+<td>≤ −1 dBTP (−0.3 at the very least)</td>
+</tr>
+<tr>
+<td>Mix before mastering</td>
+<td>whatever it is; peaks near −6 dBFS</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not chase −6 LUFS if the track only sounds right at −9: a dense, saturated mix is louder <em>perceptually</em> than a squashed one at the same LUFS. Watch the drops vs breakdowns difference (loudness range); a club track with zero contrast has no drop.</p>
+<p><strong>Do:</strong> high-pass generously, decide kick-vs-bass ownership, mono the low end, measure LUFS and true peak. <strong>Avoid:</strong> boosting what you could cut elsewhere, limiting to fix a mix, stereo wideners on bass.</p>
+<hr />
+<h2 id="8-synthesis-methods">8. Synthesis methods</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Strengths</th>
+<th>Classic instruments</th>
+<th>Where in tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Subtractive</strong></td>
+<td>bright oscillator (saw/pulse/noise) → filter → amp; envelopes and LFOs move them</td>
+<td>basses, leads, pads, everything analog</td>
+<td>Minimoog (1970), TB-303, Juno, SH-101</td>
+<td>every synth</td>
+</tr>
+<tr>
+<td><strong>FM / PM</strong></td>
+<td>one oscillator modulates another's frequency/phase; ratio sets harmonicity, index sets brightness</td>
+<td>bells, e-piano, metallic, aggressive basses, screeches</td>
+<td>Yamaha DX7 (1983) from John Chowning's 1967 Stanford work</td>
+<td>Operator, Sytrus, Phase-4, Vital FM, Strudel <code>fm</code></td>
+</tr>
+<tr>
+<td><strong>Wavetable</strong></td>
+<td>scan through a table of single-cycle waves</td>
+<td>evolving, modern, growls</td>
+<td>PPG Wave, Serum, Vital</td>
+<td>Wavetable, Vital, Serum, Strudel <code>wt_</code></td>
+</tr>
+<tr>
+<td><strong>Additive</strong></td>
+<td>sum of sines with individual envelopes</td>
+<td>organs, precise spectra, resynthesis</td>
+<td>Hammond drawbars (mechanically)</td>
+<td>Harmor, Strudel <code>partials</code></td>
+</tr>
+<tr>
+<td><strong>Sample-based</strong></td>
+<td>play/loop/stretch recordings</td>
+<td>realism, breaks, vocals, one-shots</td>
+<td>Fairlight, Akai MPC/S-series</td>
+<td>Simpler, Sampler, FLEX, Strudel <code>s()</code></td>
+</tr>
+<tr>
+<td><strong>Granular</strong></td>
+<td>play many tiny grains (10–100 ms) of a sample</td>
+<td>textures, freezes, time-stretch</td>
+<td>—</td>
+<td>Granulator, GrainBuf, Strudel <code>chop/striate</code></td>
+</tr>
+<tr>
+<td><strong>Physical modelling</strong></td>
+<td>simulate the vibrating system</td>
+<td>plucks, strings, metal, tubes</td>
+<td>Karplus–Strong (1983), Yamaha VL1</td>
+<td>Collision, Sculpture, Pluck UGen</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="81-the-core-building-blocks">8.1 The core building blocks</h3>
+<ul>
+<li><strong>Oscillators</strong>: unison voices with detune (5–25 cents spread) create width and the "supersaw" (Roland JP-8000, 1996). Hard sync gives tearing leads; PWM (pulse width modulation) gives chorus-like motion on one oscillator.</li>
+<li><strong>Filters</strong>: low-pass (LP), high-pass (HP), band-pass (BP), notch, comb, formant. Slope: 6 dB/octave per pole (12 = 2-pole, 24 = 4-pole "ladder"). <strong>Resonance</strong> (Q) boosts the cutoff region; at high settings a ladder filter self-oscillates into a sine. Filter character comes from saturation inside the filter as much as from slope.</li>
+<li><strong>Envelopes (ADSR)</strong>: attack, decay, sustain level, release. Plucks: A 0, D 100–400 ms, S 0. Pads: A 0.3–2 s, long R. Bass: A 0–5 ms, short D, medium S. Exponential curves sound natural; linear ones sound "electronic".</li>
+<li><strong>Filter envelope amount</strong> matters more than the cutoff knob: the "squelch" of acid is envelope + resonance + accent.</li>
+<li><strong>LFOs</strong>: sync to tempo for groove (1/4, 1/8, 1/16, dotted, triplet), free-running slow (0.05–0.5 Hz) for drift. Random/sample-and-hold LFOs give the "computer" burble.</li>
+<li><strong>Pitch envelopes</strong>: a fast downward pitch sweep (from +24…+48 semitones down to the note in 20–80 ms) is how kicks, toms and lasers are made.</li>
+</ul>
+<h3 id="82-fm-in-numbers">8.2 FM in numbers</h3>
+<p>Carrier frequency fc, modulator fm = ratio · fc, index I = depth. Sidebands appear at fc ± n·fm. Integer ratios (1, 2, 3...) are harmonic; ratio 1:1 adds saw-like harmonics as I rises; 2:1 square-ish; non-integer ratios (1.41, 3.5) give bells and metal. Index 0–1 = subtle, 2–5 = bright, &gt; 8 = noisy/screaming. Envelope the index for plucks and bells (bright attack, darker tail).</p>
+<h3 id="83-karplusstrong-in-one-line">8.3 Karplus–Strong in one line</h3>
+<p>Fill a delay line of N samples with noise and feed it back through a two-sample average; you get a plucked string at about fs / (N + ½). Longer decay = higher feedback; darker = stronger low-pass in the loop. Many "pluck" and "string" engines are refinements of this.</p>
+<hr />
+<h2 id="9-recipes-for-archetypal-sounds">9. Recipes for archetypal sounds</h2>
+<p>All numbers are starting points at 125–140 BPM. Each recipe lists <strong>source → shape → space</strong> so it maps to any tool.</p>
+<h3 id="drums">Drums</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sound</th>
+<th>Source</th>
+<th>Shape</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Techno kick</strong> (909-style)</td>
+<td>sine/triangle at 45–60 Hz + pitch envelope from ~+36 semitones, decay 30–60 ms; click/noise transient 2–5 ms</td>
+<td>amp decay 200–400 ms; soft clip or saturation</td>
+<td>tune to key; mono; layer a 909 sample + sine sub</td>
+</tr>
+<tr>
+<td><strong>Hard techno / industrial kick</strong></td>
+<td>as above, longer body (400–700 ms)</td>
+<td>heavy distortion then low-pass ~ 6–8 kHz; often reverb send <em>gated</em></td>
+<td>the "rumble": kick → reverb → distortion → low-pass → sidechained to the next kick</td>
+</tr>
+<tr>
+<td><strong>Hardstyle/gabber kick</strong></td>
+<td>sine with long pitch sweep, distorted hard</td>
+<td>the tail itself is a pitched, distorted tone carrying the bass line</td>
+<td>the kick <em>is</em> the bass</td>
+</tr>
+<tr>
+<td><strong>Clap</strong></td>
+<td>3–4 noise bursts 10 ms apart + a longer tail</td>
+<td>band-pass 1–2.5 kHz, short reverb</td>
+<td>on 2 and 4; can be left out for whole sections</td>
+</tr>
+<tr>
+<td><strong>Closed hat</strong></td>
+<td>white noise or metallic FM (6 square oscillators at inharmonic ratios, 808/909 style)</td>
+<td>high-pass 6–8 kHz, decay 20–60 ms</td>
+<td>velocity variation is the groove</td>
+</tr>
+<tr>
+<td><strong>Open hat</strong></td>
+<td>same, longer decay 150–300 ms</td>
+<td>choke it with the closed hat</td>
+<td>the off-beat 8th is its home</td>
+</tr>
+<tr>
+<td><strong>Ride</strong></td>
+<td>metallic FM or sample</td>
+<td>high-pass 3–5 kHz, decay 400 ms+</td>
+<td>drives peak sections; drop it in breakdowns</td>
+</tr>
+<tr>
+<td><strong>Rim/clave/perc</strong></td>
+<td>short sine or pulse at 400–1500 Hz with fast decay</td>
+<td>—</td>
+<td>space percussion: Euclidean placements, panned slightly</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bass">Bass</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sound</th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sub</strong></td>
+<td>sine (or triangle low-passed) at E1–B1, mono, no effects except light saturation for audibility on small speakers</td>
+</tr>
+<tr>
+<td><strong>Off-beat techno/trance bass</strong></td>
+<td>saw → LP 300–800 Hz, filter env short, amp D 80–150 ms, on every off-beat 8th; ducked by the kick</td>
+</tr>
+<tr>
+<td><strong>Rolling bass</strong> (hard techno)</td>
+<td>16th-note bass with the downbeat 16th removed (kick slot), filter modulated per bar</td>
+</tr>
+<tr>
+<td><strong>Acid (303-style)</strong></td>
+<td>single saw or square, 4-pole/diode low-pass, high resonance (but below self-oscillation), cutoff low, <strong>envelope amount high</strong>, decay 100–300 ms, accents raise both volume and filter, slides (glide 50–80 ms) between tied notes; distortion <em>after</em> the filter</td>
+</tr>
+<tr>
+<td><strong>Reese</strong></td>
+<td>two or more saws detuned 5–20 cents (beating at a few Hz), low-pass 300–1500 Hz, slow LFO on cutoff or phase; named after Kevin Saunderson's Reese project (1988)</td>
+</tr>
+<tr>
+<td><strong>Wobble / UKG swell</strong></td>
+<td>saw or square through LP with resonance; LFO synced (1/4, 1/8, triplets) on cutoff; LFO <em>rate</em> automated per bar; keep a clean sine sub under it</td>
+</tr>
+<tr>
+<td><strong>FM / growl bass</strong></td>
+<td>carrier sine, modulator ratio 1 or 2, index envelope; then distortion and a band-pass sweep</td>
+</tr>
+<tr>
+<td><strong>Reverse bass</strong></td>
+<td>bass note whose amp envelope swells <em>into</em> the next kick (attack ≈ 1 beat, instant release at the kick)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leads-pads-effects">Leads, pads, effects</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sound</th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supersaw lead/pad</strong></td>
+<td>7 detuned saws (10–30 cents spread), wide stereo, LP 3–8 kHz, HP 150–300 Hz, reverb and 1/8 dotted delay</td>
+</tr>
+<tr>
+<td><strong>Rave stab</strong></td>
+<td>minor chord (or minor 7) on 3–7 saws/squares, short env (D 150–300 ms), HP 200 Hz, reverb; play on off-beats or syncopated</td>
+</tr>
+<tr>
+<td><strong>Hoover</strong></td>
+<td>detuned PWM/saw stack with downward pitch bend into the note, chorus; from the Roland Alpha Juno era (Joey Beltram's "Mentasm", 1991, R&amp;S Records, Ghent)</td>
+</tr>
+<tr>
+<td><strong>Pluck</strong></td>
+<td>saw or square, A 0, D 150–300 ms, S 0, filter env following amp env; or Karplus–Strong</td>
+</tr>
+<tr>
+<td><strong>Screech</strong> (hard techno)</td>
+<td>narrow pulse or FM with high index, resonant band-pass 1.5–4 kHz, fast pitch LFO, hard distortion, then a low-pass to remove fizz above ~8 kHz</td>
+</tr>
+<tr>
+<td><strong>Laser/zap</strong></td>
+<td>sine or saw with a very fast, deep downward pitch envelope (−24…−48 semitones in 50–150 ms)</td>
+</tr>
+<tr>
+<td><strong>Riser</strong></td>
+<td>white noise, HP or BP sweeping up over 8–16 bars, rising volume, maybe +12 st pitch; end on the gap before the drop</td>
+</tr>
+<tr>
+<td><strong>Impact/downlifter</strong></td>
+<td>noise or low sine with pitch dropping over 1–2 bars, long reverb, on the drop's downbeat</td>
+</tr>
+<tr>
+<td><strong>Pad</strong></td>
+<td>2–3 oscillators, slow attack (0.5–2 s), LP with slow LFO, chorus, long reverb; HP at 200 Hz in club tracks</td>
+</tr>
+<tr>
+<td><strong>Bell</strong></td>
+<td>FM with non-integer ratio (e.g. 3.5:1), index envelope decaying; or additive inharmonic partials</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-effects">10. Effects</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Key numbers</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EQ</strong></td>
+<td>cuts 2–6 dB narrow, boosts 1–3 dB wide; HP 12–24 dB/oct</td>
+<td>carve space, not "improve"</td>
+</tr>
+<tr>
+<td><strong>Distortion / saturation</strong></td>
+<td>soft clip, tanh, tube → mostly odd harmonics if symmetric; asymmetric (diode, tape) adds even harmonics; wavefolding → dense bright partials; bitcrush/downsample → aliasing</td>
+<td>audibility of bass on small speakers, aggression, glue; always low-pass after heavy distortion</td>
+</tr>
+<tr>
+<td><strong>Compression</strong></td>
+<td>see 7.2</td>
+<td>control, punch, glue, pumping</td>
+</tr>
+<tr>
+<td><strong>Delay</strong></td>
+<td>tempo times (5.5); feedback 20–50 %; filter the repeats (HP 300 Hz, LP 5 kHz); ping-pong for width</td>
+<td>depth without wash</td>
+</tr>
+<tr>
+<td><strong>Reverb</strong></td>
+<td>pre-delay 10–40 ms keeps the dry hit clear; decay 0.8–2 s for clubs, 3–8 s for breakdown washes; HP the return at 200–400 Hz; duck the return with the kick</td>
+<td>space; huge reverbs only in breakdowns</td>
+</tr>
+<tr>
+<td><strong>Chorus / flanger / phaser</strong></td>
+<td>short modulated delays 1–25 ms</td>
+<td>width, motion; keep off the sub</td>
+</tr>
+<tr>
+<td><strong>Tremolo / gate</strong></td>
+<td>tempo-synced amplitude LFO</td>
+<td>trance gates, rhythmic pads</td>
+</tr>
+<tr>
+<td><strong>Stereo width</strong></td>
+<td>M/S, Haas delay (&lt; 30 ms), unison spread</td>
+<td>above ~150 Hz only</td>
+</tr>
+<tr>
+<td><strong>Vocoder / formant filter</strong></td>
+<td>carrier synth × modulator voice; vowel formants ≈ A: 700/1200 Hz, E: 500/1900, I: 300/2300, O: 450/800, U: 300/850</td>
+<td>robotic voices, talking basses</td>
+</tr>
+</tbody>
+</table></div>
+<p>Effect order matters. A sane default chain for a synth: <strong>source → filter → distortion → (filter again) → compression → modulation FX → delay → reverb</strong>. Distortion <em>before</em> the filter = filtered dirt (smoother); <em>after</em> = dirt on the resonance (aggressive, acid).</p>
+<hr />
+<h2 id="11-the-electronic-revolution-a-working-history">11. The electronic revolution: a working history</h2>
+<p>Knowing where a sound comes from tells you which tools and moves are idiomatic.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Event</th>
+<th>Why it matters for production</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1920s</td>
+<td>Theremin, ondes Martenot</td>
+<td>first electronic voices; portamento as expression</td>
+</tr>
+<tr>
+<td>1948</td>
+<td>Pierre Schaeffer, musique concrète</td>
+<td>the sample as music; tape loops, reversal, speed change</td>
+</tr>
+<tr>
+<td>1950s</td>
+<td>Cologne WDR studio, sine-tone composition</td>
+<td>additive synthesis by hand</td>
+</tr>
+<tr>
+<td>1957–60s</td>
+<td>Max Mathews' MUSIC programs at Bell Labs</td>
+<td>the code-based lineage that leads to Csound, SuperCollider, Strudel</td>
+</tr>
+<tr>
+<td>1964</td>
+<td>Moog modular; Buchla</td>
+<td>voltage control: oscillator → filter → amp, patched</td>
+</tr>
+<tr>
+<td>1967</td>
+<td>John Chowning discovers FM synthesis at Stanford (licensed to Yamaha in the 1970s)</td>
+<td>the DX7 sound of 1983</td>
+</tr>
+<tr>
+<td>1970</td>
+<td>Minimoog</td>
+<td>the portable subtractive mono synth; the bass/lead template</td>
+</tr>
+<tr>
+<td>1974–81</td>
+<td>Kraftwerk (Autobahn, Trans-Europe Express, Computer World), Giorgio Moroder (I Feel Love, 1977), Yellow Magic Orchestra</td>
+<td>sequenced synth bass, motorik 4/4, the arpeggiated octave bass</td>
+</tr>
+<tr>
+<td>1980</td>
+<td>Roland TR-808</td>
+<td>the programmable drum machine; boom kick, hip-hop and electro</td>
+</tr>
+<tr>
+<td>1981</td>
+<td>Roland TB-303</td>
+<td>a failed "bass guitar replacement" that became acid</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Roland TR-909, Yamaha DX7, MIDI 1.0</td>
+<td>the house/techno drum kit; FM; devices that talk to each other</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Karplus–Strong published</td>
+<td>physical modelling begins</td>
+</tr>
+<tr>
+<td>1984–87</td>
+<td>Chicago house (Frankie Knuckles, Jesse Saunders, Larry Heard); Phuture "Acid Tracks" (recorded 1985, released 1987)</td>
+<td>four-on-the-floor + 303 + 909</td>
+</tr>
+<tr>
+<td>1985–88</td>
+<td>Detroit techno (Juan Atkins, Derrick May, Kevin Saunderson)</td>
+<td>futurist minor-key chords, string pads, Reese bass</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>Belgian EBM (Front 242)</td>
+<td>the hard, sequenced, cold palette Belgium built on</td>
+</tr>
+<tr>
+<td>1987–89</td>
+<td><strong>New beat</strong> (Belgium), acid house in the UK (Shoom)</td>
+<td>see 11.1</td>
+</tr>
+<tr>
+<td>1989–92</td>
+<td>Belgian hardcore / rave techno, R&amp;S Records (Ghent); hoover sounds; breakbeat hardcore in the UK</td>
+<td>the rave stab and hoover; jungle's roots</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>trance, hard trance (Belgium, Germany, Netherlands), gabber (Rotterdam), jungle/drum &amp; bass, UK garage, minimal techno</td>
+<td>genre explosion; supersaw (JP-8000, 1996)</td>
+</tr>
+<tr>
+<td>late 90s</td>
+<td>software instruments and DAWs (VST 1996, Reason, Ableton Live 2001)</td>
+<td>the studio inside the computer</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>electro house, dubstep (wobble bass), hardstyle</td>
+<td>sidechain pumping as a style; LFO bass</td>
+</tr>
+<tr>
+<td>2010s</td>
+<td>EDM festivals; return of Belgian/European hard techno; Serum (2014) and wavetable culture; Vital (2020, free)</td>
+<td>modern sound design via wavetables</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>browser and code music: Strudel (TidalCycles patterns in JavaScript), live coding at clubs; AI-assisted production</td>
+<td>patterns as code, the context of this repo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="111-belgium-new-beat-to-hard-trance-the-context-of-the-set">11.1 Belgium: new beat to hard trance (the context of the set)</h3>
+<ul>
+<li><strong>New beat</strong> originated in Belgium around 1987: a slow (roughly 100–115 BPM), dark, heavy groove blending EBM, new wave and hi-NRG. The founding legend has a DJ playing an EBM 45 rpm record at 33 rpm with the pitch at +8. Accounts credit it to Dikke Ronny at Café d'Anvers or to Marc Grouls at <strong>Boccaccio</strong> in Destelbergen near Ghent. Boccaccio became the movement's temple, with thousands of people every weekend.</li>
+<li><strong>Hard beat</strong> and <strong>skizzo</strong> followed (1988–90), then Belgian hardcore / rave techno, the root of later hardcore, gabber and hardstyle sounds.</li>
+<li><strong>Café d'Anvers</strong> (Antwerp, 1989–2019), in a former 16th-century church in the red-light district, one of the first Belgian outlets for acid house and Detroit techno.</li>
+<li><strong>Cherry Moon</strong> (Lokeren, 1991–2013): a house/techno/hard-trance institution, home of Yves Deruyter and others; its sound was documented on Bonzai Records as "Cherry Moon Trax".</li>
+<li><strong>Extreme</strong> (Affligem): club of the hard trance era; Bonzai's "Extreme Trax" project is named after it.</li>
+<li><strong>Fuse</strong> (Brussels, opened 16 April 1994 in a former cinema in the Marolles): Belgium's first dedicated techno club, Detroit-leaning, still open.</li>
+<li><strong>Zillion</strong> (Antwerp, late 1990s to 2002): the decadent mega-club, later a 2022 film.</li>
+<li>Sonic signatures to borrow: slowed-down heaviness (new beat), cold sequenced EBM basslines, 909 drums, hoover and rave stabs, hard-trance off-beat basses with long reverb on the kick, big minor-key anthems.</li>
+</ul>
+<hr />
+<h2 id="12-genre-reference">12. Genre reference</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Genre</th>
+<th>BPM</th>
+<th>Drums</th>
+<th>Bass</th>
+<th>Harmony / lead</th>
+<th>Signature move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New beat</td>
+<td>~100–115</td>
+<td>heavy 4/4, EBM snare</td>
+<td>sequenced, cold</td>
+<td>sparse, dark</td>
+<td>slowness as weight</td>
+</tr>
+<tr>
+<td>House</td>
+<td>120–128</td>
+<td>909/808, off-beat open hat, clap on 2/4</td>
+<td>rounded, groove-led</td>
+<td>m7/m9 stabs, piano, organ</td>
+<td>swing, filter sweeps</td>
+</tr>
+<tr>
+<td>Deep house</td>
+<td>118–124</td>
+<td>softer, shuffled</td>
+<td>warm sub</td>
+<td>jazzy extended chords</td>
+<td>restraint</td>
+</tr>
+<tr>
+<td>Acid house/techno</td>
+<td>125–140</td>
+<td>909</td>
+<td>TB-303 line</td>
+<td>minimal</td>
+<td>cutoff/resonance as the melody</td>
+</tr>
+<tr>
+<td>Detroit techno</td>
+<td>125–135</td>
+<td>909</td>
+<td>Reese/sequenced</td>
+<td>string pads, minor chords</td>
+<td>futurist melancholy</td>
+</tr>
+<tr>
+<td>Techno</td>
+<td>125–135</td>
+<td>909 kick, rides, perc</td>
+<td>rolling or off-beat</td>
+<td>hypnotic loops</td>
+<td>polymeter, gradual change</td>
+</tr>
+<tr>
+<td>Hard techno</td>
+<td>140–160</td>
+<td>distorted kick with rumble</td>
+<td>fused into the kick rumble</td>
+<td>screeches, rave stabs</td>
+<td>distortion, intensity, short breaks</td>
+</tr>
+<tr>
+<td>Trance</td>
+<td>132–140</td>
+<td>4/4, off-beat open hat</td>
+<td>off-beat 8ths (rolling 16ths)</td>
+<td>supersaw, arps, Aeolian anthems</td>
+<td>long breakdowns and builds</td>
+</tr>
+<tr>
+<td>Hard trance</td>
+<td>140–150</td>
+<td>hard kick, long reverb on kick</td>
+<td>strong off-beat bass</td>
+<td>aggressive leads, acid</td>
+<td>"doof"-y kick tail</td>
+</tr>
+<tr>
+<td>Gabber / hardcore</td>
+<td>160–200</td>
+<td>distorted 909 kick</td>
+<td>the kick</td>
+<td>stabs, hoovers</td>
+<td>the kick is everything</td>
+</tr>
+<tr>
+<td>Hardstyle</td>
+<td>150–160</td>
+<td>pitched distorted kick with tail</td>
+<td>kick tail</td>
+<td>big reverse-bass, euphoric leads</td>
+<td>reverse bass</td>
+</tr>
+<tr>
+<td>UK garage / 2-step</td>
+<td>130–138</td>
+<td>swung, skippy, kick not on every beat</td>
+<td>warm sub, wobbles, Reese</td>
+<td>m7/m9 organ stabs, chopped vocals</td>
+<td>16th swing, space</td>
+</tr>
+<tr>
+<td>Drum &amp; bass</td>
+<td>170–176</td>
+<td>breakbeats (Amen, Think)</td>
+<td>Reese, sub</td>
+<td>pads, stabs</td>
+<td>half-time feel over fast breaks</td>
+</tr>
+<tr>
+<td>Dubstep</td>
+<td>140 (half-time)</td>
+<td>snare on 3</td>
+<td>wobble/growl</td>
+<td>minimal</td>
+<td>LFO-rate automation</td>
+</tr>
+<tr>
+<td>Bounce (hard bounce)</td>
+<td>140–150</td>
+<td>punchy kick, off-beat</td>
+<td>bouncy off-beat bass</td>
+<td>simple catchy lead</td>
+<td>bounce in the bass envelope</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="13-tool-mapping-the-same-idea-in-different-software">13. Tool mapping: the same idea in different software</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Ableton Live</th>
+<th>FL Studio</th>
+<th>Bitwig</th>
+<th>Logic Pro</th>
+<th>Vital / Serum</th>
+<th>SuperCollider</th>
+<th>Strudel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subtractive synth</td>
+<td>Analog, Drift</td>
+<td>3x Osc, Sytrus</td>
+<td>Polysynth, Polymer</td>
+<td>Retro Synth, ES2</td>
+<td>yes</td>
+<td><code>Saw.ar</code> → <code>RLPF</code>/<code>MoogFF</code></td>
+<td><code>s("sawtooth").lpf(...)</code></td>
+</tr>
+<tr>
+<td>FM</td>
+<td>Operator</td>
+<td>Sytrus</td>
+<td>Phase-4, FM-4</td>
+<td>ES2 FM, Retro Synth FM</td>
+<td>FM between oscillators</td>
+<td><code>PMOsc</code>, <code>SinOsc</code> chains</td>
+<td><code>.fm()</code>, <code>.fmh()</code>, <code>fm2</code></td>
+</tr>
+<tr>
+<td>Wavetable</td>
+<td>Wavetable</td>
+<td>Harmor (additive/resynthesis), FLEX</td>
+<td>Polymer wavetable</td>
+<td>Alchemy</td>
+<td>native</td>
+<td><code>VOsc</code>, <code>Osc</code></td>
+<td><code>wt_</code> waveforms, <code>.loop()</code> samples</td>
+</tr>
+<tr>
+<td>Physical model</td>
+<td>Collision, Tension</td>
+<td>Sakura</td>
+<td>Grid (delay + filter)</td>
+<td>Sculpture</td>
+<td>—</td>
+<td><code>Pluck</code>, <code>DWGPlucked</code></td>
+<td>— (approximate with short loops)</td>
+</tr>
+<tr>
+<td>Sampler</td>
+<td>Simpler, Sampler</td>
+<td>Sampler/Slicex</td>
+<td>Sampler</td>
+<td>Quick Sampler, Sampler</td>
+<td>—</td>
+<td><code>PlayBuf</code>, <code>GrainBuf</code></td>
+<td><code>s()</code>, <code>.chop()</code>, <code>.slice()</code>, <code>.striate()</code></td>
+</tr>
+<tr>
+<td>Low-pass + resonance</td>
+<td>Auto Filter</td>
+<td>Fruity filter / Love Philter</td>
+<td>Filter+</td>
+<td>Channel/Auto filter</td>
+<td>filter section</td>
+<td><code>RLPF</code>, <code>MoogFF</code></td>
+<td><code>.lpf(hz).lpq(q)</code>, <code>ftype</code> 0/1/2</td>
+</tr>
+<tr>
+<td>Filter envelope</td>
+<td>synth env → cutoff</td>
+<td>synth env</td>
+<td>modulator</td>
+<td>synth env</td>
+<td>env slot</td>
+<td><code>EnvGen</code> into freq</td>
+<td><code>.lpenv() .lpa() .lpd() .lps() .lpr()</code></td>
+</tr>
+<tr>
+<td>Tempo LFO</td>
+<td>LFO (sync)</td>
+<td>Fruity Formula / Peak Controller</td>
+<td>LFO modulator</td>
+<td>LFO</td>
+<td>LFO (BPM)</td>
+<td><code>LFSaw.kr(bpm/60*n)</code></td>
+<td><code>.lpsync()</code>, <code>sine.slow(n).range()</code>, <code>.lfo()</code></td>
+</tr>
+<tr>
+<td>Distortion</td>
+<td>Saturator, Roar, Overdrive</td>
+<td>Fruity Blood Overdrive, Distructor</td>
+<td>Distortion, Saturator</td>
+<td>Overdrive, Distortion, ChromaGlow</td>
+<td>distortion FX</td>
+<td><code>.tanh</code>, <code>.softclip</code>, <code>.fold</code></td>
+<td><code>.shape()</code>, <code>.distort("x:type")</code>, <code>.crush()</code>, <code>.coarse()</code></td>
+</tr>
+<tr>
+<td>Compressor</td>
+<td>Compressor, Glue</td>
+<td>Fruity Limiter (comp mode)</td>
+<td>Compressor+</td>
+<td>Compressor</td>
+<td>—</td>
+<td><code>Compander</code></td>
+<td><code>.compressor("thr:ratio:knee:att:rel")</code></td>
+</tr>
+<tr>
+<td>Sidechain duck</td>
+<td>Compressor sidechain</td>
+<td>Fruity Limiter sidechain / Peak Controller</td>
+<td>Sidechain modulator</td>
+<td>Compressor sidechain</td>
+<td>—</td>
+<td><code>Compander</code> with kick as control</td>
+<td><code>.duckorbit(n).duckdepth().duckattack()</code></td>
+</tr>
+<tr>
+<td>Delay</td>
+<td>Echo, Delay</td>
+<td>Fruity Delay 3</td>
+<td>Delay+</td>
+<td>Tape/Stereo Delay</td>
+<td>delay FX</td>
+<td><code>CombN</code>, <code>DelayN</code></td>
+<td><code>.delay().delaytime().delayfeedback()</code></td>
+</tr>
+<tr>
+<td>Reverb</td>
+<td>Hybrid Reverb, Reverb</td>
+<td>Fruity Reeverb 2</td>
+<td>Reverb</td>
+<td>ChromaVerb, Space Designer</td>
+<td>reverb FX</td>
+<td><code>FreeVerb</code>, <code>GVerb</code></td>
+<td><code>.room().roomsize().roomlp()</code></td>
+</tr>
+<tr>
+<td>Mono bass</td>
+<td>Utility (Bass Mono)</td>
+<td>Fruity Stereo Shaper</td>
+<td>Tool</td>
+<td>Direction Mixer</td>
+<td>—</td>
+<td>sum L+R below cutoff</td>
+<td>keep <code>pan</code> at 0.5 for low parts</td>
+</tr>
+<tr>
+<td>Master filter (DJ)</td>
+<td>Auto Filter / DJ EQ</td>
+<td>Fruity Filter</td>
+<td>Filter+</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>.djf(0–1)</code></td>
+</tr>
+<tr>
+<td>Loudness meter</td>
+<td>(third-party, e.g. Youlean)</td>
+<td>(third-party)</td>
+<td>—</td>
+<td>Loudness Meter</td>
+<td>—</td>
+<td>—</td>
+<td>— (render and measure)</td>
+</tr>
+<tr>
+<td>Euclidean rhythm</td>
+<td>Max for Live / pattern tools</td>
+<td>—</td>
+<td>Grid sequencer</td>
+<td>Step Sequencer probability</td>
+<td>—</td>
+<td><code>Bjorklund</code> quark</td>
+<td><code>"bd(3,8)"</code>, <code>.euclid()</code></td>
+</tr>
+<tr>
+<td>Swing</td>
+<td>Groove pool</td>
+<td>Swing knob</td>
+<td>groove</td>
+<td>Swing</td>
+<td>—</td>
+<td>timing offset</td>
+<td><code>.swingBy(x, n)</code>, <code>.swing(n)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>When you work in a tool you don't know, look for these ten things first: oscillator, filter, filter envelope, amp envelope, LFO, mod routing, unison/detune, effects chain, sidechain input, tempo sync.</p>
+<hr />
+<h2 id="14-strudel-in-depth-what-the-documentation-actually-says">14. Strudel in depth (what the documentation actually says)</h2>
+<p>Strudel is a JavaScript port of TidalCycles running in the browser with its own audio engine (superdough, Web Audio). Everything is a <strong>pattern of events in cycles</strong>; one cycle = one bar by default when you set <code>setcpm(BPM/4)</code>.</p>
+<h3 id="141-mini-notation-inside-double-quotes-or-backticks">14.1 Mini-notation (inside double quotes or backticks)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>space</td>
+<td>divide the cycle into steps</td>
+<td><code>"bd sd bd sd"</code></td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>sub-sequence in one step</td>
+<td><code>"bd [sd sd]"</code></td>
+</tr>
+<tr>
+<td><code>&lt; &gt;</code></td>
+<td>one item per cycle (alternate)</td>
+<td><code>"&lt;c e g&gt;"</code></td>
+</tr>
+<tr>
+<td><code>*n</code> / <code>/n</code></td>
+<td>faster / slower</td>
+<td><code>"hh*8"</code>, <code>"&lt;c e&gt;/2"</code></td>
+</tr>
+<tr>
+<td><code>~</code> or <code>-</code></td>
+<td>rest</td>
+<td><code>"bd ~ sd ~"</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>play in parallel (chord/layer)</td>
+<td><code>"[c3,e3,g3]"</code></td>
+</tr>
+<tr>
+<td><code>@n</code></td>
+<td>step weight (elongate)</td>
+<td><code>"c@3 e"</code></td>
+</tr>
+<tr>
+<td><code>!n</code></td>
+<td>repeat step without speeding up</td>
+<td><code>"c!3 e"</code></td>
+</tr>
+<tr>
+<td><code>?</code> / <code>?0.3</code></td>
+<td>random drop (50 % / 30 %)</td>
+<td><code>"hh*16?0.2"</code></td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>random choice</td>
+<td><code>"bd \| cp"</code></td>
+</tr>
+<tr>
+<td><code>(k,n,r)</code></td>
+<td>Euclidean</td>
+<td><code>"bd(3,8,2)"</code></td>
+</tr>
+<tr>
+<td><code>{ }%n</code></td>
+<td>polymeter with n steps per cycle</td>
+<td><code>"{c eb g}%4"</code></td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>sample number / parameter pairs</td>
+<td><code>"hh:3"</code>, <code>"400:20"</code> for <code>lpf:lpq</code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>group separator (feet)</td>
+<td><code>"bd sd . hh hh hh"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gotcha: in Strudel's REPL <strong>double quotes and backticks are patterns</strong>, single quotes are plain JS strings.</p>
+<h3 id="142-structure-and-time">14.2 Structure and time</h3>
+<ul>
+<li>Build: <code>stack</code>, <code>cat</code>/<code>slowcat</code>, <code>seq</code>/<code>fastcat</code>, <code>stepcat</code>/<code>timecat</code> (by weight), <code>arrange([bars, pat], ...)</code>, <code>polymeter</code>/<code>pm</code>, <code>pure</code>, <code>silence</code>, <code>run(n)</code>, <code>irand(n)</code>.</li>
+<li>Time: <code>fast</code>, <code>slow</code>, <code>early</code>, <code>late</code>, <code>ply</code>, <code>iter</code>, <code>palindrome</code>, <code>rev</code>, <code>segment</code>, <code>compress</code>, <code>zoom</code>, <code>linger</code>, <code>ribbon(offset, cycles)</code> (loop a slice of a longer pattern), <code>inside</code>/<code>outside</code>, <code>swingBy(amount, n)</code>, <code>swing(n)</code>, <code>euclid</code>, <code>euclidRot</code>, <code>euclidLegato</code>, <code>cpm</code>.</li>
+<li>Stepwise (experimental): <code>pace(steps)</code>, <code>expand</code>, <code>contract</code>, <code>extend</code>, <code>take</code>, <code>drop</code>, <code>shrink</code>, <code>grow</code>, <code>tour</code>, <code>zip</code>, <code>stepalt</code>.</li>
+<li>Conditional: <code>firstOf</code>/<code>lastOf(n, f)</code>, <code>every</code>, <code>when(binaryPat, f)</code>, <code>mask</code>, <code>struct</code>, <code>chunk</code>, <code>arp</code>/<code>arpWith</code>, <code>pick</code>/<code>pickRestart</code>/<code>inhabit</code>/<code>squeeze</code>, <code>reset</code>, <code>restart</code>, <code>invert</code>.</li>
+<li>Random: <code>degradeBy</code>, <code>sometimesBy</code> (+ <code>often</code>, <code>rarely</code>, <code>almostNever</code>, <code>almostAlways</code>, <code>someCycles</code>), <code>choose</code>, <code>wchoose</code>, <code>chooseCycles</code>/<code>randcat</code>, <code>wrandcat</code>, <code>rand</code>, <code>perlin</code>, <code>brand</code>, <code>irand</code>.</li>
+<li>Layering: <code>superimpose</code>, <code>layer</code>, <code>off(time, f)</code>, <code>echo(n, time, feedback)</code>, <code>echoWith</code>/<code>stutWith</code>, <code>jux(f)</code> (stereo variation).</li>
+<li>Signals (continuous 0..1 patterns): <code>sine</code>, <code>cosine</code>, <code>saw</code>, <code>tri</code>, <code>square</code>, <code>rand</code>, <code>perlin</code>, <code>time</code>, <code>mouseX/Y</code>; scale with <code>.range(a,b)</code>, <code>.rangex(a,b)</code> (exponential), <code>.segment(n)</code> to sample them.</li>
+<li>Global: <code>all(fn)</code> applies to the whole output, <code>setcpm(n)</code>, <code>hush()</code>.</li>
+</ul>
+<h3 id="143-pitch">14.3 Pitch</h3>
+<p><code>note("c3 eb3")</code> (names or MIDI numbers), <code>n("0 2 4").scale("C:minor")</code>, <code>freq(hz)</code>, <code>.transpose(semi)</code>, <code>.scaleTranspose(steps)</code>, <code>chord("&lt;Cm7 Fm7&gt;").voicing()</code> with <code>dict</code>, <code>anchor</code>, <code>mode</code>, <code>offset</code>; <code>rootNotes()</code>. Microtonal (experimental): <code>xen("31edo")</code>, <code>tune("…")</code> with <code>.freq()</code>, ratio arrays like <code>"5:4"</code>, and <code>_pitchwheel()</code> to visualise.</p>
+<h3 id="144-sound-sources-superdough">14.4 Sound sources (superdough)</h3>
+<ul>
+<li>Waveforms: <code>sine</code>, <code>triangle</code>, <code>square</code>, <code>sawtooth</code>, <code>supersaw</code> (<code>unison</code>, <code>spread</code>, <code>detune</code>), <code>pulse</code> (<code>pw</code>, <code>pwrate</code>, <code>pwsweep</code>), <code>user</code> with <code>partials</code>/<code>phases</code> (additive), noises <code>white</code>, <code>pink</code>, <code>brown</code>, <code>crackle</code> (<code>density</code>), and a <code>noise</code> mix control.</li>
+<li>FM: <code>fm</code>/<code>fmi</code> (index), <code>fmh</code> (harmonicity ratio), <code>fmwave</code>, <code>fmattack/decay/sustain/release</code>, <code>fmenv</code>, plus extra operators (<code>fm2</code>, <code>fmh2</code>, …) and matrix routing.</li>
+<li>Wavetables: <code>wt_</code> sounds (e.g. the bundled AKWF set via <code>samples('bubo:waveforms')</code>).</li>
+<li>Samples: <code>s("bd")</code>, <code>.bank("RolandTR909")</code>, <code>n</code>, <code>begin</code>/<code>end</code>, <code>loop</code>/<code>loopBegin</code>/<code>loopEnd</code>, <code>speed</code> (negative = reverse), <code>cut</code>, <code>clip</code>, <code>fit</code>, <code>loopAt</code>, <code>chop</code>, <code>striate</code>, <code>slice</code>, <code>splice</code>, <code>scrub</code>. Load your own with <code>samples('github:user/repo')</code> or a URL.</li>
+<li>Vibrato <code>vib</code>, <code>vibmod</code>; pitch envelope <code>penv</code>, <code>pattack</code>, <code>pdecay</code>, <code>prelease</code>, <code>pcurve</code>, <code>panchor</code>.</li>
+<li>Envelopes: <code>attack</code>, <code>decay</code>, <code>sustain</code>, <code>release</code> (or <code>adsr("a:d:s:r")</code>), <code>gain</code>, <code>velocity</code>, <code>postgain</code>.</li>
+</ul>
+<h3 id="145-effects-chain-and-controls">14.5 Effects chain and controls</h3>
+<p>Per-voice order: sample stretch → gain → <strong>lpf → hpf → bpf</strong> → vowel → coarse → crush → shape → distort → tremolo → compressor → pan → phaser → postgain; then dry plus delay and reverb sends go to the <strong>orbit</strong> bus.</p>
+<ul>
+<li>Filters: <code>lpf/cutoff</code>, <code>lpq/resonance</code>, <code>hpf</code>, <code>hpq</code>, <code>bpf</code>, <code>bpq</code>, <code>ftype</code> (0 = 12 dB, 1 = ladder, 2 = 24 dB), filter envelopes <code>lpenv</code>, <code>lpa</code>, <code>lpd</code>, <code>lps</code>, <code>lpr</code> (and <code>hp*</code>, <code>bp*</code>), filter LFOs <code>lpsync</code>/<code>lprate</code>, <code>lpdepth</code>, <code>lpshape</code>, <code>lpdc</code>, <code>lpskew</code>. <code>vowel("a e i o u")</code>.</li>
+<li>Drive: <code>shape</code>, <code>distort("amount:type")</code> with types scurve, soft, hard, cubic, diode, asym, fold, sinefold, chebyshev; <code>crush</code> (bits), <code>coarse</code> (sample-rate reduction).</li>
+<li>Dynamics and space: <code>compressor("thr:ratio:knee:att:rel")</code>, <code>delay</code>, <code>delaytime</code>, <code>delayfeedback</code>, <code>room</code>, <code>roomsize</code>, <code>roomfade</code>, <code>roomlp</code>, <code>roomdim</code>, <code>iresponse</code> (convolution), <code>orbit</code>, sidechain ducking <code>duckorbit</code>/<code>duckdepth</code>/<code>duckattack</code>, <code>tremolo*</code>, <code>phaser*</code>, <code>pan</code>, <code>jux</code>.</li>
+<li><strong><code>djf</code></strong>: one-knob DJ filter per orbit; 0.5 = flat, lower = low-pass, higher = high-pass.</li>
+<li>Gotchas: patterned filter changes are sampled <strong>once per note</strong> (use <code>.segment(16)</code> or the built-in filter LFOs for smooth sweeps); two patterns on the same orbit with reverb share one reverb; duplicate orbits multiply loudness.</li>
+</ul>
+<h3 id="146-interaction-visuals-io">14.6 Interaction, visuals, I/O</h3>
+<ul>
+<li><code>slider(value, min, max, step)</code> creates an inline knob; <code>.lfo({...})</code> modulates a control (rate, sync, depth, shape, skew…).</li>
+<li>Visuals: <code>pianoroll</code>/<code>_pianoroll</code>, <code>punchcard</code>, <code>spiral</code>, <code>scope</code>/<code>_scope</code>, <code>spectrum</code>, <code>pitchwheel</code>, <code>print</code>, <code>color</code>, <code>markcss</code>. Prefix <code>_</code> draws inline in the code instead of in the background.</li>
+<li>Output: <code>.midi(port)</code> with <code>midichan</code>, <code>ccn</code>/<code>ccv</code>, <code>progNum</code>, <code>midibend</code>, <code>midicmd("clock*48")</code>; input via <code>midin()</code> and <code>midikeys()</code>; <code>.osc()</code> to SuperCollider/SuperDirt; MQTT; Csound and Hydra integrations.</li>
+</ul>
+<p>The <a href="reference.html">generated reference</a> lists all 481 documented functions with their synonyms.</p>
+<hr />
+<h2 id="15-verification-how-an-agent-checks-its-own-music">15. Verification: how an agent checks its own music</h2>
+<p>You cannot trust a sound you have not measured. Use whatever your environment allows:</p>
+<h3 id="151-static-checks-no-audio-needed">15.1 Static checks (no audio needed)</h3>
+<ul>
+<li><strong>Arrangement map</strong>: list, per 8-bar block, which parts play. Check: something changes every 8 bars; at least one block without hats; breakdown has no kick; the drop has the most parts; outro mirrors the intro.</li>
+<li><strong>Register map</strong>: for every part, the lowest and highest fundamental in Hz. Only one part below ~120 Hz at a time (kick + one bass); no thirds below C3; the hook between C4 and C6.</li>
+<li><strong>Key check</strong>: every pitched part in the chosen mode; kick tuned to root or fifth.</li>
+<li><strong>Rhythm check</strong>: kick on the grid; bass avoids the kick slot (or is ducked); syncopation lives in hats/bass/stabs.</li>
+<li><strong>Parameter sanity</strong>: filter cutoffs in Hz within 20–20 000; resonance below self-oscillation unless intended; LFO rates synced; no parameter that silences a part by accident at the extreme of a slider.</li>
+</ul>
+<h3 id="152-rendered-checks">15.2 Rendered checks</h3>
+<ul>
+<li><strong>Loudness and peak</strong>: <code>ffmpeg -i mix.wav -af ebur128=peak=true -f null -</code> prints integrated/short-term LUFS, loudness range and true peak. In Python: <code>pyloudnorm</code>.</li>
+<li><strong>Spectrum</strong>: FFT averaged per section; compare band energy (20–60, 60–120, 120–400, 400–2k, 2k–5k, 5k–20k) with a reference track in the same genre. Large excess at 200–400 Hz = mud.</li>
+<li><strong>Mono compatibility</strong>: L/R correlation in the low band should be ~+1; compare RMS of (L+R)/2 vs stereo for bass and kick.</li>
+<li><strong>Crest factor</strong> (peak to RMS) of drums: too low means over-compressed, no punch.</li>
+<li><strong>Section contrast</strong>: short-term LUFS of the drop should exceed the breakdown by several LU.</li>
+</ul>
+<h3 id="153-listening-checklist-for-the-human">15.3 Listening checklist for the human</h3>
+<p>Small speakers (is the bass still audible?), loud and quiet, mono, after a break with fresh ears, against a reference track at matched loudness.</p>
+<hr />
+<h2 id="16-myths-agents-should-not-repeat">16. Myths agents should not repeat</h2>
+<ul>
+<li>"Fletcher–Munson curves are the standard." The current equal-loudness standard is ISO 226 (2003, revised 2023).</li>
+<li>"Louder masters stream louder." Normalizing platforms turn them down.</li>
+<li>"More bass makes it hit harder." Usually a cleaner, mono, tuned low end with less sub energy hits harder.</li>
+<li>"Minor is sad, major is happy" as a law. Tempo, register and rhythm change emotion as much as mode does.</li>
+<li>"Parallel fifths are wrong." They are wrong for independent voices; they are the point of a stab or power chord.</li>
+<li>"Just intonation is always better." Only for static harmony; 12-TET exists so music can move between keys.</li>
+<li>"Euclidean rhythms were invented for electronic music." They describe centuries-old timelines.</li>
+</ul>
+<hr />
+<h2 id="sources">Sources</h2>
+<p>Research for this edition (December 2026). Primary claims, in order of use:</p>
+<ul>
+<li>Equivalent rectangular bandwidth formula, Glasberg &amp; Moore (1990), via <a href="https://ccrma.stanford.edu/~jos/bbt/Equivalent_Rectangular_Bandwidth.html">CCRMA / J. O. Smith</a> and <a href="https://link.springer.com/content/pdf/10.1007/s10162-002-3058-y.pdf">Springer JARO</a></li>
+<li><a href="https://www.iso.org/standard/83117.html">ISO 226:2023 equal-loudness contours</a> and the <a href="https://doi.org/10.1250/ast.e23.66">revision review (Suzuki et al. 2024)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Missing_fundamental">Missing fundamental / virtual pitch</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Precedence_effect">Precedence (Haas) effect</a>; <a href="https://www.soundonsound.com/glossary/haas-effect">Sound On Sound glossary</a></li>
+<li>Quarter tones / 24-TET: <a href="https://en.wikipedia.org/wiki/Quarter_tone">Wikipedia</a>; gamelan tunings: <a href="https://pages.hmc.edu/alves/pleng.html">Bill Alves, Harvey Mudd</a></li>
+<li>Voice leading: David Huron, <em>Voice Leading: The Science behind a Musical Art</em> (MIT Press 2016); <a href="https://sk.sagepub.com/ency/edvol/embed/music-in-the-social-and-behavioral-sciences/chpt/voice-leading-rules">SAGE encyclopedia entry</a></li>
+<li>Euclidean rhythms: <a href="https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf">Toussaint 2005</a>; <a href="https://arxiv.org/abs/0705.4085">Demaine et al., The Distance Geometry of Music</a></li>
+<li>Loudness: <a href="https://www.soundonsound.com/sound-advice/q-how-loud-should-master-tracks-intended-streaming">Sound On Sound on streaming loudness</a>, <a href="https://www.masteringthemix.com/pages/how-loud-should-you-master">Mastering The Mix on club and streaming levels</a></li>
+<li>Instruments and history: <a href="https://en.wikipedia.org/wiki/Roland_TR-808">Roland TR-808</a>, <a href="https://en.wikipedia.org/wiki/Roland_TR-909">TR-909</a>, <a href="https://en.wikipedia.org/wiki/Roland_TB-303">TB-303</a>, <a href="https://www.roland.com/global/promos/303day/">Roland 303 story</a>, <a href="https://en.wikipedia.org/wiki/John_Chowning">John Chowning</a>, <a href="https://hub.yamaha.com/discovering-digital-fm-john-chowning-remembers/">Yamaha on Chowning and FM</a>, <a href="https://ccrma.stanford.edu/~jos/pasp/Karplus_Strong_Algorithms.html">Karplus–Strong</a></li>
+<li>Belgium: <a href="https://en.wikipedia.org/wiki/New_beat">New beat</a>, <a href="https://djmag.com/node/4357">DJ Mag: Belgian Beat Brigade</a>, <a href="https://en.wikipedia.org/wiki/Caf%C3%A9_d%27Anvers">Café d'Anvers</a>, <a href="https://www.vrt.be/vrtnws/nl/2026/07/25/een-stukje-pure-belgische-dancegeschiedenis-tomorrowland-bren/">Cherry Moon (VRT, 2026)</a>, <a href="https://mixmag.net/feature/fuse-detroit-techno-brussels-belgium-nightclub-30-years-book-excerpt">Fuse (Mixmag)</a>, <a href="https://909originals.com/2018/04/17/legendary-belgian-club-fuse-opened-its-doors-24-years-ago-this-week-heres-a-documentary-about-how-it-all-came-together-april-1994/">909originals on Fuse's opening</a>, <a href="https://belgiqueinsolite.com/en/blog/zillion-story/">Zillion (Belgique Insolite)</a>, <a href="https://en.wikipedia.org/wiki/Hard_trance">Hard trance</a>, <a href="https://www.nts.live/artists/53620-extreme-trax">Extreme Trax (NTS)</a>, <a href="https://en.wikipedia.org/wiki/Rave_techno">Belgian hardcore</a></li>
+<li>Strudel: the documentation at <a href="https://strudel.cc/learn/">strudel.cc/learn</a> (mini-notation, effects, synths, samples, signals, time/conditional/random modifiers, accumulation, tonal, stepwise, xen, visual feedback, input/output, recipes) and the JSDoc comments of the published <code>@strudel/*</code> packages (core, mini, tonal, webaudio, draw, midi, osc, xen, soundfonts, csound, codemirror, motion).</li>
+</ul></article><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol class="plain"><li><a href="#0-how-to-use-this-document">0. How to use this document</a></li><li><a href="#1-the-physics-you-need">1. The physics you need</a></li><li><a href="#2-pitch-systems">2. Pitch systems</a></li><li><a href="#3-harmony">3. Harmony</a></li><li><a href="#4-melody">4. Melody</a></li><li><a href="#5-rhythm-meter-and-groove">5. Rhythm, meter and groove</a></li><li><a href="#6-form-and-arrangement">6. Form and arrangement</a></li><li><a href="#7-frequency-map-and-the-mix">7. Frequency map and the mix</a></li><li><a href="#8-synthesis-methods">8. Synthesis methods</a></li><li><a href="#9-recipes-for-archetypal-sounds">9. Recipes for archetypal sounds</a></li><li><a href="#10-effects">10. Effects</a></li><li><a href="#11-the-electronic-revolution-a-working-history">11. The electronic revolution: a working history</a></li><li><a href="#12-genre-reference">12. Genre reference</a></li><li><a href="#13-tool-mapping-the-same-idea-in-different-software">13. Tool mapping: the same idea in different software</a></li><li><a href="#14-strudel-in-depth-what-the-documentation-actually-says">14. Strudel in depth (what the documentation actually says)</a></li><li><a href="#15-verification-how-an-agent-checks-its-own-music">15. Verification: how an agent checks its own music</a></li><li><a href="#16-myths-agents-should-not-repeat">16. Myths agents should not repeat</a></li><li><a href="#sources">Sources</a></li></ol></nav></div>
+</main>
+<footer>
+<p>Made by <a href="https://github.com/bokk3">bokk3</a> with <a href="https://strudel.cc">Strudel</a>. Code is MIT licensed: remix it, credit it.</p>
+<p>Source, issues and raw files on <a href="https://github.com/bokk3/Strudel-techno">GitHub</a>.</p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

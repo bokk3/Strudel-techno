@@ -69,9 +69,13 @@ def highlight(code: str) -> str:
     return "".join(out)
 
 
+def wrap_tables(html):
+    return html.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+
+
 def page(title, body, depth=0, current=""):
     up = "../" * depth
-    nav = [("index.html", "The set", "set"), ("practice.html", "Practice", "practice"), ("theory.html", "Sound notes", "theory")]
+    nav = [("index.html", "The set", "set"), ("practice.html", "Practice", "practice"), ("theory.html", "Sound notes", "theory"), ("handbook.html", "Handbook", "handbook")]
     links = "".join(
         f'<a href="{up}{h}"{CURRENT if key == current else ""}>{label}</a>'
         for h, label, key in nav
@@ -222,7 +226,7 @@ def build():
     # ---------- theory ----------
     md = markdown.Markdown(extensions=["tables", "toc", "fenced_code"])
     theory_src = (ROOT / "theory" / "sound-math.md").read_text(encoding="utf-8")
-    theory_html = md.convert(theory_src)
+    theory_html = wrap_tables(md.convert(theory_src))
     toc = [(tok["id"], tok["name"]) for tok in md.toc_tokens[0]["children"]] if md.toc_tokens else []
 
     how = """<section aria-labelledby="how">
@@ -278,6 +282,13 @@ def build():
 <ol class="topics">{topics}</ol>
 </div>
 <a class="btn" href="theory.html">Read the sound notes</a>
+</section>
+<section aria-labelledby="handbook" class="theory-cta">
+<div>
+<h2 id="handbook">Handbook for agents</h2>
+<p class="blurb">Music theory, psychoacoustics, synthesis recipes, mixing numbers and the history of electronic music, written so any AI agent (or human) can produce in any DAW, synth or code tool. Includes a full Strudel reference.</p>
+</div>
+<a class="btn" href="handbook.html">Read the handbook</a>
 </section>"""
     (OUT / "index.html").write_text(page(SITE["title"], home, 0, "set"), encoding="utf-8")
 
@@ -317,6 +328,22 @@ def build():
 <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>{toc_html}</ol></nav>
 </div>"""
     (OUT / "theory.html").write_text(page(f"Sound notes | {SITE['title']}", theory_body, 0, "theory"), encoding="utf-8")
+
+    # ---------- agent handbook + generated Strudel reference ----------
+    links = {"(sound-math.md)": "(theory.html)", "(strudel-reference.md)": "(reference.html)", "(agent-handbook.md)": "(handbook.html)"}
+    for src, out, title, key in [("agent-handbook.md", "handbook.html", "Handbook", "handbook"),
+                                 ("strudel-reference.md", "reference.html", "Strudel reference", "handbook")]:
+        text = (ROOT / "theory" / src).read_text(encoding="utf-8")
+        for a, b in links.items():
+            text = text.replace(a, b)
+        hmd = markdown.Markdown(extensions=["tables", "toc", "fenced_code"])
+        body_html = wrap_tables(hmd.convert(text))
+        htoc = [(tok["id"], tok["name"]) for tok in hmd.toc_tokens[0]["children"]] if hmd.toc_tokens else []
+        nav_html = "".join(f'<li><a href="#{i}">{e(n)}</a></li>' for i, n in htoc)
+        side = f'<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol class="plain">{nav_html}</ol></nav>' if htoc else ""
+        (OUT / out).write_text(page(f"{title} | {SITE['title']}",
+                                    f'<div class="theory-layout"><article class="prose">{body_html}</article>{side}</div>', 0, key),
+                               encoding="utf-8")
 
     # ---------- README tables ----------
     readme = ROOT / "README.md"

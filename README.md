@@ -106,18 +106,23 @@ Tracks 15 and 16 are bass instruments: simple drums, and a bass with 50–70 sli
 - dynamics and bass design: energy curves, motif development, fake-outs, key lifts, per-step growl
 - clean low-mids and low-pass control: one band per layer, exponential sweeps, DJ-filter automation
 
+## Handbook for agents
+
+[`theory/agent-handbook.md`](theory/agent-handbook.md) ([read it on the site](https://bokk3.github.io/Strudel-techno/handbook.html)) is a tool-agnostic field guide for AI agents and humans who make music in any DAW, synth or code environment: psychoacoustics in numbers, tuning systems, harmony and voice leading, melody, rhythm and world timelines, song and club form, the frequency map and loudness targets, synthesis methods, recipes for archetypal sounds, effects, a history of electronic music with the Belgian new beat and club story, genre tables, a concept-to-tool mapping (Ableton, FL Studio, Bitwig, Logic, Vital/Serum, SuperCollider, Strudel) and a verification checklist. [`theory/strudel-reference.md`](theory/strudel-reference.md) lists all 481 documented Strudel functions, generated from the package sources.
+
 ## Repository layout
 
 ```
 set/             the club set, one Strudel file per club
 tracks/          the eighteen practice tracks
-theory/          sound notes (markdown)
+theory/          sound notes, agent handbook, Strudel reference (markdown)
 tools/
   roughness.py   computes the roughness tables in the sound notes
   tracks.json    titles and descriptions for the set and the practice tracks
   controls.py    reads every slider and its comment out of a track
   build_site.py  builds docs/ and the track table in this README
   site/          stylesheet and script for the docs site
+skills/          sound-design/SKILL.md, the agent skill distilled from the handbook
 docs/            the generated GitHub Pages site (do not edit by hand)
 ```
 
