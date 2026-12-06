@@ -64,6 +64,7 @@ const AUTO_LP   = slider(1, 0, 1, 1)           // song sweeps: intro opens, chur
 const DUCK      = slider(0.35, 0, 1)           // kick pumps bass and stabs (gentle here)
 const ROOMSIZE  = slider(9, 2, 10)             // the church: reverb size for stabs, organ and melody
 const ECHO      = slider(0.62, 0, 0.85)        // dub delay feedback
+const SYNTHS    = slider(1, 0, 2)              // master level for stabs, organ and melody (1 = as mixed, 2 = +6 dB)
 
 const sweep = (from, to, p) => from * (to / from) ** p
 const autoHz = T.fmap(x =>
@@ -159,7 +160,7 @@ $: note("0 ~ ~ ~ ~ ~ 0 ~ ~ ~ ~ ~ 0 ~ ~ ~".add(ROOT).add(12))      // a soft uppe
   .decay(0.3).sustain(0.2).release(0.2)
   .lpf(slider(500, 150, 1500)).hpf(80)                           // bass brightness
   .degradeBy(LOSS.mul(0.5))
-  .gain(bassOn.mul(slider(0.25, 0, 0.8)))                        // bass harmonics level
+  .gain(bassOn.mul(slider(0.32, 0, 1)))                          // bass harmonics level
   .orbit(2)
 
 // ================= DUB STABS =================
@@ -182,7 +183,7 @@ let stab = note(SHAPE).struct(when(x => x.name === 'dub' && x.b >= 8)
   .delay(on('dub').mul(0.2).add(0.45)).delaytime(DT)
   .delayfeedback(on('dub').mul(0.12).add(ECHO))
   .room(0.55).roomsize(ROOMSIZE)
-  .gain(stabOn.mul(slider(0.22, 0, 0.6)))                         // stab level
+  .gain(stabOn.mul(slider(0.38, 0, 1)).mul(SYNTHS))            // stab level
   .orbit(4)
 if (VISUALS) stab = stab._scope()._spectrum()
 $: stab
@@ -197,7 +198,7 @@ $: note("[50,57,62,69,74]").struct("x")
   .lpf(slider(2600, 400, 8000)).hpf(130)                          // organ brightness
   .pan(sine.slow(5).range(0.35, 0.65))
   .room(0.85).roomsize(ROOMSIZE)
-  .gain(organOn.mul(slider(0.12, 0, 0.4)))                        // organ level
+  .gain(organOn.mul(slider(0.2, 0, 0.7)).mul(SYNTHS))            // organ level
   .orbit(5)
 
 // ================= THE MELODY =================
@@ -211,7 +212,7 @@ let mel = note("<[9 ~ ~ 7 ~ ~ 5 ~ ~ ~ ~ ~ ~ ~ ~ ~] ~ [9 ~ ~ 7 ~ ~ 4 ~ ~ ~ 2 ~ ~ 
   .hpf(400)
   .delay(0.5).delaytime(DT).delayfeedback(ECHO)
   .room(0.7).roomsize(ROOMSIZE)
-  .gain(melOn.mul(slider(0.2, 0, 0.6)))                           // melody level
+  .gain(melOn.mul(slider(0.34, 0, 1)).mul(SYNTHS))              // melody level
   .orbit(5)
 if (VISUALS) mel = mel._pianoroll()
 $: mel

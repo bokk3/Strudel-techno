@@ -71,6 +71,7 @@ const MASTER_LP = slider(20000, 100, 20000)    // whole-mix low-pass in Hz (2000
 const AUTO_LP   = slider(1, 0, 1, 1)           // song sweeps: intro opens, break closes, builds open, outro closes
 const DUCK      = slider(0.6, 0, 1)            // kick pumps bass, chords and hoover
 const STROBE    = slider(1, 0, 1)              // strobe intensity: noise strobes and the overload chop
+const SYNTHS    = slider(1, 0, 2)              // master level for hoover, chords and anthem (1 = as mixed, 2 = +6 dB)
 
 const sweep = (from, to, p) => from * (to / from) ** p
 const autoHz = T.fmap(x =>
@@ -191,7 +192,7 @@ $: BASS.add(note(12)).s("sawtooth")                              // resonant top
   .distort(slider(1.5, 0, 4))                                   // bass grit
   .decay(0.09).sustain(0.1).release(0.03)
   .hpf(90)
-  .gain(bassOn.mul(slider(0.3, 0, 0.8)))                         // bass harmonics level
+  .gain(bassOn.mul(slider(0.4, 0, 1)))                           // bass harmonics level
   .orbit(2)
 
 // ================= THE HOOVER RIFF =================
@@ -212,7 +213,7 @@ let hoover = note("<[0 ~ ~ 0 ~ ~ 1 ~ 0 ~ ~ ~ -2 ~ ~ ~] [0 ~ ~ 0 ~ ~ 3 ~ 1 ~ 0 ~ 
   .hpf(180)
   .distort(slider(1, 0, 4))                                      // hoover grit
   .room(0.3).roomsize(5)
-  .gain(hooverOn.mul(gate).mul(slider(0.2, 0, 0.6)))             // hoover level
+  .gain(hooverOn.mul(gate).mul(slider(0.36, 0, 1)).mul(SYNTHS))   // hoover level
   .orbit(3)
 if (VISUALS) hoover = hoover._pianoroll()
 $: hoover
@@ -229,7 +230,7 @@ $: note(SHIFT.add(55)).struct(pcMode.pick(["x ~ ~ x ~ ~ x ~ ~ ~ x ~ x ~ ~ ~", "x
   .hpf(slider(220, 80, 800)).lpf(slider(5000, 800, 12000))       // chord low cut · chord brightness
   .room(pcMode.pick([0.3, 0.15, 0.6])).roomsize(6)
   .gain(when(x => DROPS.includes(x.name) || x.name === 'overload' || x.name === 'break' || BUILDS.includes(x.name))
-    .mul(pcMode.pick([1, STROBE.mul(0.6).add(0.4), 0.8])).mul(gate).mul(slider(0.17, 0, 0.5)))   // chord level
+    .mul(pcMode.pick([1, STROBE.mul(0.6).add(0.4), 0.8])).mul(gate).mul(slider(0.3, 0, 0.8)).mul(SYNTHS))   // chord level
   .orbit(4)
 
 // ================= THE ANTHEM =================
@@ -247,7 +248,7 @@ let anthem = note(T.fmap(x => x.b % 8).pick(ANTHEM).add(67).add(LIFT))
   .hpf(400).lpf(slider(6000, 1000, 12000))                       // anthem brightness
   .delay(0.3).delaytime(DT).delayfeedback(0.4)
   .room(on('break').mul(0.35).add(0.25)).roomsize(7)
-  .gain(anthemOn.mul(slider(0.14, 0, 0.45)))                     // anthem level
+  .gain(anthemOn.mul(slider(0.26, 0, 0.8)).mul(SYNTHS))     // anthem level
   .orbit(5)
 if (VISUALS) anthem = anthem._scope()._spectrum()
 $: anthem
