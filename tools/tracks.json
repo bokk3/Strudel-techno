@@ -297,7 +297,15 @@
     "num": "03",
     "title": "Extreme",
     "club": "Extreme (Bonsai era)",
-    "summary": "Hard trance and industrial techno: strobe-driven physical intensity, the club as overload system."
+    "summary": "Bonzai-era hard trance with an industrial edge: a kick with a reverb tail, a galloping resonant bass, a diving hoover riff, distorted power chords and noise strobes.",
+    "file": "03_extreme.js",
+    "slug": "03-extreme",
+    "bpm": 145,
+    "key": "G Phrygian (Ab in drop 2)",
+    "style": "Hard trance meets industrial techno",
+    "sources": "909 samples and synths",
+    "quote": "Strobes instead of lights: the club as an overload system.",
+    "idea": "Extreme in Affligem was the hard trance end of the Belgian night. The track uses that era's tools: a 909 kick with its own short reverb tail (the hard-trance \"doof\"), a bass that gallops two 16ths after every offbeat, and a hoover riff built from a detuned pulse stack that dives four semitones into each note. The riff stays on G while the chords move G, Ab, G, F underneath it; over Ab it rubs as a major seventh, which is where the menace comes from. The power chords are root, fifth and octave with no thirds, so they stay clean under distortion. Strobes are 32nd-note noise flashes panned hard left and right, thinning or thickening per section, and in the overload section they chop the chords as well. The break carries an eight-bar anthem in long notes, which returns on top of the second drop, a semitone higher. The STROBE slider sets how violent the strobes are."
    },
    {
     "num": "04",
