@@ -339,7 +339,15 @@
     "num": "06",
     "title": "Boccaccio Life",
     "club": "Boccaccio Life",
-    "summary": "Early house and proto-rave, the Temple of House origins: the club remembers its own beginning."
+    "summary": "New beat played the legendary way: written at 140 BPM in E minor and played back at 0.8 speed, so it lands at 112 BPM and 3.86 semitones lower. Cold EBM sequence, a dark riff, orchestra hits and a vowel choir turn into house pianos, a trance-gated saw and rave stabs.",
+    "file": "06_boccaccio_life.js",
+    "slug": "06-boccaccio-life",
+    "bpm": 112,
+    "key": "E minor at 33 +8 (sounds C minor +14 cents)",
+    "style": "New beat to first house and proto-rave",
+    "sources": "909 samples, piano samples and synths",
+    "quote": "The club remembers its own beginning.",
+    "idea": "Boccaccio in Destelbergen was the temple of new beat. The founding legend is a 45 rpm EBM record played at 33 rpm with the pitch on +8: 33⅓ × 1.08 / 45 = 0.8 of the speed, so 140 BPM becomes 112 and every note drops 12·log2(0.8) = 3.86 semitones. This track does exactly that: it is written in E minor, every note is shifted down 3.86 semitones and every 909 sample plays at 0.8 speed, which makes the kick and snare long, heavy and dark. The RPM slider is the turntable's pitch fader: 1 plays the record as pressed. The needle drops and the record spins up, a cold EBM 16th sequence and a two-bar square-wave riff take over, then orchestra hits and a vowel choir. Halfway the club remembers what came next: swung house piano stabs, a trance-gated saw and rave stabs, all together in the proto-rave section. The outro returns to new beat and, in the last two bars, the record slows down and stops."
    },
    {
     "num": "07",
