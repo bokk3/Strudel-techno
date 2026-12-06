@@ -1,320 +1,328 @@
 {
-  "site": {
-    "title": "Strudel Techno",
-    "repo": "bokk3/Strudel-techno",
-    "url": "https://bokk3.github.io/Strudel-techno/",
-    "intro": "Eighteen practice tracks written as code in Strudel on the way to the set: hard techno, tuning studies, UK garage, song-design experiments and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays."
+ "site": {
+  "title": "Strudel Techno",
+  "repo": "bokk3/Strudel-techno",
+  "url": "https://bokk3.github.io/Strudel-techno/",
+  "intro": "Eighteen practice tracks written as code in Strudel on the way to the set: hard techno, tuning studies, UK garage, song-design experiments and two bass instruments. Each one opens in your browser, and every knob is a slider you can drag while it plays."
+ },
+ "groups": [
+  {
+   "id": "techno",
+   "title": "Hard techno",
+   "blurb": "Where it started: distorted 909 kicks, rumble basslines, acid and stabs, with a drum on/off panel and a live arrangement switch."
   },
-  "groups": [
-    {
-      "id": "techno",
-      "title": "Hard techno",
-      "blurb": "Where it started: distorted 909 kicks, rumble basslines, acid and stabs, with a drum on/off panel and a live arrangement switch."
-    },
-    {
-      "id": "studies",
-      "title": "Sound design studies",
-      "blurb": "Oscillators only, no samples. Each track tests one idea from the theory notes: tuning, polymeter, deliberate roughness, and the kick plus reverse bass."
-    },
-    {
-      "id": "garage",
-      "title": "UK garage",
-      "blurb": "Swing, 2-step kicks, ninth chords, and basslines that swell and wobble on a filter LFO locked to the bar."
-    },
-    {
-      "id": "club",
-      "title": "Club tracks",
-      "blurb": "Full arrangements that play from first bar to last: a drums-only intro and outro for mixing, builds and drops on 8-bar boundaries, and a MODE slider to hold any section live."
-    },
-    {
-      "id": "songs",
-      "title": "Song design",
-      "blurb": "Arrangements that keep moving: an energy curve inside every section, a motif that develops, fills, pre-drop silences, a fake-out drop, a half-time section and a key lift for the final drop."
-    },
-    {
-      "id": "labs",
-      "title": "Bass labs",
-      "blurb": "Two bass instruments with simple drums underneath. Nearly every synthesis and pattern feature Strudel has is on a slider: scales, ratchets, Euclidean masks, FM, wavefolders, wobble, talk, gates and per-step growl."
-    },
-    {
-      "id": "hard",
-      "title": "Very hard techno",
-      "blurb": "Full peak-time arrangements with a low-pass section: one master filter the song sweeps by itself, plus a low-pass per layer. Built to stay clean in the low-mids, so the kick and rumble hit hard instead of turning to mud."
-    }
-  ],
-  "tracks": [
-    {
-      "file": "01_hard_techno.js",
-      "slug": "01-hard-techno",
-      "title": "Hard Techno",
-      "group": "techno",
-      "bpm": 155,
-      "key": "C minor",
-      "style": "Hard techno",
-      "sources": "909 samples and synths",
-      "summary": "The first one: a distorted 909 kick, a rolling rumble bass, an acid line and supersaw stabs.",
-      "idea": "A compact starting point. The rumble bass plays the three 16ths after each kick, so kick and bass take turns instead of fighting. Every layer has its own level and tone sliders."
-    },
-    {
-      "file": "02_roller.js",
-      "slug": "02-roller",
-      "title": "Roller",
-      "group": "techno",
-      "bpm": 152,
-      "key": "C minor",
-      "style": "Hard techno",
-      "sources": "909 samples and synths",
-      "summary": "A drum on/off panel, six switchable basslines, and three synths you can re-pattern live.",
-      "idea": "Switch sliders (0 or 1) turn parts on and off; selector sliders (0 to N) pick a pattern or a waveform from a list. The kick ducks the bass and synths through Strudel's built-in sidechain."
-    },
-    {
-      "file": "03_warehouse.js",
-      "slug": "03-warehouse",
-      "title": "Warehouse",
-      "group": "techno",
-      "bpm": 158,
-      "key": "F minor",
-      "style": "Hard techno",
-      "sources": "909 samples and synths",
-      "summary": "Everything from Roller, plus a MODE slider for the drop, the breakdown and a four-bar pre-drop build.",
-      "idea": "MODE 1 drops the kick and bass and brings in a pad. MODE 2 rolls the kick and snare from quarters to 32nds over a noise riser while everything is high-passed. Flip back to 0 when the roll hits 32nds."
-    },
-    {
-      "file": "04_overtone.js",
-      "slug": "04-overtone",
-      "title": "Overtone",
-      "group": "studies",
-      "bpm": 140,
-      "key": "A, just intonation",
-      "style": "Trance techno",
-      "sources": "Oscillators only",
-      "summary": "Arpeggios built from whole-number multiples of one frequency: the harmonic series, tuned pure.",
-      "idea": "TEMPER slides every note from pure ratios to piano tuning so you can hear thirds start to shimmer. POLAR mirrors the series upside down, which turns major into minor. PROG 3 plays the comma pump, a loop that drifts 21.5 cents flat each time round."
-    },
-    {
-      "file": "05_polymeter.js",
-      "slug": "05-polymeter",
-      "title": "Polymeter",
-      "group": "studies",
-      "bpm": 148,
-      "key": "A minor pentatonic",
-      "style": "Hard techno",
-      "sources": "Oscillators only",
-      "summary": "Three arp loops of 3, 4 and 5 steps that only line up again every 60 steps.",
-      "idea": "In minor pentatonic there are no semitones and no tritone, so any collision between the lanes stays consonant. Switch SCALE to add semitones and tension. A Euclidean pluck spreads K hits over 16 steps as evenly as possible."
-    },
-    {
-      "file": "06_screech.js",
-      "slug": "06-screech",
-      "title": "Screech",
-      "group": "studies",
-      "bpm": 150,
-      "key": "F phrygian",
-      "style": "Dark hard techno",
-      "sources": "Oscillators only",
-      "summary": "A dark screech lead built by using the consonance math in reverse.",
-      "idea": "A twin oscillator beats against the main one at around 28 Hz, the zone where sound turns from wobble into scream. A third voice sits a flat second above, the roughest interval there is. A ladder filter near self-oscillation, inharmonic FM and vowel formants do the rest."
-    },
-    {
-      "file": "07_reverse.js",
-      "slug": "07-reverse",
-      "title": "Reverse",
-      "group": "studies",
-      "bpm": 150,
-      "key": "G",
-      "style": "Hard techno",
-      "sources": "Oscillators only",
-      "summary": "Nothing but a four-layer tuned kick and a reverse bass that swells into every beat.",
-      "idea": "The kick is a noise click, a sine punch, a distorted tail and a sub, all tuned to the key. The reverse bass swells through each gap and cuts off just before the next kick, with pitch, filter and volume rising together. It sits exactly an octave above the kick."
-    },
-    {
-      "file": "08_2step.js",
-      "slug": "08-2step",
-      "title": "2-Step",
-      "group": "garage",
-      "bpm": 132,
-      "key": "F minor",
-      "style": "UK garage",
-      "sources": "909 samples and oscillators",
-      "summary": "Classic 2-step: swing, skippy kicks, minor-ninth stabs and a bass that swells and wobbles.",
-      "idea": "SWING pushes every second 16th late; 0.16 lands it at 58 percent. The bass has a clean sine sub and a mid layer that carries the wobble, so the low end stays solid. Synth vocal chops come from a saw through vowel formants."
-    },
-    {
-      "file": "09_wobble.js",
-      "slug": "09-wobble",
-      "title": "Wobble",
-      "group": "garage",
-      "bpm": 136,
-      "key": "G minor",
-      "style": "Speed garage",
-      "sources": "909 samples and oscillators",
-      "summary": "Speed garage built around the wobble bass: seven rates, five LFO shapes, a reese and a talk layer.",
-      "idea": "The wobble is a filter LFO locked to the bar, so it keeps moving through held notes. Two rate sequences change speed every bar, bassline-house style. In MODE 2 the wobble doubles in speed over a four-bar build."
-    },
-    {
-      "file": "10_deep.js",
-      "slug": "10-deep",
-      "title": "Deep",
-      "group": "garage",
-      "bpm": 130,
-      "key": "A minor",
-      "style": "Deep and dub garage",
-      "sources": "909 samples and oscillators",
-      "summary": "Everything breathes slowly: a scooping sub, a swirling reese, minor-eleventh pads and a dub echo stab.",
-      "idea": "The reese is two saws less than a hertz apart, slow enough that the beating reads as motion rather than roughness. A filter LFO opens it like a tide over one to four bars. The dub stab is one chord every two bars, drowned in delay."
-    },
-    {
-      "file": "11_detroit.js",
-      "slug": "11-detroit",
-      "title": "Detroit",
-      "group": "club",
-      "bpm": 132,
-      "key": "A minor",
-      "style": "Classic techno",
-      "sources": "909 samples and synths",
-      "summary": "Classic techno in 184 bars: 909 groove, ride, dub chord stab, Detroit strings in the break and a hypnotic sequence in the drop.",
-      "idea": "The whole song is one timeline pattern; every layer asks which section it is in and switches itself on or off. The dub stab's filter opens slowly over each 32-bar section, and the sequence is swept by a filter LFO once every four bars."
-    },
-    {
-      "file": "12_bounce.js",
-      "slug": "12-bounce",
-      "title": "Bounce",
-      "group": "club",
-      "bpm": 156,
-      "key": "G minor",
-      "style": "Hard bounce",
-      "sources": "909 samples and synths",
-      "summary": "Hard bounce in 168 bars: a punchy tuned kick, an offbeat bounce bass, a hoover lead and two drops.",
-      "idea": "The bass plays only the offbeats and scoops up into every note, so it bounces against the kick. In each build the bass and lead climb a full octave over eight bars, and drop 2 lifts the lead an octave and adds the ride."
-    },
-    {
-      "file": "13_journey.js",
-      "slug": "13-journey",
-      "title": "Journey",
-      "group": "songs",
-      "bpm": 124,
-      "key": "D minor, lifts to E",
-      "style": "Melodic techno",
-      "sources": "909 samples and synths",
-      "summary": "A 232-bar melodic techno journey where one motif develops from first statement to a doubled final drop a whole tone higher.",
-      "idea": "Each section has an energy curve that picks the hat pattern and opens the arp filter bar by bar. The motif is stated, inverted on FM keys in the break, hammered in the builds and answered in the drop. Builds end in a half bar of silence and an inhale; a DJ filter opens the bridge and closes the outro."
-    },
-    {
-      "file": "14_rave.js",
-      "slug": "14-rave",
-      "title": "Rave",
-      "group": "songs",
-      "bpm": 150,
-      "key": "E minor, lifts to F",
-      "style": "Hard rave techno",
-      "sources": "909 samples and synths",
-      "summary": "A hard rave track built on surprises: a fake-out drop, a half-time section, a double-time build and a one-semitone gear change.",
-      "idea": "The first build lands on a single huge hit followed by near-silence and a half-time beat with no bass. The real drop comes two sections later, with the hoover calling for two bars and the stabs answering for two. The final drop ratchets the bass on every eighth bar."
-    },
-    {
-      "file": "15_acid_lab.js",
-      "slug": "15-acid-lab",
-      "title": "Acid Lab",
-      "group": "labs",
-      "bpm": 145,
-      "key": "A minor",
-      "style": "Bass instrument: acid and reese",
-      "sources": "909 samples and synths",
-      "summary": "A modular bass synth on 70 sliders: note mangling, six oscillators, two-operator FM, a screaming ladder filter, nine distortions and more.",
-      "idea": "The signal order is notes, rhythm mangler, oscillator, FM, filter, pitch, dirt, movement, envelope and space. The mangler alone has speed, random ratchets, octave jumps, drop-outs, reverse, rotation, fragment looping, a Euclidean mask and swing."
-    },
-    {
-      "file": "16_wobble_lab.js",
-      "slug": "16-wobble-lab",
-      "title": "Wobble Lab",
-      "group": "labs",
-      "bpm": 140,
-      "key": "F minor",
-      "style": "Bass instrument: wobble, talk and growl",
-      "sources": "909 samples and synths",
-      "summary": "A bass instrument about what moves inside a held note: wobble, talk, gate and stepped neuro growl, over dubstep, 2-step or 4x4 drums.",
-      "idea": "Twelve wobble rates including per-bar sequences, a band-pass talk layer, five gate shapes and a step chopper. With the notes chopped into 16ths, every step gets its own FM amount, vowel and downsampling, which is where the neuro growl comes from."
-    },
-    {
-      "file": "17_industrial.js",
-      "slug": "17-industrial",
-      "title": "Industrial",
-      "group": "hard",
-      "bpm": 155,
-      "key": "F minor",
-      "style": "Industrial hard techno",
-      "sources": "909 samples and synths",
-      "summary": "232 bars of industrial hard techno: a reverb rumble under a distorted kick, metal percussion, screech stabs and a stripped tool section.",
-      "idea": "The rumble is the kick itself, delayed a 16th, low-passed under 200 Hz and sent into a long reverb. The master low-pass opens the intro from 300 Hz, closes the break to 1.2 kHz, reopens in the build and shuts the outro. Every synth is high-passed at MID_CUT so the low-mids stay clear."
-    },
-    {
-      "file": "18_peak.js",
-      "slug": "18-peak",
-      "title": "Peak",
-      "group": "hard",
-      "bpm": 160,
-      "key": "A minor",
-      "style": "Broken-kick hard groove techno",
-      "sources": "909 samples and synths",
-      "summary": "The swinging opposite of Industrial: a 3-3-2 broken kick, a tom groove, an acid lead that opens over 32 bars, rave shouts and a low-pass drop.",
-      "idea": "The kick stumbles in a 3-3-2 pattern through the intro, groove and acid sections and only goes four-to-the-floor in the drops, so each drop lands as a change of gait. The rumble fills the gaps between the broken kicks. After the first drop the whole mix is pushed behind a 500 Hz wall (LOWDROP), then a double-time build opens it into drop 2."
-    }
-  ],
-  "set": {
-    "title": "The set: Club Memory Arc",
-    "tagline": "Een eerbetoon aan de verdwenen danscultuur. A live memorial set for the Belgian clubs of the nineties, rebuilt in code by BOKK3 / BLOKPAARD.",
-    "intro": "Seven tracks, seven clubs that shaped a generation and then disappeared. The set walks through a fading club night: from peak-time euphoria to the empty room after closing. Simple melodies, big synths, a heavy low end and drums that leave space.",
-    "tracks": [
-      {
-        "num": "01",
-        "title": "Zillion",
-        "club": "Zillion",
-        "file": "01_zillion.js",
-        "slug": "01-zillion",
-        "bpm": 135,
-        "key": "C minor",
-        "style": "Euphoric acid trance techno",
-        "sources": "909 samples and synths",
-        "quote": "The club as a manufactured future fantasy.",
-        "summary": "Peak-time euphoria: lasers, pumping supersaw chords, an anthem hook, and the original c-c-eb acid riff underneath it all.",
-        "idea": "Built on the first Zillion jam: its acid riff and Cm7 arp are still the spine. Around them: a full 216-bar arrangement with sections that leave out the hats and the clap so the kick, bass and synths carry it, a four-bar hook over Cm, Ab, Eb and Bb, laser sweeps marking the phrases, and a mix that opens from a low-pass in the intro and closes again in the outro."
-      },
-      {
-        "num": "02",
-        "title": "Cherry Moon",
-        "club": "Cherry Moon",
-        "summary": "Deep house turning into trance: hypnotic groove culture, the club as emotional home."
-      },
-      {
-        "num": "03",
-        "title": "Extreme",
-        "club": "Extreme (Bonsai era)",
-        "summary": "Hard trance and industrial techno: strobe-driven physical intensity, the club as overload system."
-      },
-      {
-        "num": "04",
-        "title": "Café d'Anvers",
-        "club": "Café d'Anvers",
-        "summary": "Deep, spacious, reverb-heavy: reduced rhythm and fading structure, the club becomes memory instead of place."
-      },
-      {
-        "num": "05",
-        "title": "Fuse",
-        "club": "Fuse",
-        "summary": "Minimal techno discipline: a controlled rhythmic return, the club tries to function again."
-      },
-      {
-        "num": "06",
-        "title": "Boccaccio Life",
-        "club": "Boccaccio Life",
-        "summary": "Early house and proto-rave, the Temple of House origins: the club remembers its own beginning."
-      },
-      {
-        "num": "07",
-        "title": "The Empty Room",
-        "club": "Finale",
-        "summary": "Near silence and residual signal: fading sub pulses and noise floor. The club no longer exists, only signal remains."
-      }
-    ]
+  {
+   "id": "studies",
+   "title": "Sound design studies",
+   "blurb": "Oscillators only, no samples. Each track tests one idea from the theory notes: tuning, polymeter, deliberate roughness, and the kick plus reverse bass."
+  },
+  {
+   "id": "garage",
+   "title": "UK garage",
+   "blurb": "Swing, 2-step kicks, ninth chords, and basslines that swell and wobble on a filter LFO locked to the bar."
+  },
+  {
+   "id": "club",
+   "title": "Club tracks",
+   "blurb": "Full arrangements that play from first bar to last: a drums-only intro and outro for mixing, builds and drops on 8-bar boundaries, and a MODE slider to hold any section live."
+  },
+  {
+   "id": "songs",
+   "title": "Song design",
+   "blurb": "Arrangements that keep moving: an energy curve inside every section, a motif that develops, fills, pre-drop silences, a fake-out drop, a half-time section and a key lift for the final drop."
+  },
+  {
+   "id": "labs",
+   "title": "Bass labs",
+   "blurb": "Two bass instruments with simple drums underneath. Nearly every synthesis and pattern feature Strudel has is on a slider: scales, ratchets, Euclidean masks, FM, wavefolders, wobble, talk, gates and per-step growl."
+  },
+  {
+   "id": "hard",
+   "title": "Very hard techno",
+   "blurb": "Full peak-time arrangements with a low-pass section: one master filter the song sweeps by itself, plus a low-pass per layer. Built to stay clean in the low-mids, so the kick and rumble hit hard instead of turning to mud."
   }
+ ],
+ "tracks": [
+  {
+   "file": "01_hard_techno.js",
+   "slug": "01-hard-techno",
+   "title": "Hard Techno",
+   "group": "techno",
+   "bpm": 155,
+   "key": "C minor",
+   "style": "Hard techno",
+   "sources": "909 samples and synths",
+   "summary": "The first one: a distorted 909 kick, a rolling rumble bass, an acid line and supersaw stabs.",
+   "idea": "A compact starting point. The rumble bass plays the three 16ths after each kick, so kick and bass take turns instead of fighting. Every layer has its own level and tone sliders."
+  },
+  {
+   "file": "02_roller.js",
+   "slug": "02-roller",
+   "title": "Roller",
+   "group": "techno",
+   "bpm": 152,
+   "key": "C minor",
+   "style": "Hard techno",
+   "sources": "909 samples and synths",
+   "summary": "A drum on/off panel, six switchable basslines, and three synths you can re-pattern live.",
+   "idea": "Switch sliders (0 or 1) turn parts on and off; selector sliders (0 to N) pick a pattern or a waveform from a list. The kick ducks the bass and synths through Strudel's built-in sidechain."
+  },
+  {
+   "file": "03_warehouse.js",
+   "slug": "03-warehouse",
+   "title": "Warehouse",
+   "group": "techno",
+   "bpm": 158,
+   "key": "F minor",
+   "style": "Hard techno",
+   "sources": "909 samples and synths",
+   "summary": "Everything from Roller, plus a MODE slider for the drop, the breakdown and a four-bar pre-drop build.",
+   "idea": "MODE 1 drops the kick and bass and brings in a pad. MODE 2 rolls the kick and snare from quarters to 32nds over a noise riser while everything is high-passed. Flip back to 0 when the roll hits 32nds."
+  },
+  {
+   "file": "04_overtone.js",
+   "slug": "04-overtone",
+   "title": "Overtone",
+   "group": "studies",
+   "bpm": 140,
+   "key": "A, just intonation",
+   "style": "Trance techno",
+   "sources": "Oscillators only",
+   "summary": "Arpeggios built from whole-number multiples of one frequency: the harmonic series, tuned pure.",
+   "idea": "TEMPER slides every note from pure ratios to piano tuning so you can hear thirds start to shimmer. POLAR mirrors the series upside down, which turns major into minor. PROG 3 plays the comma pump, a loop that drifts 21.5 cents flat each time round."
+  },
+  {
+   "file": "05_polymeter.js",
+   "slug": "05-polymeter",
+   "title": "Polymeter",
+   "group": "studies",
+   "bpm": 148,
+   "key": "A minor pentatonic",
+   "style": "Hard techno",
+   "sources": "Oscillators only",
+   "summary": "Three arp loops of 3, 4 and 5 steps that only line up again every 60 steps.",
+   "idea": "In minor pentatonic there are no semitones and no tritone, so any collision between the lanes stays consonant. Switch SCALE to add semitones and tension. A Euclidean pluck spreads K hits over 16 steps as evenly as possible."
+  },
+  {
+   "file": "06_screech.js",
+   "slug": "06-screech",
+   "title": "Screech",
+   "group": "studies",
+   "bpm": 150,
+   "key": "F phrygian",
+   "style": "Dark hard techno",
+   "sources": "Oscillators only",
+   "summary": "A dark screech lead built by using the consonance math in reverse.",
+   "idea": "A twin oscillator beats against the main one at around 28 Hz, the zone where sound turns from wobble into scream. A third voice sits a flat second above, the roughest interval there is. A ladder filter near self-oscillation, inharmonic FM and vowel formants do the rest."
+  },
+  {
+   "file": "07_reverse.js",
+   "slug": "07-reverse",
+   "title": "Reverse",
+   "group": "studies",
+   "bpm": 150,
+   "key": "G",
+   "style": "Hard techno",
+   "sources": "Oscillators only",
+   "summary": "Nothing but a four-layer tuned kick and a reverse bass that swells into every beat.",
+   "idea": "The kick is a noise click, a sine punch, a distorted tail and a sub, all tuned to the key. The reverse bass swells through each gap and cuts off just before the next kick, with pitch, filter and volume rising together. It sits exactly an octave above the kick."
+  },
+  {
+   "file": "08_2step.js",
+   "slug": "08-2step",
+   "title": "2-Step",
+   "group": "garage",
+   "bpm": 132,
+   "key": "F minor",
+   "style": "UK garage",
+   "sources": "909 samples and oscillators",
+   "summary": "Classic 2-step: swing, skippy kicks, minor-ninth stabs and a bass that swells and wobbles.",
+   "idea": "SWING pushes every second 16th late; 0.16 lands it at 58 percent. The bass has a clean sine sub and a mid layer that carries the wobble, so the low end stays solid. Synth vocal chops come from a saw through vowel formants."
+  },
+  {
+   "file": "09_wobble.js",
+   "slug": "09-wobble",
+   "title": "Wobble",
+   "group": "garage",
+   "bpm": 136,
+   "key": "G minor",
+   "style": "Speed garage",
+   "sources": "909 samples and oscillators",
+   "summary": "Speed garage built around the wobble bass: seven rates, five LFO shapes, a reese and a talk layer.",
+   "idea": "The wobble is a filter LFO locked to the bar, so it keeps moving through held notes. Two rate sequences change speed every bar, bassline-house style. In MODE 2 the wobble doubles in speed over a four-bar build."
+  },
+  {
+   "file": "10_deep.js",
+   "slug": "10-deep",
+   "title": "Deep",
+   "group": "garage",
+   "bpm": 130,
+   "key": "A minor",
+   "style": "Deep and dub garage",
+   "sources": "909 samples and oscillators",
+   "summary": "Everything breathes slowly: a scooping sub, a swirling reese, minor-eleventh pads and a dub echo stab.",
+   "idea": "The reese is two saws less than a hertz apart, slow enough that the beating reads as motion rather than roughness. A filter LFO opens it like a tide over one to four bars. The dub stab is one chord every two bars, drowned in delay."
+  },
+  {
+   "file": "11_detroit.js",
+   "slug": "11-detroit",
+   "title": "Detroit",
+   "group": "club",
+   "bpm": 132,
+   "key": "A minor",
+   "style": "Classic techno",
+   "sources": "909 samples and synths",
+   "summary": "Classic techno in 184 bars: 909 groove, ride, dub chord stab, Detroit strings in the break and a hypnotic sequence in the drop.",
+   "idea": "The whole song is one timeline pattern; every layer asks which section it is in and switches itself on or off. The dub stab's filter opens slowly over each 32-bar section, and the sequence is swept by a filter LFO once every four bars."
+  },
+  {
+   "file": "12_bounce.js",
+   "slug": "12-bounce",
+   "title": "Bounce",
+   "group": "club",
+   "bpm": 156,
+   "key": "G minor",
+   "style": "Hard bounce",
+   "sources": "909 samples and synths",
+   "summary": "Hard bounce in 168 bars: a punchy tuned kick, an offbeat bounce bass, a hoover lead and two drops.",
+   "idea": "The bass plays only the offbeats and scoops up into every note, so it bounces against the kick. In each build the bass and lead climb a full octave over eight bars, and drop 2 lifts the lead an octave and adds the ride."
+  },
+  {
+   "file": "13_journey.js",
+   "slug": "13-journey",
+   "title": "Journey",
+   "group": "songs",
+   "bpm": 124,
+   "key": "D minor, lifts to E",
+   "style": "Melodic techno",
+   "sources": "909 samples and synths",
+   "summary": "A 232-bar melodic techno journey where one motif develops from first statement to a doubled final drop a whole tone higher.",
+   "idea": "Each section has an energy curve that picks the hat pattern and opens the arp filter bar by bar. The motif is stated, inverted on FM keys in the break, hammered in the builds and answered in the drop. Builds end in a half bar of silence and an inhale; a DJ filter opens the bridge and closes the outro."
+  },
+  {
+   "file": "14_rave.js",
+   "slug": "14-rave",
+   "title": "Rave",
+   "group": "songs",
+   "bpm": 150,
+   "key": "E minor, lifts to F",
+   "style": "Hard rave techno",
+   "sources": "909 samples and synths",
+   "summary": "A hard rave track built on surprises: a fake-out drop, a half-time section, a double-time build and a one-semitone gear change.",
+   "idea": "The first build lands on a single huge hit followed by near-silence and a half-time beat with no bass. The real drop comes two sections later, with the hoover calling for two bars and the stabs answering for two. The final drop ratchets the bass on every eighth bar."
+  },
+  {
+   "file": "15_acid_lab.js",
+   "slug": "15-acid-lab",
+   "title": "Acid Lab",
+   "group": "labs",
+   "bpm": 145,
+   "key": "A minor",
+   "style": "Bass instrument: acid and reese",
+   "sources": "909 samples and synths",
+   "summary": "A modular bass synth on 70 sliders: note mangling, six oscillators, two-operator FM, a screaming ladder filter, nine distortions and more.",
+   "idea": "The signal order is notes, rhythm mangler, oscillator, FM, filter, pitch, dirt, movement, envelope and space. The mangler alone has speed, random ratchets, octave jumps, drop-outs, reverse, rotation, fragment looping, a Euclidean mask and swing."
+  },
+  {
+   "file": "16_wobble_lab.js",
+   "slug": "16-wobble-lab",
+   "title": "Wobble Lab",
+   "group": "labs",
+   "bpm": 140,
+   "key": "F minor",
+   "style": "Bass instrument: wobble, talk and growl",
+   "sources": "909 samples and synths",
+   "summary": "A bass instrument about what moves inside a held note: wobble, talk, gate and stepped neuro growl, over dubstep, 2-step or 4x4 drums.",
+   "idea": "Twelve wobble rates including per-bar sequences, a band-pass talk layer, five gate shapes and a step chopper. With the notes chopped into 16ths, every step gets its own FM amount, vowel and downsampling, which is where the neuro growl comes from."
+  },
+  {
+   "file": "17_industrial.js",
+   "slug": "17-industrial",
+   "title": "Industrial",
+   "group": "hard",
+   "bpm": 155,
+   "key": "F minor",
+   "style": "Industrial hard techno",
+   "sources": "909 samples and synths",
+   "summary": "232 bars of industrial hard techno: a reverb rumble under a distorted kick, metal percussion, screech stabs and a stripped tool section.",
+   "idea": "The rumble is the kick itself, delayed a 16th, low-passed under 200 Hz and sent into a long reverb. The master low-pass opens the intro from 300 Hz, closes the break to 1.2 kHz, reopens in the build and shuts the outro. Every synth is high-passed at MID_CUT so the low-mids stay clear."
+  },
+  {
+   "file": "18_peak.js",
+   "slug": "18-peak",
+   "title": "Peak",
+   "group": "hard",
+   "bpm": 160,
+   "key": "A minor",
+   "style": "Broken-kick hard groove techno",
+   "sources": "909 samples and synths",
+   "summary": "The swinging opposite of Industrial: a 3-3-2 broken kick, a tom groove, an acid lead that opens over 32 bars, rave shouts and a low-pass drop.",
+   "idea": "The kick stumbles in a 3-3-2 pattern through the intro, groove and acid sections and only goes four-to-the-floor in the drops, so each drop lands as a change of gait. The rumble fills the gaps between the broken kicks. After the first drop the whole mix is pushed behind a 500 Hz wall (LOWDROP), then a double-time build opens it into drop 2."
+  }
+ ],
+ "set": {
+  "title": "The set: Club Memory Arc",
+  "tagline": "Een eerbetoon aan de verdwenen danscultuur. A live memorial set for the Belgian clubs of the nineties, rebuilt in code by BOKK3 / BLOKPAARD.",
+  "intro": "Seven tracks, seven clubs that shaped a generation and then disappeared. The set walks through a fading club night: from peak-time euphoria to the empty room after closing. Simple melodies, big synths, a heavy low end and drums that leave space.",
+  "tracks": [
+   {
+    "num": "01",
+    "title": "Zillion",
+    "club": "Zillion",
+    "file": "01_zillion.js",
+    "slug": "01-zillion",
+    "bpm": 135,
+    "key": "C minor",
+    "style": "Euphoric acid trance techno",
+    "sources": "909 samples and synths",
+    "quote": "The club as a manufactured future fantasy.",
+    "summary": "Peak-time euphoria: lasers, pumping supersaw chords, an anthem hook, and the original c-c-eb acid riff underneath it all.",
+    "idea": "Built on the first Zillion jam: its acid riff and Cm7 arp are still the spine. Around them: a full 216-bar arrangement with sections that leave out the hats and the clap so the kick, bass and synths carry it, a four-bar hook over Cm, Ab, Eb and Bb, laser sweeps marking the phrases, and a mix that opens from a low-pass in the intro and closes again in the outro."
+   },
+   {
+    "num": "02",
+    "title": "Cherry Moon",
+    "club": "Cherry Moon",
+    "summary": "Swung deep house in A Dorian that turns into trance in A Aeolian: e-piano stabs, a Juno pad, rolling bass, a gated pad, an arp and a long-note lead.",
+    "file": "02_cherry_moon.js",
+    "slug": "02-cherry-moon",
+    "bpm": 130,
+    "key": "A minor (Dorian → Aeolian)",
+    "style": "Deep house turning into trance",
+    "sources": "909 samples and synths",
+    "quote": "The house of house that became a trance temple.",
+    "idea": "The track makes Cherry Moon's own journey in one night. It starts as swung deep house on Am9 and D9, where the F# is the warm note, with a round square-wave bass, congas from the 909 toms and FM e-piano stabs. In the turn the kick drops out, the chords move to Am, G, F and G (the F# becomes F) and the melody first appears as a soft bell. From the build on it is trance: straight hats, a rolling 16th bass, a 16th-gated pad, an arpeggio and a pulse lead with long notes. In the last drop the house e-piano comes back over the trance chords, and the outro walks back to the house groove before closing down. Sections without hats, without clap and without kick let the kick, bass and synths carry the floor."
+   },
+   {
+    "num": "03",
+    "title": "Extreme",
+    "club": "Extreme (Bonsai era)",
+    "summary": "Hard trance and industrial techno: strobe-driven physical intensity, the club as overload system."
+   },
+   {
+    "num": "04",
+    "title": "Café d'Anvers",
+    "club": "Café d'Anvers",
+    "summary": "Deep, spacious, reverb-heavy: reduced rhythm and fading structure, the club becomes memory instead of place."
+   },
+   {
+    "num": "05",
+    "title": "Fuse",
+    "club": "Fuse",
+    "summary": "Minimal techno discipline: a controlled rhythmic return, the club tries to function again."
+   },
+   {
+    "num": "06",
+    "title": "Boccaccio Life",
+    "club": "Boccaccio Life",
+    "summary": "Early house and proto-rave, the Temple of House origins: the club remembers its own beginning."
+   },
+   {
+    "num": "07",
+    "title": "The Empty Room",
+    "club": "Finale",
+    "summary": "Near silence and residual signal: fading sub pulses and noise floor. The club no longer exists, only signal remains."
+   }
+  ]
+ }
 }

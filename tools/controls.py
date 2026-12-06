@@ -185,7 +185,7 @@ def extract(code):
             controls.append({
                 "section": section,
                 "label": label,
-                "name": label if const and idx == 0 else HUMAN.get(method, method or "Value"),
+                "name": label if const and idx == 0 else HUMAN.get(method, method or ("Level" if "level" in note.lower() else "Value")),
                 "kind": _kind(lo, hi, step),
                 "default": default, "min": lo, "max": hi, "step": step,
                 "note": note,

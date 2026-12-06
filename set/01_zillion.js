@@ -42,7 +42,7 @@ const SONG = [
 ]
 const BARS = SONG.flatMap(([name, len]) =>
   Array.from({ length: len }, (_, b) => ({ name, b, len, p: len > 1 ? b / (len - 1) : 1 })))
-const MODE = slider(0, 0, 12, 1)
+const MODE = slider(0, 0, 12, 1)        // 0 = whole song, 1–12 = hold one section (list above)
 const T = MODE.pick([cat(...BARS), ...SONG.map(([name]) => cat(...BARS.filter(x => x.name === name)))])
 
 const on   = (...names) => T.fmap(x => names.includes(x.name) ? 1 : 0)
