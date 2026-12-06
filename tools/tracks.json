@@ -283,7 +283,7 @@
     "num": "02",
     "title": "Cherry Moon",
     "club": "Cherry Moon",
-    "summary": "Swung deep house in A Dorian that turns into trance in A Aeolian: e-piano stabs, a Juno pad, rolling bass, a gated pad, an arp and a long-note lead.",
+    "summary": "Swung deep house in A Dorian that turns into trance in A Aeolian: e-piano stabs, a Juno pad, rolling bass, a trance-gated saw with echo, an arp and a long-note lead.",
     "file": "02_cherry_moon.js",
     "slug": "02-cherry-moon",
     "bpm": 130,
@@ -291,13 +291,13 @@
     "style": "Deep house turning into trance",
     "sources": "909 samples and synths",
     "quote": "The house of house that became a trance temple.",
-    "idea": "The track makes Cherry Moon's own journey in one night. It starts as swung deep house on Am9 and D9, where the F# is the warm note, with a round square-wave bass, congas from the 909 toms and FM e-piano stabs. In the turn the kick drops out, the chords move to Am, G, F and G (the F# becomes F) and the melody first appears as a soft bell. From the build on it is trance: straight hats, a rolling 16th bass, a 16th-gated pad, an arpeggio and a pulse lead with long notes. In the last drop the house e-piano comes back over the trance chords, and the outro walks back to the house groove before closing down. Sections without hats, without clap and without kick let the kick, bass and synths carry the floor."
+    "idea": "The track makes Cherry Moon's own journey in one night. It starts as swung deep house on Am9 and D9, where the F# is the warm note, with a round square-wave bass, congas from the 909 toms and FM e-piano stabs. In the turn the kick drops out, the chords move to Am, G, F and G (the F# becomes F) and the melody first appears as a soft bell. From the build on it is trance: straight hats, a rolling 16th bass, two detuned saws chopped by a 16th trance gate into a dotted-eighth echo, an arpeggio and a pulse lead with long notes. In the last drop the house e-piano comes back over the trance chords, and the outro walks back to the house groove before closing down. Sections without hats, without clap and without kick let the kick, bass and synths carry the floor."
    },
    {
     "num": "03",
     "title": "Extreme",
     "club": "Extreme (Bonsai era)",
-    "summary": "Bonzai-era hard trance with an industrial edge: a kick with a reverb tail, a galloping resonant bass, a diving hoover riff, distorted power chords and noise strobes.",
+    "summary": "Bonzai-era hard trance with an industrial edge: a kick with a reverb tail, a galloping resonant bass, a diving hoover riff, distorted power chords, a trance-gated saw and noise strobes.",
     "file": "03_extreme.js",
     "slug": "03-extreme",
     "bpm": 145,
@@ -311,7 +311,7 @@
     "num": "04",
     "title": "Café d'Anvers",
     "club": "Café d'Anvers",
-    "summary": "Dub chords echoing through a church-sized reverb, an organ of open fifths, a three-note melody that never finishes, vinyl crackle and a groove that slowly comes apart.",
+    "summary": "Dub chords echoing through a church-sized reverb, a trance-gated saw drifting in the echo, an organ of open fifths, a three-note melody that never finishes, vinyl crackle and a groove that slowly comes apart.",
     "file": "04_cafe_danvers.js",
     "slug": "04-cafe-danvers",
     "bpm": 122,
@@ -325,7 +325,15 @@
     "num": "05",
     "title": "Fuse",
     "club": "Fuse",
-    "summary": "Minimal techno discipline: a controlled rhythmic return, the club tries to function again."
+    "summary": "Minimal techno built around one instrument: a detuned saw chord chopped by a 16th trance gate into a dotted-8th echo, with a gate that starts broken and locks into the grid.",
+    "file": "05_fuse.js",
+    "slug": "05-fuse",
+    "bpm": 128,
+    "key": "F minor (Fm9 – D♭maj7 – E♭sus2)",
+    "style": "Minimal techno around a trance-gated saw",
+    "sources": "909 samples and synths",
+    "quote": "The club tries to function again.",
+    "idea": "Fuse was Belgium's first club for techno only, Detroit-minded and disciplined. After the fade of track 4 the club tries to function again, and the instrument that brings it back is a sawtooth chord, two saws 16 cents apart, chopped into 16ths by a trance gate, with a slow filter LFO, panned left and right per step and thrown into a dotted-eighth echo. The gate starts broken: Euclidean patterns of five and seven hits, then offbeats, then a five-step loop that drifts against the bar. In the break it locks, and the main section plays a full trance gate, with a second saw an octave up from bar 17. Everything else stays minimal: a tight kick tuned to F, clicks, a rim, a short bass on the third 16th of each beat, and chords that change only every eight or four bars: Fm9, D♭maj7, E♭sus2. GATE_PAT picks the gate in the main section, GATE_LEN sets how long each chop rings, SAW_ECHO the echo feedback."
    },
    {
     "num": "06",

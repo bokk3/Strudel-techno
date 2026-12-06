@@ -18,9 +18,9 @@
 //    turn     16  no kick: Am9 – D9 held, then the chords turn to
 //                 Am – G – F – G and the melody appears as a bell
 //    build     8  roll, riser, the arp climbs, half a bar of silence
-//    TRANCE   32  rolling bass, straight hats, gated pad, arp; lead from bar 9,
+//    TRANCE   32  rolling bass, straight hats, gated saw, arp; lead from bar 9,
 //                 ride from bar 17
-//    moon     16  kick, rolling bass, arp, gated pad — no hats, no clap
+//    moon     16  kick, rolling bass, arp, gated saw — no hats, no clap
 //    break    16  no kick: the lead alone in a big room, then the e-piano
 //    build     8
 //    TRANCE 2 32  the lead an octave wider; from bar 9 the house e-piano
@@ -85,6 +85,7 @@ const MASTER_LP = slider(20000, 100, 20000)    // whole-mix low-pass in Hz (2000
 const AUTO_LP   = slider(1, 0, 1, 1)           // song sweeps: intro opens, breaks close, builds open, outro closes
 const DUCK      = slider(0.5, 0, 1)            // kick pumps bass, pads and chords
 const SWING     = slider(0.16, 0, 0.4)         // house swing on the off-16ths (0 = straight, 0.16 ≈ 58 %)
+const SYNTHS    = slider(1, 0, 2)              // master level for all synths (1 = as mixed, 2 = +6 dB)
 
 const sweep = (from, to, p) => from * (to / from) ** p
 const autoHz = T.fmap(x =>
@@ -219,7 +220,7 @@ $: note(CH).s("pulse").pw(0.45).pwrate(0.12).pwsweep(0.25)
   .hpf(180)
   .room(0.55).roomsize(7)
   .pan(sine.slow(6).range(0.4, 0.6))
-  .gain(padOn.mul(slider(0.2, 0, 0.6)))                         // pad level
+  .gain(padOn.mul(slider(0.24, 0, 0.7)).mul(SYNTHS))            // pad level
   .orbit(4)
 
 // ================= E-PIANO STABS =================
@@ -234,19 +235,33 @@ $: groove(note(CH.add(HOUSE.pick([12, 0]))).struct(HELD.pick(["~ ~ ~ x ~ ~ x ~ ~
   .hpf(220).lpf(slider(4500, 800, 12000))                       // e-piano brightness
   .delay(0.25).delaytime(DT).delayfeedback(0.35)
   .room(0.3).roomsize(5)
-  .gain(epOn.mul(gate).mul(slider(0.3, 0, 0.8)))                // e-piano level
+  .gain(epOn.mul(gate).mul(slider(0.38, 0, 1)).mul(SYNTHS))     // e-piano level
   .orbit(4)
 
-// ================= TRANCE: GATED PAD + ARP =================
-//  the same chords chopped by a 16th gate: the trance pulse
+// ================= TRANCE: GATED SAW + ARP =================
+//  the chords on two detuned saws, chopped by a 16th trance gate, with a
+//  slow filter LFO, panned left/right per step, into a dotted-8th echo
+const GATE_PAT = slider(0, 0, 3, 1)       // gate pattern: 0 classic · 1 straight 16ths · 2 galloping · 3 stutter
+const GATE_LEN = slider(0.09, 0.03, 0.25) // gate length: how long each chop rings, in seconds
+const SAW_ECHO = slider(0.5, 0, 0.85)     // echo feedback on the gated saw
 const gpOn = when(x => DROPS.includes(x.name) || BUILDS.includes(x.name) || (x.name === 'moon' && x.b >= 8))
-$: note(CH).struct("x x ~ x x ~ x x x ~ x x ~ x x x")
-  .s("sawtooth")
-  .attack(0.002).decay(0.09).sustain(0).release(0.05)
-  .lpf(slider(3200, 500, 9000)).hpf(250)                        // gated pad brightness
+let gsaw = note(CH).struct(GATE_PAT.pick([
+    "x x ~ x x ~ x x x ~ x x ~ x x x",
+    "x*16",
+    "x ~ x x ~ x x ~ x ~ x x ~ x x ~",
+    "x x x ~ x x ~ ~ x x x ~ x ~ x ~",
+  ]))
+  .s("sawtooth").add(note("[0,0.16]"))                          // two saws, 16 cents apart
+  .attack(0.002).decay(GATE_LEN).sustain(0).release(0.04)
+  .lpf(sine.slow(4).range(0.55, 1).mul(slider(3600, 500, 9000)))   // gated saw brightness (× slow filter LFO)
+  .lpq(slider(5, 0, 20))                                        // gated saw resonance
+  .hpf(250)
+  .pan("[0.25 0.75]*8")
+  .delay(0.35).delaytime(DT).delayfeedback(SAW_ECHO)
   .room(0.4).roomsize(6)
-  .gain(gpOn.mul(gate).mul(slider(0.16, 0, 0.5)))                // gated pad level
-  .orbit(4)
+  .gain(gpOn.mul(gate).mul(slider(0.3, 0, 0.9)).mul(SYNTHS))     // gated saw level
+  .orbit(3)
+$: gsaw
 
 //  16th arp up the chord and back: A C E A / G B D G / F A C F
 const arpOn = when(x => (x.name === 'turn' && x.b >= 8) || BUILDS.includes(x.name) || DROPS.includes(x.name) ||
@@ -263,7 +278,7 @@ let arp = n("[0 2 4 7 4 2 4 7]*2".add(DEG).add(when(x => x.name === 'trance2' &&
   .hpf(350)
   .delay(0.3).delaytime(DT).delayfeedback(0.45)
   .pan(sine.range(0.3, 0.7).slow(4))
-  .gain(arpOn.mul(gate).mul(slider(0.17, 0, 0.5)))              // arp level
+  .gain(arpOn.mul(gate).mul(slider(0.24, 0, 0.7)).mul(SYNTHS))   // arp level
   .orbit(5)
 if (VISUALS) arp = arp._pianoroll()
 $: arp
@@ -285,7 +300,7 @@ $: note(MEL.add(81))
   .decay(0.8).sustain(0).hpf(800)
   .delay(0.45).delaytime(DT).delayfeedback(0.5)
   .room(0.5).roomsize(7)
-  .gain(when(x => x.name === 'turn' && x.b >= 8).mul(slider(0.14, 0, 0.4)))   // bell level
+  .gain(when(x => x.name === 'turn' && x.b >= 8).mul(slider(0.18, 0, 0.5)).mul(SYNTHS))   // bell level
   .orbit(5)
 
 //  the lead: pulse with slow PWM and a little vibrato
@@ -298,7 +313,7 @@ let lead = note(MEL.add(69))
   .hpf(450).lpf(slider(5200, 1000, 12000))                       // lead brightness
   .delay(0.3).delaytime(DT).delayfeedback(0.42)
   .room(on('break').mul(0.4).add(0.25)).roomsize(7)
-  .gain(leadOn.mul(gate).mul(slider(0.18, 0, 0.5)))              // lead level
+  .gain(leadOn.mul(gate).mul(slider(0.27, 0, 0.8)).mul(SYNTHS))   // lead level
   .orbit(5)
 if (VISUALS) lead = lead._scope()._spectrum()
 $: lead

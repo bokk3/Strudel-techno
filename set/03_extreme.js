@@ -16,10 +16,10 @@
 //    grind    16  + galloping bass, no hats, no clap · + strobe ticks
 //    riff     16  + the hoover riff opening up, hats back · + clap, open hat
 //    build     8  roll, riser, strobes speeding up, half a bar of silence
-//    DROP     32  power chords, hoover, gallop bass; + metal from bar 9,
+//    DROP     32  power chords, hoover, gated saw, gallop bass; + metal from bar 9,
 //                 ride and strobe bursts from bar 17
-//    overload 16  no hats, no clap: kick, bass, hoover and the chords
-//                 chopped by a strobe gate
+//    overload 16  no hats, no clap: kick, bass, hoover, gated saw and the
+//                 chords chopped by a strobe gate
 //    break    16  no kick: power-chord pad and the anthem melody · + metal, riff
 //    build     8
 //    DROP 2   32  a semitone higher (Ab Phrygian), hoover an octave wider,
@@ -71,7 +71,7 @@ const MASTER_LP = slider(20000, 100, 20000)    // whole-mix low-pass in Hz (2000
 const AUTO_LP   = slider(1, 0, 1, 1)           // song sweeps: intro opens, break closes, builds open, outro closes
 const DUCK      = slider(0.6, 0, 1)            // kick pumps bass, chords and hoover
 const STROBE    = slider(1, 0, 1)              // strobe intensity: noise strobes and the overload chop
-const SYNTHS    = slider(1, 0, 2)              // master level for hoover, chords and anthem (1 = as mixed, 2 = +6 dB)
+const SYNTHS    = slider(1, 0, 2)              // master level for hoover, chords, gated saw and anthem (1 = as mixed, 2 = +6 dB)
 
 const sweep = (from, to, p) => from * (to / from) ** p
 const autoHz = T.fmap(x =>
@@ -232,6 +232,31 @@ $: note(SHIFT.add(55)).struct(pcMode.pick(["x ~ ~ x ~ ~ x ~ ~ ~ x ~ x ~ ~ ~", "x
   .gain(when(x => DROPS.includes(x.name) || x.name === 'overload' || x.name === 'break' || BUILDS.includes(x.name))
     .mul(pcMode.pick([1, STROBE.mul(0.6).add(0.4), 0.8])).mul(gate).mul(slider(0.3, 0, 0.8)).mul(SYNTHS))   // chord level
   .orbit(4)
+
+// ================= THE GATED SAW =================
+//  Gm – A♭ – Gm – F triads above the power chords, two detuned saws chopped
+//  by a 16th trance gate, a slow filter LFO, left/right per step, dotted-8th echo
+const GATE_PAT = slider(0, 0, 3, 1)       // gate pattern: 0 classic · 1 straight 16ths · 2 galloping · 3 stutter
+const GATE_LEN = slider(0.07, 0.03, 0.25) // gate length: how long each chop rings, in seconds
+const SAW_ECHO = slider(0.45, 0, 0.85)    // echo feedback on the gated saw
+const gsOn = when(x => DROPS.includes(x.name) || x.name === 'overload' || (BUILDS.includes(x.name) && x.b >= 4))
+$: note(STEP.pick(["[62,67,70]", "[63,68,72]", "[62,67,70]", "[60,65,69]"])).add(note(LIFT))   // D G B♭ · E♭ A♭ C · D G B♭ · C F A
+  .struct(GATE_PAT.pick([
+    "x x ~ x x ~ x x x ~ x x ~ x x x",
+    "x*16",
+    "x ~ x x ~ x x ~ x ~ x x ~ x x ~",
+    "x x x ~ x x ~ ~ x x x ~ x ~ x ~",
+  ]))
+  .s("sawtooth").add(note("[0,0.16]"))
+  .attack(0.002).decay(GATE_LEN).sustain(0).release(0.03)
+  .lpf(sine.slow(4).range(0.5, 1).mul(on(...BUILDS).pick([1, rise.range(0.3, 1)])).mul(slider(4500, 600, 12000)))   // gated saw brightness
+  .lpq(slider(6, 0, 20))                                        // gated saw resonance
+  .hpf(380).distort(0.6)
+  .pan("[0.25 0.75]*8")
+  .delay(0.35).delaytime(DT).delayfeedback(SAW_ECHO)
+  .room(0.3).roomsize(5)
+  .gain(gsOn.mul(gate).mul(slider(0.26, 0, 0.8)).mul(SYNTHS))   // gated saw level
+  .orbit(3)
 
 // ================= THE ANTHEM =================
 //  eight bars of long notes over the chords: D–C–B♭ · B♭–C–D · E♭–D–C · B♭–A♭

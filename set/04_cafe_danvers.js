@@ -19,7 +19,8 @@
 //    arrive   32  + soft kick and sub · + offbeat hat · + the dub stabs open,
 //                 shaker · + a roomy clap
 //    church   16  no kick: organ, stabs and the three-note melody · + bass
-//    deep     32  the groove · + melody · + tick percussion · + organ underneath
+//    deep     32  the groove · + melody · + tick percussion and a gated saw
+//                 drifting in the echo · + organ underneath
 //    dub      16  no hats, no clap: kick, bass and stabs thrown into the delay
 //                 · + a third stab and the rim echoes
 //    fade     32  the groove comes apart: hats fall out, the clap goes,
@@ -64,7 +65,7 @@ const AUTO_LP   = slider(1, 0, 1, 1)           // song sweeps: intro opens, chur
 const DUCK      = slider(0.35, 0, 1)           // kick pumps bass and stabs (gentle here)
 const ROOMSIZE  = slider(9, 2, 10)             // the church: reverb size for stabs, organ and melody
 const ECHO      = slider(0.62, 0, 0.85)        // dub delay feedback
-const SYNTHS    = slider(1, 0, 2)              // master level for stabs, organ and melody (1 = as mixed, 2 = +6 dB)
+const SYNTHS    = slider(1, 0, 2)              // master level for stabs, gated saw, organ and melody (1 = as mixed, 2 = +6 dB)
 
 const sweep = (from, to, p) => from * (to / from) ** p
 const autoHz = T.fmap(x =>
@@ -187,6 +188,31 @@ let stab = note(SHAPE).struct(when(x => x.name === 'dub' && x.b >= 8)
   .orbit(4)
 if (VISUALS) stab = stab._scope()._spectrum()
 $: stab
+
+// ================= THE GATED SAW =================
+//  the same chord shape, an octave up, chopped by a 16th trance gate and
+//  left to drift in the dub echo and the church; in the fade it falls apart
+//  with the groove
+const GATE_PAT = slider(0, 0, 3, 1)       // gate pattern: 0 classic · 1 straight 16ths · 2 galloping · 3 stutter
+const GATE_LEN = slider(0.08, 0.03, 0.25) // gate length: how long each chop rings, in seconds
+const gsOn = when(x => (x.name === 'deep' && x.b >= 16) || x.name === 'dub' || (x.name === 'fade' && x.b < 16))
+$: note(SHAPE).add(note(12)).add(note(warble))
+  .struct(GATE_PAT.pick([
+    "x x ~ x x ~ x x x ~ x x ~ x x x",
+    "x*16",
+    "x ~ x x ~ x x ~ x ~ x x ~ x x ~",
+    "x x x ~ x x ~ ~ x x x ~ x ~ x ~",
+  ]))
+  .degradeBy(LOSS)
+  .s("sawtooth").add(note("[0,0.16]"))
+  .attack(0.002).decay(GATE_LEN).sustain(0).release(0.04)
+  .lpf(sine.slow(8).range(0.45, 1).mul(slider(2800, 400, 9000)))   // gated saw brightness (× slow filter LFO)
+  .lpq(4).hpf(400)
+  .pan("[0.25 0.75]*8")
+  .delay(0.4).delaytime(DT).delayfeedback(ECHO)
+  .room(0.6).roomsize(ROOMSIZE)
+  .gain(gsOn.mul(slider(0.24, 0, 0.8)).mul(SYNTHS))              // gated saw level
+  .orbit(4)
 
 // ================= THE ORGAN =================
 //  open fifths and octaves over D (D3 A3 D4 A4 D5): a church, not a chord;
