@@ -112,6 +112,16 @@ Tracks 15 and 16 are bass instruments: simple drums, and a bass with 50–70 sli
 - dynamics and bass design: energy curves, motif development, fake-outs, key lifts, per-step growl
 - clean low-mids and low-pass control: one band per layer, exponential sweeps, DJ-filter automation
 
+## Samples
+
+The sample library lives in its own repository, [bokk3/strudel-samples](https://github.com/bokk3/strudel-samples), with a [listening page](https://bokk3.github.io/strudel-samples/). It holds 57 synthesised sounds in 20 banks (kicks, claps, 808-style metal, percussion, pitched stabs, hoover, reese, sub, acid, plucks, pads, formant voices, risers and fx), all CC0, plus tools to import, trim, slice, normalise and repitch your own sounds. Load it at the top of any track:
+
+```js
+samples('github:bokk3/strudel-samples')
+$: s("bk_kick:1*4")
+$: note("<c2 ab1 bb1>").s("bk_reese").struct("[~ x]*4")
+```
+
 ## Handbook for agents
 
 [`theory/agent-handbook.md`](theory/agent-handbook.md) ([read it on the site](https://bokk3.github.io/Strudel-techno/handbook.html)) is a tool-agnostic field guide for AI agents and humans who make music in any DAW, synth or code environment: psychoacoustics in numbers, tuning systems, harmony and voice leading, melody, rhythm and world timelines, song and club form, the frequency map and loudness targets, synthesis methods, recipes for archetypal sounds, effects, a history of electronic music with the Belgian new beat and club story, genre tables, a concept-to-tool mapping (Ableton, FL Studio, Bitwig, Logic, Vital/Serum, SuperCollider, Strudel) and a verification checklist. [`theory/strudel-reference.md`](theory/strudel-reference.md) lists all 481 documented Strudel functions, generated from the package sources.
