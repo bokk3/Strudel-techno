@@ -71,7 +71,7 @@ def highlight(code: str) -> str:
 
 def page(title, body, depth=0, current=""):
     up = "../" * depth
-    nav = [("index.html", "Tracks", "tracks"), ("theory.html", "Sound notes", "theory")]
+    nav = [("index.html", "The set", "set"), ("practice.html", "Practice", "practice"), ("theory.html", "Sound notes", "theory")]
     links = "".join(
         f'<a href="{up}{h}"{CURRENT if key == current else ""}>{label}</a>'
         for h, label, key in nav
@@ -123,17 +123,92 @@ def kind_text(c):
     return {"switch": "switch", "selector": "selector", "knob": "knob"}[c["kind"]]
 
 
+def prepare(t, folder):
+    t["code"] = (ROOT / folder / t["file"]).read_text(encoding="utf-8")
+    t["path"] = f"{folder}/{t['file']}"
+    t["open"] = strudel_link(t["code"])
+    t["controls"] = extract(t["code"])
+    return t
+
+
+def track_page(t, siblings, idx, outdir):
+    sections, current = [], None
+    for c in t["controls"]:
+        if c["section"] != current:
+            current = c["section"]
+            sections.append((current, []))
+        sections[-1][1].append(c)
+    tables = []
+    for name, cs in sections:
+        trs = []
+        for c in cs:
+            label = f"<code>{e(c['label'])}</code>" if c["label"] == c["name"] else e(c["name"])
+            what = e(c["note"]) if c["note"] else f'<span class="kind">{kind_text(c)}</span>'
+            trs.append(f'<tr><td class="name">{label}</td><td>{what}</td>'
+                       f'<td class="def">{c["default"]}</td><td class="range">{range_text(c)}</td></tr>')
+        tables.append(f"<h3>{e(name)}</h3><div class=\"table-scroll\"><table>"
+                      f'<colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr>'
+                      f"<th scope=\"col\">Control</th><th scope=\"col\">What it does</th>"
+                      f"<th scope=\"col\">Default</th><th scope=\"col\">Range</th></tr></thead>"
+                      f"<tbody>{''.join(trs)}</tbody></table></div>")
+    n_sw = sum(c["kind"] == "switch" for c in t["controls"])
+    prev_t = siblings[idx - 1] if idx > 0 else None
+    next_t = siblings[idx + 1] if idx + 1 < len(siblings) else None
+    pager = '<nav class="pager" aria-label="More tracks">'
+    if prev_t:
+        pager += f'<a href="{prev_t["slug"]}.html"><span>Previous</span>{prev_t["num"]} {e(prev_t["title"])}</a>'
+    if next_t:
+        pager += f'<a class="next" href="{next_t["slug"]}.html"><span>Next</span>{next_t["num"]} {e(next_t["title"])}</a>'
+    pager += "</nav>"
+    club = f'<div><dt>Club</dt><dd>{e(t["club"])}</dd></div>' if t.get("club") else ""
+    quote = f'<p class="quote">{e(t["quote"])}</p>' if t.get("quote") else ""
+    body = f"""<div class="track-head">
+{overprint(t['num'], 'bignum', 'p')}
+<div><h1>{e(t['title'])}</h1><p class="style">{e(t['style'])}</p></div>
+</div>
+<dl class="specs">
+{club}<div><dt>Tempo</dt><dd>{t['bpm']} BPM</dd></div>
+<div><dt>Key</dt><dd>{e(t['key'])}</dd></div>
+<div><dt>Sound sources</dt><dd>{e(t['sources'])}</dd></div>
+<div><dt>Sliders</dt><dd>{len(t['controls'])}, of which {n_sw} switches</dd></div>
+</dl>
+<div class="actions">
+<a class="btn" href="{t['open']}" target="_blank" rel="noopener">Open in Strudel</a>
+<button class="btn quiet" type="button" data-copy="code-{t['slug']}">Copy code</button>
+<a class="btn quiet" href="{RAW}/{t['path']}" download>Download {t['file']}</a>
+<a class="btn quiet" href="{GH}/blob/main/{t['path']}">View on GitHub</a>
+</div>
+<section class="about" aria-labelledby="about">
+<h2 id="about">About this track</h2>
+{quote}<p class="summary">{e(t['summary'])}</p>
+<p>{e(t['idea'])}</p>
+</section>
+<section class="controls" aria-labelledby="controls">
+<h2 id="controls">Controls</h2>
+<p class="blurb">Every slider in the code, in the order it appears. Names in capitals are the switches and selectors defined at the top of each section; the rest are the knobs inside the sound chains.</p>
+{''.join(tables)}
+</section>
+<section aria-labelledby="code">
+<div class="code-head"><h2 id="code">Code</h2>
+<button class="btn quiet" type="button" data-copy="code-{t['slug']}">Copy code</button></div>
+<pre class="code"><code id="code-{t['slug']}">{highlight(t['code'])}</code></pre>
+</section>
+{pager}"""
+    (OUT / outdir / f"{t['slug']}.html").write_text(
+        page(f"{t['num']} {t['title']} | {SITE['title']}", body, 1), encoding="utf-8")
+
+
 def build():
-    tracks = META["tracks"]
+    SET = META["set"]
+    tracks = [prepare(t, "tracks") for t in META["tracks"]]
     for t in tracks:
-        t["code"] = (ROOT / "tracks" / t["file"]).read_text(encoding="utf-8")
         t["num"] = t["file"][:2]
-        t["open"] = strudel_link(t["code"])
-        t["controls"] = extract(t["code"])
+    done = [prepare(t, "set") for t in SET["tracks"] if t.get("file")]
 
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "tracks").mkdir(parents=True)
+    (OUT / "set").mkdir()
     (OUT / "assets").mkdir()
     for f in ("style.css", "site.js"):
         shutil.copy(ROOT / "tools" / "site" / f, OUT / "assets" / f)
@@ -150,7 +225,63 @@ def build():
     theory_html = md.convert(theory_src)
     toc = [(tok["id"], tok["name"]) for tok in md.toc_tokens[0]["children"]] if md.toc_tokens else []
 
-    # ---------- home ----------
+    how = """<section aria-labelledby="how">
+<h2 id="how">How to play a track</h2>
+<ol class="steps">
+<li>Press <strong>Open in Strudel</strong>. The code loads in your browser, no install or account needed.</li>
+<li>Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to start, and again after any edit. <kbd>Ctrl</kbd> + <kbd>.</kbd> stops it.</li>
+<li>Drag the sliders while it plays. A 0/1 slider is a switch, 0 to N picks from a list, anything else is a knob.</li>
+</ol>
+</section>"""
+
+    # ---------- home: the set ----------
+    set_rows = []
+    for t in SET["tracks"]:
+        if t.get("file"):
+            set_rows.append(f"""<li class="row">
+<a class="num" href="set/{t['slug']}.html" aria-hidden="true" tabindex="-1">{t['num']}</a>
+<div><h3><a href="set/{t['slug']}.html">{e(t['title'])}</a></h3><p>{e(t['summary'])}</p></div>
+<dl class="facts"><div><dt>Tempo</dt><dd>{t['bpm']} BPM</dd></div><div><dt>Key</dt><dd>{e(t['key'])}</dd></div></dl>
+<a class="btn" href="{t['open']}" target="_blank" rel="noopener">Open in Strudel</a>
+</li>""")
+        else:
+            set_rows.append(f"""<li class="row pending">
+<span class="num" aria-hidden="true">{t['num']}</span>
+<div><h3>{e(t['title'])}</h3><p>{e(t['summary'])}</p></div>
+<p class="status">In the making</p>
+</li>""")
+    topics = "".join(f'<li><a href="theory.html#{i}">{toc_name(name)}</a></li>'
+                     for i, name in toc if not name.lower().startswith("myth"))
+    home = f"""<div class="hero">
+{overprint(SITE['title'])}
+<p class="knob"><code>$: title.stretch(slider(<output data-stretch-out>100</output>, 50, 150))</code>
+<input type="range" min="50" max="150" value="100" data-stretch aria-label="Stretch the title"></p>
+<p class="lede">{e(SET['tagline'])}</p>
+</div>
+<section aria-labelledby="set">
+<h2 id="set">{e(SET['title'])}</h2>
+<p class="blurb">{e(SET['intro'])}</p>
+<ol class="catalogue">{''.join(set_rows)}</ol>
+</section>
+{how}
+<section aria-labelledby="practice" class="theory-cta">
+<div>
+<h2 id="practice">Practice</h2>
+<p class="blurb">{len(tracks)} tracks from the road to the set: hard techno, tuning studies, UK garage, song-design experiments and two bass instruments. Each one is playable and fully commented.</p>
+</div>
+<a class="btn" href="practice.html">See the practice tracks</a>
+</section>
+<section aria-labelledby="theory" class="theory-cta">
+<div>
+<h2 id="theory">Sound notes</h2>
+<p class="blurb">The math behind the tracks, computed rather than guessed: why some intervals sound smooth, how each waveform changes that, and how to use it in reverse for screeches, reese basses and wobbles.</p>
+<ol class="topics">{topics}</ol>
+</div>
+<a class="btn" href="theory.html">Read the sound notes</a>
+</section>"""
+    (OUT / "index.html").write_text(page(SITE["title"], home, 0, "set"), encoding="utf-8")
+
+    # ---------- practice page ----------
     rows_by_group = []
     for g in META["groups"]:
         rows = []
@@ -166,99 +297,18 @@ def build():
 <p class="blurb">{e(g['blurb'])}</p>
 <ol class="catalogue">{''.join(rows)}</ol>
 </section>""")
-
-    topics = "".join(f'<li><a href="theory.html#{i}">{toc_name(name)}</a></li>'
-                     for i, name in toc if not name.lower().startswith("myth"))
-    home = f"""<div class="hero">
-{overprint(SITE['title'])}
-<p class="knob"><code>$: title.stretch(slider(<output data-stretch-out>100</output>, 50, 150))</code>
-<input type="range" min="50" max="150" value="100" data-stretch aria-label="Stretch the title"></p>
+    practice = f"""<div class="page-head">
+<h1>Practice</h1>
 <p class="lede">{e(SITE['intro'])}</p>
 </div>
-<section aria-labelledby="how">
-<h2 id="how">How to play a track</h2>
-<ol class="steps">
-<li>Press <strong>Open in Strudel</strong>. The code loads in your browser, no install or account needed.</li>
-<li>Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to start, and again after any edit. <kbd>Ctrl</kbd> + <kbd>.</kbd> stops it.</li>
-<li>Drag the sliders while it plays. A 0/1 slider is a switch, 0 to N picks from a list, anything else is a knob.</li>
-</ol>
-</section>
-{''.join(rows_by_group)}
-<section aria-labelledby="theory" class="theory-cta">
-<div>
-<h2 id="theory">Sound notes</h2>
-<p class="blurb">The math behind the tracks, computed rather than guessed: why some intervals sound smooth, how each waveform changes that, and how to use it in reverse for screeches, reese basses and wobbles.</p>
-<ol class="topics">{topics}</ol>
-</div>
-<a class="btn" href="theory.html">Read the sound notes</a>
-</section>"""
-    (OUT / "index.html").write_text(page(SITE["title"], home, 0, "tracks"), encoding="utf-8")
+{''.join(rows_by_group)}"""
+    (OUT / "practice.html").write_text(page(f"Practice | {SITE['title']}", practice, 0, "practice"), encoding="utf-8")
 
     # ---------- track pages ----------
     for idx, t in enumerate(tracks):
-        sections, current = [], None
-        for c in t["controls"]:
-            if c["section"] != current:
-                current = c["section"]
-                sections.append((current, []))
-            sections[-1][1].append(c)
-        tables = []
-        for name, cs in sections:
-            trs = []
-            for c in cs:
-                label = f"<code>{e(c['label'])}</code>" if c["label"] == c["name"] else e(c["name"])
-                what = e(c["note"]) if c["note"] else f'<span class="kind">{kind_text(c)}</span>'
-                trs.append(f'<tr><td class="name">{label}</td><td>{what}</td>'
-                           f'<td class="def">{c["default"]}</td><td class="range">{range_text(c)}</td></tr>')
-            trs = "".join(trs)
-            tables.append(f"<h3>{e(name)}</h3><div class=\"table-scroll\"><table>"
-                          f'<colgroup><col class="c-name"><col><col class="c-def"><col class="c-range"></colgroup><thead><tr>'
-                          f"<th scope=\"col\">Control</th><th scope=\"col\">What it does</th>"
-                          f"<th scope=\"col\">Default</th><th scope=\"col\">Range</th></tr></thead>"
-                          f"<tbody>{trs}</tbody></table></div>")
-        n_sw = sum(c["kind"] == "switch" for c in t["controls"])
-        prev_t = tracks[idx - 1] if idx > 0 else None
-        next_t = tracks[idx + 1] if idx + 1 < len(tracks) else None
-        pager = '<nav class="pager" aria-label="More tracks">'
-        if prev_t:
-            pager += f'<a href="{prev_t["slug"]}.html"><span>Previous</span>{prev_t["num"]} {e(prev_t["title"])}</a>'
-        if next_t:
-            pager += f'<a class="next" href="{next_t["slug"]}.html"><span>Next</span>{next_t["num"]} {e(next_t["title"])}</a>'
-        pager += "</nav>"
-        body = f"""<div class="track-head">
-{overprint(t['num'], 'bignum', 'p')}
-<div><h1>{e(t['title'])}</h1><p class="style">{e(t['style'])}</p></div>
-</div>
-<dl class="specs">
-<div><dt>Tempo</dt><dd>{t['bpm']} BPM</dd></div>
-<div><dt>Key</dt><dd>{e(t['key'])}</dd></div>
-<div><dt>Sound sources</dt><dd>{e(t['sources'])}</dd></div>
-<div><dt>Sliders</dt><dd>{len(t['controls'])}, of which {n_sw} switches</dd></div>
-</dl>
-<div class="actions">
-<a class="btn" href="{t['open']}" target="_blank" rel="noopener">Open in Strudel</a>
-<button class="btn quiet" type="button" data-copy="code-{t['slug']}">Copy code</button>
-<a class="btn quiet" href="{RAW}/tracks/{t['file']}" download>Download {t['file']}</a>
-<a class="btn quiet" href="{GH}/blob/main/tracks/{t['file']}">View on GitHub</a>
-</div>
-<section class="about" aria-labelledby="about">
-<h2 id="about">About this track</h2>
-<p class="summary">{e(t['summary'])}</p>
-<p>{e(t['idea'])}</p>
-</section>
-<section class="controls" aria-labelledby="controls">
-<h2 id="controls">Controls</h2>
-<p class="blurb">Every slider in the code, in the order it appears. Names in capitals are the switches and selectors defined at the top of each section; the rest are the knobs inside the sound chains.</p>
-{''.join(tables)}
-</section>
-<section aria-labelledby="code">
-<div class="code-head"><h2 id="code">Code</h2>
-<button class="btn quiet" type="button" data-copy="code-{t['slug']}">Copy code</button></div>
-<pre class="code"><code id="code-{t['slug']}">{highlight(t['code'])}</code></pre>
-</section>
-{pager}"""
-        (OUT / "tracks" / f"{t['slug']}.html").write_text(
-            page(f"{t['num']} {t['title']} | {SITE['title']}", body, 1), encoding="utf-8")
+        track_page(t, tracks, idx, "tracks")
+    for idx, t in enumerate(done):
+        track_page(t, done, idx, "set")
 
     # ---------- theory page ----------
     toc_html = "".join(f'<li><a href="#{i}">{toc_name(name)}</a></li>' for i, name in toc)
@@ -268,9 +318,20 @@ def build():
 </div>"""
     (OUT / "theory.html").write_text(page(f"Sound notes | {SITE['title']}", theory_body, 0, "theory"), encoding="utf-8")
 
-    # ---------- README track table ----------
+    # ---------- README tables ----------
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
+    lines = ["| # | Club | BPM | Key | What it is | Play |", "|---|---|---|---|---|---|"]
+    refs = []
+    for t in SET["tracks"]:
+        if t.get("file"):
+            lines.append(f"| {t['num']} | [{t['title']}](set/{t['file']}) | {t['bpm']} | {t['key']} | "
+                         f"{t['summary']} | [Open in Strudel][set-{t['num']}] |")
+            refs.append(f"[set-{t['num']}]: {t['open']}")
+        else:
+            lines.append(f"| {t['num']} | {t['title']} | | | {t['summary']} | in the making |")
+    block = "<!-- set:start -->\n" + "\n".join(lines) + ("\n\n" + "\n".join(refs) if refs else "") + "\n<!-- set:end -->"
+    text = re.sub(r"<!-- set:start -->.*?<!-- set:end -->", lambda _: block, text, flags=re.S)
     lines = ["| # | Track | BPM | Key | What it is | Play |", "|---|---|---|---|---|---|"]
     refs = []
     for t in tracks:
@@ -281,7 +342,7 @@ def build():
     text = re.sub(r"<!-- tracks:start -->.*?<!-- tracks:end -->", lambda _: block, text, flags=re.S)
     readme.write_text(text, encoding="utf-8")
 
-    print(f"Built {len(tracks)} track pages, home and theory into {OUT}")
+    print(f"Built {len(done)} set pages, {len(tracks)} practice pages, home, practice and theory into {OUT}")
 
 
 if __name__ == "__main__":

@@ -191,3 +191,16 @@ footer p { margin: 0.2rem 0; max-width: var(--measure); }
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
 }
+
+/* ---------- the set ---------- */
+.row.pending { grid-template-columns: 6.5rem 1fr auto; color: var(--ink-2); }
+.row.pending .num { text-shadow: none; opacity: 0.45; }
+.row.pending h3 { color: var(--ink-2); }
+.status { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.quote { font: 700 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--display); font-variation-settings: "wdth" 95; max-width: 30ch; margin: 0 0 1rem; }
+.page-head { padding-block: 2.75rem 0.5rem; }
+.page-head h1 { font: 850 clamp(3rem, 9vw, 6.5rem)/0.9 var(--display); font-variation-settings: "wdth" 115; margin: 0; }
+@media (max-width: 820px) {
+  .row.pending { grid-template-columns: 4.5rem 1fr; }
+  .row.pending .status { grid-column: 2; }
+}
