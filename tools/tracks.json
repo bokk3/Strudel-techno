@@ -353,7 +353,15 @@
     "num": "07",
     "title": "The Empty Room",
     "club": "Finale",
-    "summary": "Near silence and residual signal: fading sub pulses and noise floor. The club no longer exists, only signal remains."
+    "summary": "The finale: a noise floor, the PA humming at 50 Hz, a slowing sub pulse, and one ghost of every track in the set heard through the wall, then a pure C minor drone and the ringing in your ears.",
+    "file": "07_the_empty_room.js",
+    "slug": "07-the-empty-room",
+    "bpm": 120,
+    "key": "C minor (just intonation drone)",
+    "style": "Ambient finale: residual signal",
+    "sources": "909 kick and synths",
+    "quote": "The club no longer exists, only signal remains.",
+    "idea": "After closing, the lights are on and the PA still hums at 50 Hz. Through the walls you hear what the night was: one ghost of every track in the set, in the order they played, moved into C minor and each darker and further away than the last: Zillion's acid riff, Cherry Moon's lead, Extreme's hoover, the three notes of Café d'Anvers, Fuse's trance-gated saw and the new beat riff of Boccaccio. A kick through the wall fades out, the sub pulse on C2 slows from every half bar to every four bars, and a C minor drone in pure intervals (a just fifth and a 6:5 minor third, so nothing beats) takes over. Zillion's acid riff returns once, closing the circle, and then only the hiss, the hum and a faint high tone remain, the ringing in your ears, until there is nothing. WALL sets how thick the wall is, NOISE the noise floor; the ringing slider at 0 turns the tone off."
    }
   ]
  }
