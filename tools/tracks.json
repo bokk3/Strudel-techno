@@ -311,7 +311,15 @@
     "num": "04",
     "title": "Café d'Anvers",
     "club": "Café d'Anvers",
-    "summary": "Deep, spacious, reverb-heavy: reduced rhythm and fading structure, the club becomes memory instead of place."
+    "summary": "Dub chords echoing through a church-sized reverb, an organ of open fifths, a three-note melody that never finishes, vinyl crackle and a groove that slowly comes apart.",
+    "file": "04_cafe_danvers.js",
+    "slug": "04-cafe-danvers",
+    "bpm": 122,
+    "key": "D minor (bass walks D – B♭ – G)",
+    "style": "Dub house in a church-sized room",
+    "sources": "909 samples and synths",
+    "quote": "The club becomes memory instead of place.",
+    "idea": "Café d'Anvers was a house club in a 16th-century church. Here the night is past its peak. One chord shape, A D F A, never moves, while the bass walks D, B♭, G and B♭ underneath it, four bars each, so the same notes keep changing meaning: D minor, B♭ major seventh, G9sus. The dub stabs hit two syncopated 16ths and are thrown into a dotted-eighth delay and a church-sized reverb, with a filter that breathes over eight bars. The organ is open fifths and octaves over D, so it fits every bass note. The melody is three notes that never quite resolve, with a slight tape drift. In the fade section the groove comes apart: hats and percussion drop out at random, more each bar, the clap goes, the kick halves, and only the echoes, the organ and the sub remain before a lone kick hands over to the next DJ. ROOMSIZE and ECHO set the size of the church and the length of the dub delay."
    },
    {
     "num": "05",
